@@ -3,7 +3,12 @@ import crypto from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 import { PLANS, json, getIp } from './_lib.mjs';
 
+/** Ödeme ayarları tam mı? (v9.2) GET ile yalnızca açık/kapalı bilgisi döner; hiçbir anahtar paylaşılmaz. */
+const paymentsReady = () =>
+  !!(process.env.TOKEN_SECRET && process.env.PAYTR_MERCHANT_ID && process.env.PAYTR_MERCHANT_KEY && process.env.PAYTR_MERCHANT_SALT);
+
 export default async (req) => {
+  if (req.method === 'GET') return json({ enabled: paymentsReady() });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   const { planId = 'pro', email = '', name = 'CV Kullanicisi' } = await req.json().catch(() => ({}));
   const plan = PLANS[planId];

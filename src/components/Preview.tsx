@@ -1,13 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CVData } from '../types/cv';
 import { Printer, FileText } from 'lucide-react';
-import { requestPdf, usePremiumState } from '../utils/premium';
+import { requestPdf, usePremiumState, isFreeTemplate } from '../utils/premium';
 import { labelsFor } from '../utils/cvView';
-import ModernTemplate from './templates/ModernTemplate';
-import ClassicTemplate from './templates/ClassicTemplate';
-import SidebarTemplate from './templates/SidebarTemplate';
-import MinimalTemplate from './templates/MinimalTemplate';
-import AtsTemplate from './templates/AtsTemplate';
+import { watermarkDataUrl, WATERMARK_TEXT } from '../utils/watermark';
+import TemplateView from './templates/TemplateView';
 
 interface Props {
   data: CVData;
@@ -27,9 +24,19 @@ function splitClosing(content: string, name: string): { body: string; hasClosing
   return { body: content, hasClosing: CLOSING_RE.test(closingLine), hasName };
 }
 
+/** Filigran resim olarak basılır; tarayıcı tuval desteklemiyorsa yazıya geri döner */
+function Watermark() {
+  const src = watermarkDataUrl();
+  return (
+    <div aria-hidden="true" className="cv-watermark">
+      {src ? <img src={src} alt="" draggable={false} /> : <span className="cv-watermark-text">{WATERMARK_TEXT}</span>}
+    </div>
+  );
+}
+
 export default function Preview({ data }: Props) {
   const { plan, exp } = usePremiumState();
-  const premium = plan !== 'free' && exp > Date.now();
+  const premium = (plan !== 'free' && exp > Date.now()) || isFreeTemplate(data.template);
   const L = labelsFor(data);
   const isEmpty =
     !data.personal.fullName &&
@@ -38,20 +45,8 @@ export default function Preview({ data }: Props) {
     data.educations.length === 0 &&
     data.skills.length === 0;
 
-  const renderTemplate = () => {
-    switch (data.template) {
-      case 'classic':
-        return <ClassicTemplate data={data} />;
-      case 'sidebar':
-        return <SidebarTemplate data={data} />;
-      case 'minimal':
-        return <MinimalTemplate data={data} />;
-      case 'ats':
-        return <AtsTemplate data={data} />;
-      default:
-        return <ModernTemplate data={data} />;
-    }
-  };
+  const renderTemplate = () => <TemplateView data={data} />;
+
 
   const showCover =
     data.sections?.coverLetter &&
@@ -119,7 +114,7 @@ export default function Preview({ data }: Props) {
             lang={data.language === 'en' ? 'en' : 'tr'}
           >
             {renderTemplate()}
-            {!premium && !isEmpty && <div aria-hidden className="cv-watermark">CVDoldur · Ücretsiz Önizleme</div>}
+            {!premium && !isEmpty && <Watermark />}
           </div>
 
           {showCover && (
@@ -154,7 +149,7 @@ export default function Preview({ data }: Props) {
                   <p className={`${cover.hasClosing ? 'mt-2' : 'mt-6'} font-medium text-slate-900`}>{data.personal.fullName || L.namePlaceholder}</p>
                 )}
               </div>
-              {!premium && <div aria-hidden className="cv-watermark">CVDoldur · Ücretsiz Önizleme</div>}
+              {!premium && <Watermark />}
             </div>
           )}
         </div>

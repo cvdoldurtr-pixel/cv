@@ -9,6 +9,7 @@ const ALIASES: Record<string, string> = {
   ts: 'typescript',
   node: 'node.js',
   nodejs: 'node.js',
+  'node js': 'node.js',
   postgres: 'postgresql',
   'ms sql': 'sql server',
   mssql: 'sql server',
@@ -32,12 +33,30 @@ const STOP = new Set([
 ]);
 
 function norm(x: string): string {
-  let s = x
-    .toLocaleLowerCase('tr-TR')
+  // Büyük harf kısaltmalar (API, SQL, CRM) Türkçe küçültmede "apı" olmasın
+  const lower = /^[A-Z0-9.#+\-]+$/.test(x) ? x.toLowerCase() : x.toLocaleLowerCase('tr-TR');
+  let s = lower
     .replace(/[()[\]{}.,:;!?/\\|+=*"'`´]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
   return ALIASES[s] || s;
+}
+
+/**
+ * İlan metinlerinde her yerde geçen kalıp kelimeler (v9.2). Bunlar CV'de "eksik" sayılmaz:
+ * "arıyoruz", "ofisimiz", "beklenmektedir" gibi kelimeler adayın yazacağı şeyler değildir.
+ */
+const NOISE_PREFIX = [
+  'deneyim', 'tecrübe', 'çalış', 'kullan', 'başvur', 'sebeb', 'tercih', 'olan', 'olma', 'olup', 'yok', 'bilen', 'bilgi', 'şart', 'aran', 'bekle',
+  'ihtiya', 'sahip', 'yetkin', 'gerek', 'görev', 'sorumlu', 'ekib', 'ekip', 'firma', 'şirket', 'kadro', 'pozisyon', 'ilan', 'aday', 'arıyor',
+  'istiyor', 'mezun', 'üniversite', 'bölüm', 'süreç', 'konu', 'alan', 'yönelik', 'dair', 'ayrıca', 'tüm', 'genel', 'gibi', 'olarak', 'üzere',
+  'şube', 'merkez', 'bünye', 'kişi', 'arkadaş', 'tercihen', 'mümkün', 'imkân', 'imkan', 'yapabil', 'edebil', 'yürüt', 'takip', 'edecek',
+  'yapacak', 'olacak', 'alacak', 'katkı', 'hakim', 'hâkim', 'iyi', 'derece', 'seviye', 'minimum', 'tam', 'yarı', 'zaman',
+];
+const NOISE_SUFFIX = /(abilecek|ebilecek|abilen|ebilen|abilir|ebilir|ilecek|ılacak|mektedir|maktadır|yoruz|maya|meye|mayan|meyen|mamış|memiş|malı|meli|acaktır|ecektir|imiz|ımız|umuz|ümüz|mız|miz|muz|müz|dır|dir|dur|dür|tır|tir|tur|tür)$/;
+
+export function isNoiseToken(w: string): boolean {
+  return NOISE_PREFIX.some((p) => w.startsWith(p)) || NOISE_SUFFIX.test(w);
 }
 
 export function tokenize(text: string): string[] {
@@ -46,9 +65,24 @@ export function tokenize(text: string): string[] {
       text
         .split(/\s+/)
         .map(norm)
-        .filter((x) => x.length >= 3 && !STOP.has(x) && !/^\d+$/.test(x))
+        .filter((x) => x.length >= 3 && !STOP.has(x) && !/^\d+$/.test(x) && !isNoiseToken(x))
     )
   );
+}
+
+/**
+ * Türkçe ek duyarlı eşleşme (v9.2): "mutabakatları" ile "mutabakatını", "beyannameleri" ile "beyannamesi"
+ * aynı kök sayılır. Ortak baş kısım en az 5 harf ve kısa kelimenin uzunluğunun 3 eksiği kadar olmalı.
+ */
+function stemHit(word: string, pool: string[]): boolean {
+  if (word.length < 5) return false;
+  return pool.some((r) => {
+    if (r.length < 5) return false;
+    let i = 0;
+    const n = Math.min(word.length, r.length);
+    while (i < n && word[i] === r[i]) i++;
+    return i >= Math.max(5, n - 3);
+  });
 }
 
 export interface JobMatchResult {
@@ -59,13 +93,13 @@ export interface JobMatchResult {
 }
 
 export function atsCompare(resumeText: string, jobText: string): JobMatchResult {
-  const r = new Set(tokenize(resumeText));
+  const rList = tokenize(resumeText);
+  const r = new Set(rList);
   const j = tokenize(jobText);
   const jSet = new Set(j);
-  const matched = j.filter((x) => r.has(x));
-  const missing = j.filter((x) => !r.has(x));
-  const uniqueMatched = Array.from(new Set(matched));
-  const uniqueMissing = Array.from(new Set(missing));
+  const hit = (x: string) => r.has(x) || stemHit(x, rList);
+  const uniqueMatched = Array.from(new Set(j.filter(hit)));
+  const uniqueMissing = Array.from(new Set(j.filter((x) => !hit(x))));
   const coverage = Math.round((uniqueMatched.length / Math.max(jSet.size, 1)) * 100);
   return {
     matched: uniqueMatched.slice(0, 60),

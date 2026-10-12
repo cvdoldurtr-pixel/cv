@@ -18,7 +18,7 @@ def role_page(r):
         b+=f"    <h2>{n} Mülakatında Sık Sorulan Sorular</h2>\n    <p>CV'nize yazdığınız her madde mülakatta sorulabilir; şu soruları önceden düşünün:</p>\n    "+ul(r['iq'])+"\n"
     b+=f"    <h2>{n} CV'sinde Sık Yapılan Hatalar</h2>\n    {ul(r['mist'],'g-x-list')}\n"
     b+='''    <p>CV'nizi sade tutmak için <a href="/ats-uyumlu-cv-sablonu">ATS uyumlu CV şablonu</a> kurallarını, adımları görmek için <a href="/cv-nasil-hazirlanir">CV nasıl hazırlanır</a> rehberini, başvuru sonrası hazırlık için <a href="/mulakat-sorulari-ve-cevaplari">mülakat soruları ve cevapları</a> yazısını inceleyin.</p>
-    <div class="g-inline-cta"><div class="g-inline-cta-box"><p><strong>CV'nizi 3 dakikada hazırlayın.</strong> Kayıt gerekmez, önizleme ücretsiz; filigransız PDF için 30 günlük Premium gerekir.</p><a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></div></div>
+    <div class="g-inline-cta"><div class="g-inline-cta-box"><p><strong>CV'nizi 3 dakikada hazırlayın.</strong> Kayıt gerekmez; ATS Sade şablonuyla filigransız PDF ücretsiz, diğer şablonlar ₺59’dan.</p><a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></div></div>
 '''
     b+=faq_html(r['faq'])+"  </article>\n\n"
     b+=tail(f"{n} Başvurunuz İçin Hazır mısınız?","Ücretsiz oluşturucuyla CV'nizi hazırlayın, PDF olarak indirin.","/?start=1",['cv-nasil-hazirlanir','ats-uyumlu-cv-sablonu','mulakat-sorulari-ve-cevaplari','profesyonel-cv-hazirlama-hizmeti','yeni-mezun-cv-ornegi','istanbul-cv-hazirlama'])
@@ -73,7 +73,7 @@ def guide_page(g):
     for h,items,cls in g['lists']:
         b+=f"    <h2>{h}</h2>\n    "+ul(items,cls)+"\n"
     b+='''    <p>Adım adım hazırlık için <a href="/cv-nasil-hazirlanir">CV nasıl hazırlanır</a> rehberine, başvuru sonrası hazırlık için <a href="/mulakat-sorulari-ve-cevaplari">mülakat soruları ve cevapları</a> yazısına bakın.</p>
-    <div class="g-inline-cta"><div class="g-inline-cta-box"><p><strong>CV'nizi 3 dakikada hazırlayın.</strong> Kayıt gerekmez, önizleme ücretsiz; filigransız PDF için 30 günlük Premium gerekir.</p><a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></div></div>
+    <div class="g-inline-cta"><div class="g-inline-cta-box"><p><strong>CV'nizi 3 dakikada hazırlayın.</strong> Kayıt gerekmez; ATS Sade şablonuyla filigransız PDF ücretsiz, diğer şablonlar ₺59’dan.</p><a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></div></div>
 '''
     b+=faq_html(g['faq'])+"  </article>\n\n"
     b+=tail(g['h1']+" — Şimdi Uygulayın","Ücretsiz oluşturucuyla CV'nizi hazırlayın, PDF olarak indirin.","/?start=1",['cv-nasil-hazirlanir','ats-uyumlu-cv-sablonu','mulakat-sorulari-ve-cevaplari','on-yazi-nasil-yazilir','profesyonel-cv-hazirlama-hizmeti','ingilizce-cv-ornegi'])

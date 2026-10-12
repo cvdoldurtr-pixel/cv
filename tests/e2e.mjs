@@ -93,12 +93,29 @@ async function newPage(viewport, opts = {}) {
   await page.click('#cv-preview >> xpath=../../.. >> button:has-text("PDF İndir")').catch(async () => { await page.locator('button:has-text("PDF İndir")').first().click(); });
   await page.waitForTimeout(300);
   ok('PDF öncesi [X] onay sorusu', /doldurulmamış \[X\]/.test(dialogMsg), dialogMsg.split('\n')[0]);
-  ok('Vazgeçince ödeme penceresi açılmadı', (await page.locator('text=PDF indirmek için bir paket seçin').count()) === 0);
+  ok('Vazgeçince ödeme penceresi açılmadı', (await page.locator('text=Bu şablon paketle indirilir').count()) === 0);
   page.once('dialog', (d) => d.accept());
   await page.locator('button:has-text("PDF İndir")').first().click();
-  await page.waitForSelector('text=PDF indirmek için bir paket seçin');
+  await page.waitForSelector('text=Bu şablon paketle indirilir');
   ok('Kabul edince (ücretsiz) paket penceresi', true);
+  ok('Paket penceresinde "ATS Sade ile ücretsiz indir" seçeneği', (await page.locator('button:has-text("ATS Sade ile ücretsiz indir")').count()) === 1);
+  ok('Modern şablonda filigran var', (await page.locator('#cv-preview .cv-watermark').count()) === 1);
   await page.click('button:has-text("Şimdi değil")');
+
+  /* ---------- İstişare kararı: ATS Sade ücretsiz + filigransız ---------- */
+  await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
+  page.once('dialog', (d) => d.accept());
+  await page.locator('button:has-text("PDF İndir")').first().click();
+  await page.waitForSelector('text=Bu şablon paketle indirilir');
+  page.once('dialog', (d) => d.accept());
+  await page.click('button:has-text("ATS Sade ile ücretsiz indir")');
+  await page.waitForTimeout(900);
+  ok('ATS Sade seçilince filigran kalkıyor', (await page.locator('#cv-preview .cv-watermark').count()) === 0);
+  ok('ATS Sade: ödeme istenmeden yazdır penceresi açılıyor', await page.evaluate(() => window.__printed) === 1 && (await page.locator('text=Bu şablon paketle indirilir').count()) === 0);
+  // Modern'e dön (sonraki testler için)
+  await page.click('nav[aria-label="CV adımları"] >> text=Tasarım');
+  await page.click('button:has-text("Modern")');
+  ok('Başka şablona dönünce filigran geri geliyor', (await page.locator('#cv-preview .cv-watermark').count()) === 1);
 
   /* ---------- 3) Tasarım adımı: İngilizce + ATS şablonu ---------- */
   await page.click('nav[aria-label="CV adımları"] >> text=Tasarım');

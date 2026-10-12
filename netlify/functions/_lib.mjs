@@ -62,6 +62,8 @@ export const EVENTS = [
   'app_open', 'start', 'gate_pdf', 'gate_ai', 'gate_tailor', 'checkout', 'paid',
   'pdf_print', 'pdf_image', 'tailor_core', 'tailor_bullets', 'tailor_extra', 'ai_use', 'restore_ok',
   'import_open', 'import_ok', 'import_ai', 'apps_open', 'paid_mismatch',
+  // v9.1 (önceden sunucu listesinde yoktu, sayılmıyordu) ve v9.2
+  'pdf_free_ats', 'gate_free_ats', 'hero_template', 'hero_start', 'tool_ilan', 'tool_ilan_cv', 'tool_madde', 'tool_eposta', 'pay_unavailable',
 ];
 export async function bump(event) {
   try {

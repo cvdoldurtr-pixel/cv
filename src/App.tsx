@@ -23,7 +23,7 @@ const Loading = () => (
 );
 import { starters } from './utils/starters';
 import PremiumGate from './components/PremiumGate';
-import { initPremium, profileLimit, openGate, PREVIEW_EVENT } from './utils/premium';
+import { initPremium, profileLimit, openGate, PREVIEW_EVENT, USE_FREE_TEMPLATE_EVENT, FREE_TEMPLATE, requestPdf } from './utils/premium';
 import { trackOnce } from './utils/track';
 import { migrateData } from './utils/migrate';
 import { calculateQuality } from './utils/quality';
@@ -134,6 +134,8 @@ function App() {
   const [appsOpen, setAppsOpen] = useState(false);
   const [activeProfile, setActiveProfile] = useState('');
   const [mobileView, setMobileView] = useState<'edit' | 'preview'>('edit');
+  /** İlan Röntgeni'nden gelen ilan editörde bekliyor (v9.2) */
+  const [jdHint, setJdHint] = useState(false);
 
   useEffect(() => {
     trackOnce('app_open');
@@ -146,6 +148,20 @@ function App() {
       window.history.replaceState({}, '', window.location.pathname);
     }
   }, []);
+
+  // Paket penceresi → "ATS Sade ile ücretsiz indir": şablonu değiştir, sonra PDF akışını yeniden başlat
+  const [pendingFreePdf, setPendingFreePdf] = useState(false);
+  useEffect(() => {
+    const go = () => { setCvData((d) => ({ ...d, template: FREE_TEMPLATE })); setPendingFreePdf(true); };
+    window.addEventListener(USE_FREE_TEMPLATE_EVENT, go);
+    return () => window.removeEventListener(USE_FREE_TEMPLATE_EVENT, go);
+  }, []);
+  useEffect(() => {
+    if (!pendingFreePdf || cvData.template !== FREE_TEMPLATE) return;
+    // [X] sorusu paket penceresinden önce zaten soruldu; ikinci kez sorulmasın
+    const t = setTimeout(() => { setPendingFreePdf(false); requestPdf(cvData, { skipPlaceholderCheck: true }); }, 250);
+    return () => clearTimeout(t);
+  }, [pendingFreePdf, cvData]);
 
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cvData)); setStorageWarn(false); }
@@ -267,6 +283,22 @@ function App() {
     setActiveProfile('');
   }, []);
 
+  /* Ana sayfa vitrini: seçilen şablonla editörü aç (mevcut CV bilgileri korunur) */
+  const handleStartTemplate = useCallback((template: string) => {
+    setCvData((d) => ({ ...d, template }));
+    setStarted(true);
+  }, []);
+
+  /* İlan Röntgeni → "Bu ilana göre CV'mi hazırla": ilan editöre aktarılır.
+     CV zaten doluysa doğrudan İlan adımı açılır, boşsa kişisel bilgilerden başlanır. */
+  const handleUseJobAd = useCallback((text: string) => {
+    setCvData((d) => ({ ...d, jobDescription: text.trim() }));
+    const full = isMeaningful(cvData);
+    setStep(full ? 5 : 0);
+    setJdHint(!full);
+    setStarted(true);
+  }, [cvData]);
+
   const handleImported = useCallback((data: CVData) => {
     setCvData(data);
     setImportOpen(false);
@@ -298,6 +330,8 @@ function App() {
           onStart={() => setStarted(true)}
           onApplyStarter={handleApplyStarter}
           onImport={() => setImportOpen(true)}
+          onStartTemplate={handleStartTemplate}
+          onUseJobAd={handleUseJobAd}
         />
         {importModal}
         <PremiumGate />
@@ -358,6 +392,13 @@ function App() {
             mobileView === 'edit' ? 'flex' : 'hidden lg:flex'
           }`}
         >
+          {jdHint && step < 5 && (
+            <div className="flex items-start gap-3 bg-teal-50 border-b border-teal-100 px-4 py-3 text-sm text-teal-900" role="status">
+              <span className="flex-1">İlanınız aktarıldı. CV’nizi doldurduktan sonra <b>İlan</b> adımında uyumunuzu ve eksik kelimeleri görün.</span>
+              <button onClick={() => { setStep(5); setJdHint(false); }} className="font-semibold underline underline-offset-2 whitespace-nowrap">İlan adımına git</button>
+              <button onClick={() => setJdHint(false)} aria-label="Kapat" className="text-teal-700">×</button>
+            </div>
+          )}
           <Suspense fallback={<Loading />}>
             <Wizard data={cvData} setData={setCvData} step={step} setStep={setStep} />
           </Suspense>

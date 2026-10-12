@@ -3,6 +3,7 @@
  * kalitesini ölçer. İlana uyum ayrıca İş İlanı adımında (anahtar kelime) hesaplanır.
  */
 import { CVData } from '../types/cv';
+import { isTwoColumn } from './templates';
 
 export type IssueLevel = 'error' | 'warn' | 'tip';
 export interface QualityIssue {
@@ -123,7 +124,7 @@ export function calculateQuality(d: CVData): { score: number; grade: QualityGrad
     // yalnızca hatırlatılır. Asıl kontrol PDF indirme anındadır (premium.ts → requestPdf).
     issues.unshift({ text: `[X] yerlerine kendi rakamınızı yazın: ${ph.join(', ')}`, points: 0, step: ph[0].startsWith('Ön') ? 4 : ph[0].startsWith('Profes') ? 0 : 1, level: 'warn' });
   }
-  if (d.template === 'sidebar') {
+  if (isTwoColumn(d.template)) {
     issues.push({ text: 'İki sütunlu şablon bazı ATS sistemlerinde karışık okunur; büyük şirketlere ATS Sade veya Modern gönderin', points: 0, step: 6, level: 'tip' });
   }
 

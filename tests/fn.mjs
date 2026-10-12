@@ -52,4 +52,20 @@ ok('PayTR: sahte hash 400', r.status === 400);
 await mk('CVF', 'week', 5900);
 r = await callback(cb('CVF', 'failed', '5900'));
 ok('PayTR: başarısız ödeme → failed', (await orders.get('CVF', { type: 'json' })).status === 'failed');
+// v9.2: ödeme durumu (GET) — anahtar paylaşmadan açık/kapalı bilgisi
+const { default: token } = await import('../netlify/functions/paytr-token.mjs');
+const saved = { m: process.env.PAYTR_MERCHANT_ID, k: process.env.PAYTR_MERCHANT_KEY, s: process.env.PAYTR_MERCHANT_SALT };
+delete process.env.PAYTR_MERCHANT_ID;
+r = await token(new Request('https://x/.netlify/functions/paytr-token', { method: 'GET' }));
+j = await r.json();
+ok('Ödeme durumu: PayTR bilgisi yoksa enabled=false', r.status === 200 && j.enabled === false && Object.keys(j).length === 1);
+process.env.PAYTR_MERCHANT_ID = '123'; process.env.PAYTR_MERCHANT_KEY = 'k'; process.env.PAYTR_MERCHANT_SALT = 's';
+r = await token(new Request('https://x/.netlify/functions/paytr-token', { method: 'GET' }));
+ok('Ödeme durumu: bilgiler tamsa enabled=true', (await r.json()).enabled === true);
+if (saved.m) process.env.PAYTR_MERCHANT_ID = saved.m; else delete process.env.PAYTR_MERCHANT_ID;
+if (saved.k) process.env.PAYTR_MERCHANT_KEY = saved.k; else delete process.env.PAYTR_MERCHANT_KEY;
+if (saved.s) process.env.PAYTR_MERCHANT_SALT = saved.s; else delete process.env.PAYTR_MERCHANT_SALT;
+const { EVENTS } = await import('../netlify/functions/_lib.mjs');
+ok('İstatistik: v9.1/v9.2 olayları sunucu listesinde', ['pdf_free_ats', 'gate_free_ats', 'hero_template', 'hero_start', 'tool_ilan', 'tool_ilan_cv', 'tool_madde', 'tool_eposta', 'pay_unavailable'].every((e) => EVENTS.includes(e)));
+
 console.log(f ? `${f} başarısız` : 'Fonksiyon testleri geçti'); process.exit(f ? 1 : 0);

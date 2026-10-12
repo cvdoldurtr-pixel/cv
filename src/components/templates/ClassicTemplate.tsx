@@ -131,7 +131,7 @@ export default function ClassicTemplate({ data }: { data: CVData }) {
         {personal.photo && (
           <img src={personal.photo} alt="" className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2" style={{ borderColor: color }} />
         )}
-        <h1 className="text-3xl font-bold text-slate-900 tracking-wide uppercase">{personal.fullName || L.namePlaceholder}</h1>
+        <h1 lang="tr" className="text-3xl font-bold text-slate-900 tracking-wide uppercase">{personal.fullName || L.namePlaceholder}</h1>
         {personal.title && <p className="text-base mt-1 italic" style={{ color }}>{personal.title}</p>}
         {contact.length > 0 && (
           <p className="mt-3 text-xs text-slate-600 break-words">{contact.join('  •  ')}</p>

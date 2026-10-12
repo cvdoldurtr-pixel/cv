@@ -3,6 +3,7 @@
  * anahtar her açılışta sunucuda doğrulanır (premium-status). Anahtar uydurulamaz.
  */
 import { useSyncExternalStore } from 'react';
+import { isFreeTemplateId } from './templates';
 import { track } from './track';
 import type { CVData } from '../types/cv';
 import { cvFileBase } from './cvView';
@@ -29,6 +30,13 @@ const listeners = new Set<() => void>();
 const set = (p: Partial<State>) => { state = { ...state, ...p }; listeners.forEach((l) => l()); };
 const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l); };
 const snap = () => state;
+
+/** İstişare kararı: ATS Sade şablonu ücretsiz ve filigransız indirilir; diğer şablonlar paket ister. */
+export const FREE_TEMPLATE = 'ats';
+/** Hangi şablonların ücretsiz olduğu katalogda (utils/templates.ts → free: true) */
+export const isFreeTemplate = (t?: string) => isFreeTemplateId(t);
+/** Paket penceresinden "ATS Sade ile ücretsiz indir" seçilince App.tsx dinler. */
+export const USE_FREE_TEMPLATE_EVENT = 'cvdoldur:use-free-template';
 
 export const usePremiumState = () => useSyncExternalStore(subscribe, snap);
 export const isPremiumNow = () => state.plan !== 'free' && state.exp > Date.now();
@@ -87,18 +95,23 @@ export function printPdf() {
   document.title = pdfName;
   const restore = () => { document.title = prev; window.removeEventListener('afterprint', restore); };
   window.addEventListener('afterprint', restore);
-  setTimeout(() => { window.print(); setTimeout(restore, 1500); }, 150);
+  const go = () => setTimeout(() => { window.print(); setTimeout(restore, 1500); }, 150);
+  // v9.3: şablon yazı tipleri (Lora, Montserrat…) yüklenmeden yazdırılırsa PDF'e yedek yazı girer
+  const fonts = (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
+  if (fonts?.ready) void Promise.race([fonts.ready, new Promise((r) => setTimeout(r, 2500))]).then(go);
+  else go();
 }
 
 /** PDF butonları bunu çağırır: premium ise yazdır, değilse ödeme penceresini aç. */
-export function requestPdf(d?: CVData) {
+export function requestPdf(d?: CVData, opts: { skipPlaceholderCheck?: boolean } = {}) {
   if (d) {
     pdfName = cvFileBase(d);
-    const ph = findPlaceholders(d);
+    const ph = opts.skipPlaceholderCheck ? [] : findPlaceholders(d);
     if (ph.length && !window.confirm(`CV'nizde doldurulmamış [X] yer tutucusu var:\n\n• ${ph.join('\n• ')}\n\n[X] yerine kendi gerçek rakamınızı yazmanız önerilir. Yine de devam edilsin mi?`)) return;
   }
   try { window.dispatchEvent(new Event(PREVIEW_EVENT)); } catch { /* önemsiz */ }
-  if (!isPremiumNow()) { openGate('pdf'); return; }
+  if (!isPremiumNow() && !isFreeTemplate(d?.template)) { openGate('pdf'); return; }
+  if (!isPremiumNow()) track('pdf_free_ats');
   if (isMobileLike()) openGate('pdfmenu');   // telefonda yazdır penceresi karışık: seçenek sun
   else printPdf();
 }

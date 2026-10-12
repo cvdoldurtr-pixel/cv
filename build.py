@@ -204,7 +204,7 @@ def city_page(c):
     body+=f"    <h2>{n} İçin Örnek Özet Cümlesi</h2>\n    <div class=\"g-example\"><span class=\"g-example-label\">Örnek</span>\"{x['sample']}\"</div>\n    <p>Kurgusal bir örnektir; kendi deneyiminize ve gerçek rakamlarınıza göre uyarlayın.</p>\n"
     body+=f"    <h2>{L} Mülakatta Sık Karşılaşılan Konular</h2>\n    "+ul(x['interview'])+"\n"
     body+=f"    <h2>{L} Nereden Başvurulur?</h2>\n    <p>{c['sites']}</p>\n    <p>Hangi yolu seçerseniz seçin, CV'nizin <a href=\"/ats-uyumlu-cv-sablonu\">ATS uyumlu</a> olması ve ilanın anahtar kelimelerini taşıması gerekir. Adım adım anlatım için <a href=\"/cv-nasil-hazirlanir\">CV nasıl hazırlanır</a> rehberine bakın.</p>\n"
-    body+=f'''    <div class="g-inline-cta"><div class="g-inline-cta-box"><p><strong>{n} başvurunuz için CV'nizi 3 dakikada hazırlayın.</strong> Kayıt gerekmez, önizleme ücretsiz; filigransız PDF için 30 günlük Premium gerekir.</p><a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></div></div>\n'''
+    body+=f'''    <div class="g-inline-cta"><div class="g-inline-cta-box"><p><strong>{n} başvurunuz için CV'nizi 3 dakikada hazırlayın.</strong> Kayıt gerekmez; ATS Sade şablonuyla filigransız PDF ücretsiz, diğer şablonlar ₺59’dan.</p><a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></div></div>\n'''
     body+=faq_html(c['faq'])
     body+="  </article>\n\n"
     others=[x['slug'] for x in C if x['slug']!=slug][:3]

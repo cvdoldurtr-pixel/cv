@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { X, Check, CreditCard, Shield, RefreshCw, Smartphone, FileText, KeyRound } from 'lucide-react';
-import { PLAN_PRICES, closeGate, pollOrder, usePremiumState, clearToast, openGate, restoreAccess, printPdf, getPdfName, PROFILE_LIMIT, type PlanId } from '../utils/premium';
+import { useEffect, useState } from 'react';
+import { X, Check, CreditCard, Shield, RefreshCw, Smartphone, FileText, KeyRound, Clock } from 'lucide-react';
+import { PLAN_PRICES, closeGate, pollOrder, usePremiumState, clearToast, openGate, restoreAccess, printPdf, USE_FREE_TEMPLATE_EVENT, getPdfName, PROFILE_LIMIT, type PlanId } from '../utils/premium';
 import { downloadImagePdf } from '../utils/pdfExport';
+import { TEMPLATE_COUNT } from '../utils/templates';
 import { track } from '../utils/track';
 
 const MSG = {
-  pdf: { title: 'PDF indirmek için bir paket seçin', desc: 'Filigransız, yüksek kaliteli PDF. Abonelik yok, otomatik yenileme yok.' },
+  pdf: { title: 'Bu şablon paketle indirilir', desc: `ATS Sade şablonu her zaman ücretsiz ve filigransız. Diğer ${TEMPLATE_COUNT - 1} şablon için tek seferlik paket; abonelik yok.` },
   ai: { title: 'Ücretsiz AI hakkınız doldu', desc: 'Bugünlük ücretsiz hakkınız bitti. Bir paketle hemen devam edin.' },
   tailor: { title: 'İlana özel CV uyarlama', desc: 'İlanı yapıştırın; özet, başarı maddeleri, ön yazı ve mülakat soruları o ilana göre hazırlansın.' },
   profiles: { title: 'Her ilana ayrı CV kaydedin', desc: 'Ücretsizde 1 CV kaydedebilirsiniz. Paketlerle daha fazlasını saklayın.' },
@@ -15,14 +16,16 @@ const MSG = {
 
 const FEATURES: Record<PlanId, string[]> = {
   week: [
-    'İlana özel CV uyarlama (günde 8 ilana kadar)',
-    'Filigransız PDF indirme, tüm şablonlar',
+    `${TEMPLATE_COUNT} şablonun tamamında filigransız PDF`,
+    'AI ile ilana özel CV uyarlama (günde 8 ilana kadar)',
+    'AI ön yazı ve mülakat soruları',
     `${PROFILE_LIMIT.week} CV profili kaydetme`,
     '7 gün, tek seferlik; otomatik yenileme yok',
   ],
   pro: [
-    'İlana özel CV uyarlama (günde 20 ilana kadar)',
-    'Filigransız PDF, tüm şablonlar, ön yazı, mülakat soruları',
+    `${TEMPLATE_COUNT} şablonun tamamında filigransız PDF`,
+    'Her ilana ayrı, AI ile uyarlanmış CV (günde 20 ilana kadar)',
+    'AI ön yazı ve mülakat soruları',
     `${PROFILE_LIMIT.pro} CV profili: her ilana ayrı CV`,
     '30 gün, tek seferlik; otomatik yenileme yok',
   ],
@@ -33,6 +36,19 @@ const FEATURES: Record<PlanId, string[]> = {
     'Kırtasiye, kariyer danışmanı, eğitim kursu için',
   ],
 };
+
+/** Ödeme ayarları tamam mı? Sunucuya bir kez sorulur (v9.2). Bilinmiyorsa (ağ hatası) engellenmez. */
+let payStatus: Promise<boolean | null> | null = null;
+function paymentsEnabled(): Promise<boolean | null> {
+  if (!payStatus) {
+    payStatus = fetch('/.netlify/functions/paytr-token', { method: 'GET' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d && typeof d.enabled === 'boolean' ? d.enabled : null))
+      .catch(() => null);
+  }
+  return payStatus;
+}
+const SALE_GATES = new Set(['pdf', 'ai', 'tailor', 'profiles']);
 
 export default function PremiumGate() {
   const { gate, toast } = usePremiumState();
@@ -46,6 +62,18 @@ export default function PremiumGate() {
   const [rOid, setROid] = useState('');
   const [rMail, setRMail] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [payReady, setPayReady] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    if (!gate || !SALE_GATES.has(gate)) return;
+    let alive = true;
+    void paymentsEnabled().then((v) => {
+      if (!alive) return;
+      setPayReady(v);
+      if (v === false) track('pay_unavailable');
+    });
+    return () => { alive = false; };
+  }, [gate]);
 
   if (toast && !gate) {
     return (
@@ -68,7 +96,8 @@ export default function PremiumGate() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ planId: plan, email, name: email.split('@')[0] }),
       });
-      const d = await r.json();
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 503) { setPayReady(false); track('pay_unavailable'); setBusy(false); return; }
       if (!r.ok) throw new Error(d.error || 'Ödeme başlatılamadı');
       setFrame(d.iframeUrl); setWaiting(true);
       pollOrder(d.oid).then((ok) => { if (!ok) { setWaiting(false); } });
@@ -99,10 +128,10 @@ export default function PremiumGate() {
   const wide = !!frame;
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-3 no-print">
-      <div className={`bg-white rounded-2xl shadow-2xl w-full ${wide ? 'max-w-md' : 'max-w-md'} max-h-[95vh] overflow-y-auto`}>
+      <div role="dialog" aria-modal="true" aria-labelledby="gate-title" className={`bg-white rounded-2xl shadow-2xl w-full ${wide ? 'max-w-md' : 'max-w-md'} max-h-[95vh] overflow-y-auto`}>
         <div className="bg-gradient-to-r from-slate-900 to-teal-900 p-5 text-white relative">
           <button onClick={closeGate} className="absolute top-4 right-4 opacity-70 hover:opacity-100" aria-label="Kapat"><X size={18} /></button>
-          <h2 className="text-lg font-bold pr-6">{msg.title}</h2>
+          <h2 id="gate-title" className="text-lg font-bold pr-6">{msg.title}</h2>
           <p className="text-sm opacity-80 mt-1">{msg.desc}</p>
         </div>
 
@@ -147,6 +176,13 @@ export default function PremiumGate() {
           </div>
         ) : (
           <div className="p-5">
+            {gate === 'pdf' && (
+              <button onClick={() => { track('gate_free_ats'); closeGate(); window.dispatchEvent(new Event(USE_FREE_TEMPLATE_EVENT)); }}
+                className="w-full text-left border-2 border-emerald-500 bg-emerald-50 rounded-xl p-3 mb-4 hover:bg-emerald-100">
+                <div className="flex items-center gap-2 font-bold text-slate-900 text-sm"><FileText size={15} className="text-emerald-700" /> ATS Sade ile ücretsiz indir</div>
+                <p className="text-[11px] text-slate-600 mt-1">Şablon ATS Sade'ye geçer, PDF filigransız iner. Bilgileriniz aynen korunur; istediğiniz an şablonu geri değiştirebilirsiniz.</p>
+              </button>
+            )}
             <div className="grid grid-cols-3 gap-2 mb-4">
               {(['week', 'pro', 'proplus'] as const).map((k) => (
                 <button key={k} onClick={() => setPlan(k)}
@@ -163,6 +199,16 @@ export default function PremiumGate() {
                 <li key={f} className="flex items-start gap-2 text-xs text-slate-700"><Check size={12} className="text-teal-600 shrink-0 mt-0.5" />{f}</li>
               ))}
             </ul>
+            {payReady === false ? (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 mb-2" role="status">
+                <div className="flex items-center gap-2 font-semibold text-amber-900 text-sm"><Clock size={15} /> Paket satışı çok yakında açılıyor</div>
+                <p className="text-xs text-amber-900/80 mt-1 leading-relaxed">
+                  Ödeme altyapımızın son ayarlarını yapıyoruz; paketler şu an satın alınamıyor.
+                  {gate === 'pdf' ? ' Bu sırada yukarıdaki seçenekle ATS Sade şablonunda CV’nizi ücretsiz ve filigransız indirebilirsiniz.' : ' Ücretsiz özellikleri kullanmaya devam edebilirsiniz.'}
+                </p>
+                <button onClick={closeGate} className="mt-3 w-full rounded-lg bg-white border border-amber-200 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-100">Tamam</button>
+              </div>
+            ) : (<>
             <label className="text-xs font-semibold text-slate-600 block mb-1">E-posta (makbuz ve erişim kodu için)</label>
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ornek@email.com"
               className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm mb-3 focus:outline-none focus:border-teal-500" />
@@ -183,6 +229,7 @@ export default function PremiumGate() {
               <button onClick={closeGate} className="text-xs text-slate-400 hover:text-slate-600 py-1">Şimdi değil</button>
               <button onClick={() => { setErr(''); openGate('restore'); }} className="text-xs text-teal-700 hover:underline py-1">Daha önce satın aldım</button>
             </div>
+            </>)}
           </div>
         )}
       </div>

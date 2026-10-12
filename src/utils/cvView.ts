@@ -31,6 +31,14 @@ const TR = {
   coverClosing: 'Saygılarımla,',
   coverPlaceholder: 'Ön yazı metnini Ön Yazı adımında yazın…',
   dateLocale: 'tr-TR',
+  // v9.3 şablon motoru
+  personalDetails: 'Kişisel Bilgiler',
+  birthLong: 'Doğum tarihi',
+  marital: 'Medeni durum',
+  workLong: 'Çalışma tercihi',
+  travelLabel: 'Seyahat',
+  availabilityLabel: 'İşe başlama',
+  profile: 'Profil',
 };
 
 const EN: typeof TR = {
@@ -60,6 +68,13 @@ const EN: typeof TR = {
   coverClosing: 'Sincerely,',
   coverPlaceholder: 'Write your cover letter in the Cover Letter step…',
   dateLocale: 'en-GB',
+  personalDetails: 'Personal Details',
+  birthLong: 'Date of birth',
+  marital: 'Marital status',
+  workLong: 'Work preference',
+  travelLabel: 'Travel',
+  availabilityLabel: 'Availability',
+  profile: 'Profile',
 };
 
 export type Labels = typeof TR;
@@ -111,6 +126,21 @@ export function personalLine(d: CVData): string[] {
   if (p.workPreference.trim()) out.push(`${L.work}: ${tv(d, p.workPreference)}`);
   if (p.travel.trim()) out.push(tv(d, p.travel));
   if (p.availability.trim()) out.push(tv(d, p.availability));
+  return out;
+}
+
+/** Kişisel bilgiler etiket/değer çiftleri (tablolu şablonlar için; gizlilik anahtarlarına uyar) */
+export function personalPairs(d: CVData): [string, string][] {
+  const p = d.personal;
+  const L = labelsFor(d);
+  const out: [string, string][] = [];
+  if (p.showBirthDate && p.birthDate.trim()) out.push([L.birthLong, p.birthDate.trim()]);
+  if (p.showMaritalStatus && p.maritalStatus.trim()) out.push([L.marital, tv(d, p.maritalStatus)]);
+  if (p.showMilitaryStatus && p.militaryStatus.trim()) out.push([L.military, tv(d, p.militaryStatus)]);
+  if (p.drivingLicense.length) out.push([L.license, p.drivingLicense.join(', ')]);
+  if (p.workPreference.trim()) out.push([L.workLong, tv(d, p.workPreference)]);
+  if (p.travel.trim()) out.push([L.travelLabel, tv(d, p.travel)]);
+  if (p.availability.trim()) out.push([L.availabilityLabel, tv(d, p.availability)]);
   return out;
 }
 

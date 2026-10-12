@@ -1,9 +1,14 @@
 import {
   CheckCircle2, Shield, FileCheck, ArrowRight, Star, Brain,
-  Target, Users, Lock, FileUp, Briefcase,
+  Target, Users, Lock, FileUp, Briefcase, Check, Minus,
 } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+
+// Vitrin ve araçlar ilk boyamadan sonra yüklenir: ana sayfanın ilk JS'i büyümez
+const HeroShowcase = lazy(() => import('./HeroShowcase'));
+const LandingTools = lazy(() => import('./LandingTools'));
 import { NAV, LEGAL_LINKS } from '../utils/navData';
+import { TEMPLATE_COUNT } from '../utils/templates';
 import { CVData } from '../types/cv';
 import { starters } from '../utils/starters';
 
@@ -77,11 +82,26 @@ interface LandingProps {
   onStart: () => void;
   onApplyStarter?: (data: CVData) => void;
   onImport?: () => void;
+  /** Vitrindeki şablonla editörü aç (v9.2) */
+  onStartTemplate?: (templateId: string) => void;
+  /** İlan Röntgeni → "Bu ilana göre CV'mi hazırla" (v9.2) */
+  onUseJobAd?: (text: string) => void;
 }
 
-export default function Landing({ onStart, onApplyStarter, onImport }: LandingProps) {
+export default function Landing({ onStart, onApplyStarter, onImport, onStartTemplate, onUseJobAd }: LandingProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [allStarters, setAllStarters] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [sticky, setSticky] = useState(false);
+
+  /* Telefonda hero ekrandan çıkınca alt çağrı çubuğu görünür */
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setSticky(!e.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const features = [
     { icon: FileUp, title: 'Mevcut CV\'nizi Yükleyin', desc: 'PDF, Word veya LinkedIn profilinizi yükleyin; bilgileriniz forma otomatik dolsun. Sıfırdan yazmadan, tek tıkla yeni şablona taşıyın.' },
     { icon: Target, title: 'İlana Özel CV (ücretli paketlerde)', desc: 'İlanı yapıştırın: özet, başarı maddeleri ve ön yazı o ilana göre yeniden yazılır, olası mülakat soruları çıkarılır. Her ilana aynı CV’yi göndermeyin.' },
@@ -90,21 +110,21 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
     { icon: Shield, title: 'Türkiye\'ye Özel Alanlar', desc: 'Askerlik, ehliyet (B, C, CE, SRC, psikoteknik), KPSS/YDS, referanslar ve fotoğraf. Doğum tarihi ve medeni durumu isterseniz gizleyin.' },
     { icon: Users, title: '18 Meslek İçin Hazır Örnek', desc: 'Muhasebe (Logo, Mikro, Luca), şoför, öğretmen, hemşire, kasiyer, garson, teknisyen ve daha fazlası: kendi bilginizle düzenleyin.' },
     { icon: Briefcase, title: 'Başvuru Takibi', desc: 'Hangi ilana hangi CV ile başvurduğunuzu, mülakat ve teklif durumunu tek yerde izleyin; takip zamanı gelince hatırlatsın.' },
-    { icon: FileCheck, title: '5 Şablon + İngilizce CV', desc: 'ATS Sade, Modern, Klasik, Yan Sütun ve Minimal. Tek tıkla İngilizce başlıklar; bölüm sırası ve yoğunluk kontrolü.' },
-    { icon: Lock, title: 'Şeffaf Fiyat', desc: 'Kayıt yok, otomatik yenileme yok. Önizleme ücretsiz; filigransız PDF için tek seferlik paket.' },
+    { icon: FileCheck, title: `${TEMPLATE_COUNT} Şablon + İngilizce CV`, desc: 'ATS uyumlu tek sütun, renkli bantlı, iki sütunlu ve fotoğraflı tasarımlar; küçük resimler sizin bilgilerinizle çizilir. Tek tıkla İngilizce başlıklar.' },
+    { icon: Lock, title: 'Verileriniz Sizde', desc: 'CV’niz sunucumuzda değil, tarayıcınızda saklanır. Kayıt yok, şifre yok; istediğiniz an yedek dosyası alın.' },
   ];
 
   const stats = [
-    { value: '5', label: 'Şablon (ATS dahil)' },
+    { value: String(TEMPLATE_COUNT), label: 'Profesyonel şablon' },
     { value: '18', label: 'Meslek Örneği' },
-    { value: 'PDF', label: 'Word · LinkedIn içe aktar' },
-    { value: '0₺', label: 'Canlı Önizleme' },
+    { value: '30 sn', label: 'Eski CV’yi içe aktar' },
+    { value: '0₺', label: 'ATS Sade PDF, filigransız' },
   ];
 
   const faqs = [
     {
       q: 'CVDoldur ücretsiz mi?',
-      a: 'CV oluşturma, tüm şablonlar, canlı önizleme, CV kalite skoru, ilan eşleştirme, başvuru takibi, günde 2 CV içe aktarma ve günde 3 AI yazım hakkı ücretsizdir. Filigransız PDF ve AI ile ilana özel CV uyarlama için paket gerekir (7 günlük ₺59, 30 günlük ₺149). Otomatik yenileme veya gizli abonelik yoktur.'
+      a: `Evet. ATS Sade şablonuyla filigransız PDF indirmek tamamen ücretsizdir ve süre sınırı yoktur. CV oluşturma, ${TEMPLATE_COUNT} şablonun canlı önizlemesi, CV kalite skoru, ilan eşleştirme, başvuru takibi, İlan Röntgeni, Madde Güçlendirici, E-posta Kontrolü, günde 2 CV içe aktarma ve günde 3 AI yazım hakkı da ücretsizdir. Diğer ${TEMPLATE_COUNT - 1} şablonda filigransız PDF ve AI ile ilana özel CV uyarlama için tek seferlik paket gerekir (7 günlük ₺59, 30 günlük ₺149). Otomatik yenileme veya gizli abonelik yoktur.`
     },
     {
       q: 'Eski CV\'mi veya LinkedIn profilimi yükleyebilir miyim?',
@@ -120,11 +140,11 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
     },
     {
       q: 'İlana özel CV ne işe yarar, neden para vermeliyim?',
-      a: 'Aynı CV ile her ilana başvurmak, ilanın istediği kelimeleri ve öncelikleri kaçırmanıza neden olur. Premium ile ilan metnini yapıştırırsınız; özet, başarı maddeleri ve ön yazı o ilana göre yeniden yazılır, olası mülakat soruları hazırlanır. Yalnızca CV\'nizdeki gerçek bilgiler kullanılır ve hiçbir şey siz onaylamadan CV\'ye yazılmaz. Ücretsiz sürümde ilan eşleştirme ve uyum yüzdesi zaten vardır; ücretli kısım, bu eksikleri sizin yerinize yazmasıdır.'
+      a: 'Aynı CV ile her ilana başvurmak, ilanın istediği kelimeleri ve öncelikleri kaçırmanıza neden olur. Paketle ilan metnini yapıştırırsınız; özet, başarı maddeleri ve ön yazı o ilana göre yeniden yazılır, olası mülakat soruları hazırlanır. Yalnızca CV\'nizdeki gerçek bilgiler kullanılır ve hiçbir şey siz onaylamadan CV\'ye yazılmaz. Ücretsiz sürümde ilan eşleştirme ve uyum yüzdesi zaten vardır; ücretli kısım, bu eksikleri sizin yerinize yazmasıdır.'
     },
     {
       q: 'Cihaz değiştirirsem veya tarayıcı verilerini silersem erişimim kaybolur mu?',
-      a: 'Hayır. Ödeme sonrası size bir sipariş kodu gösterilir (e-posta ayarlıysa e-postayla da gider). Menüden "Satın alımı geri yükle" bölümüne bu kodu ve ödemede kullandığınız e-postayı girerek 30 günlük erişiminizi geri getirirsiniz.'
+      a: 'Hayır. Ödeme sonrası size bir sipariş kodu gösterilir (e-posta ayarlıysa e-postayla da gider). Menüden "Satın alımı geri yükle" bölümüne bu kodu ve ödemede kullandığınız e-postayı girerek paket süreniz boyunca erişiminizi geri getirirsiniz. CV içeriğiniz tarayıcıda durduğu için menüdeki "Dışa Aktar" ile yedek almanızı öneririz.'
     },
     {
       q: 'ATS uyumlu ne demek?',
@@ -136,7 +156,11 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
     },
     {
       q: 'Hangi formatlarda indirebilirim?',
-      a: 'Filigransız A4 PDF (paketle; bilgisayarda metinli PDF, telefonda isterseniz tek dokunuşla görsel PDF).'
+      a: 'A4 PDF. ATS Sade şablonunda ücretsiz ve filigransız; diğer şablonlarda paketle filigransız. Bilgisayarda metinli PDF (ATS okur), telefonda isterseniz tek dokunuşla görsel PDF.'
+    },
+    {
+      q: 'İlan Röntgeni ve diğer araçlar yazdıklarımı kaydediyor mu?',
+      a: 'Hayır. İlan Röntgeni, Madde Güçlendirici ve E-posta Kontrolü tamamen tarayıcınızda çalışır; yapay zeka kullanmaz ve yazdığınız metin hiçbir yere gönderilmez. Yalnızca hangi aracın kaç kez açıldığı, içerik olmadan sayılır.'
     },
     {
       q: 'Verilerim güvende mi?',
@@ -152,7 +176,7 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-teal-600/30">C</div>
             <span className="font-bold text-xl tracking-tight leading-none">CV<span className="text-teal-300">Doldur</span></span>
           </a>
-          <nav className="hidden lg:flex items-center self-stretch gap-1 ml-auto" aria-label="Ana menü">
+          <nav className="hidden xl:flex items-center self-stretch gap-1 ml-auto" aria-label="Ana menü">
             {NAV.map((c) => (
               <div key={c.id} className="relative group flex items-center self-stretch">
                 <button type="button" className="px-3 py-2.5 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 group-hover:bg-white/10 group-hover:text-white rounded-[10px] whitespace-nowrap">{c.label} <span aria-hidden="true">▾</span></button>
@@ -169,15 +193,15 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
             <a href="#fiyatlar" className="px-3 py-2.5 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 rounded-[10px]">Fiyatlar</a>
             <a href="/iletisim" className="px-3 py-2.5 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 rounded-[10px]">İletişim</a>
           </nav>
-          <button onClick={onStart} className="ml-auto lg:ml-2 px-5 py-[13px] bg-white text-teal-900 rounded-xl text-sm font-bold leading-none hover:bg-teal-50 transition shadow-lg shadow-black/20 whitespace-nowrap">
+          <button onClick={onStart} className="ml-auto xl:ml-2 px-5 py-[13px] bg-white text-teal-900 rounded-xl text-sm font-bold leading-none hover:bg-teal-50 transition shadow-lg shadow-black/20 whitespace-nowrap">
             <span className="sm:hidden">CV Oluştur</span><span className="hidden sm:inline">Ücretsiz CV Oluştur</span>
           </button>
-          <button type="button" aria-label="Menü" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden p-2 -mr-2">
+          <button type="button" aria-label="Menü" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="xl:hidden p-2 -mr-2">
             <span className="block w-6 h-0.5 bg-white mb-1.5" /><span className="block w-6 h-0.5 bg-white mb-1.5" /><span className="block w-6 h-0.5 bg-white" />
           </button>
         </div>
         {menuOpen && (
-          <div className="lg:hidden absolute left-0 right-0 top-full z-40 bg-slate-900 border-t border-white/10 px-4 py-3 max-h-[75vh] overflow-auto">
+          <div className="xl:hidden absolute left-0 right-0 top-full z-40 bg-slate-900 border-t border-white/10 px-4 py-3 max-h-[75vh] overflow-auto">
             {NAV.map((c) => (
               <details key={c.id} className="border-b border-white/10">
                 <summary className="py-3 font-semibold cursor-pointer">{c.label}</summary>
@@ -194,52 +218,63 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
       </header>
 
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white">
+      <div ref={heroRef} className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-white">
         <div className="absolute inset-0 opacity-20" style={{
           backgroundImage: 'radial-gradient(circle at 20% 50%, #0d9488 0%, transparent 50%), radial-gradient(circle at 80% 20%, #1e40af 0%, transparent 40%)'
         }} />
-        
 
-        <section className="relative max-w-6xl mx-auto px-4 pt-14 pb-24 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-teal-500/20 border border-teal-400/30 text-teal-200 rounded-full text-sm font-medium mb-8 backdrop-blur-sm">
-            <Star size={14} className="fill-current text-amber-400" />
-            Yeni · Mevcut CV'nizi yükleyin, 30 saniyede yenileyin
-          </div>
-          
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 max-w-4xl mx-auto">
-            Profesyonel CV'nizi<br />
-            <span className="bg-gradient-to-r from-teal-300 via-cyan-200 to-teal-300 bg-clip-text text-transparent">
-              3 Dakikada Oluşturun
-            </span>
-          </h1>
-          
-          <p className="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-            ATS uyumlu şablonlar, iş ilanına göre eşleştirme ve kalite kontrolü.
-            Türkiye'ye özel alanlar, 18 meslek örneği, fiyatlar baştan açık.
-          </p>
+        <section className="relative max-w-6xl mx-auto px-4 pt-12 pb-24 xl:pt-14 grid gap-y-10 xl:grid-cols-[1.08fr_0.92fr] xl:gap-x-8 xl:items-center text-center xl:text-left">
+          <div className="xl:col-start-1 xl:row-start-1">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-teal-500/20 border border-teal-400/30 text-teal-200 rounded-full text-sm font-medium mb-7 backdrop-blur-sm">
+              <Star size={14} className="fill-current text-amber-400" />
+              Yeni: mevcut CV'nizi yükleyin, 30 saniyede yenileyin
+            </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-4">
-            <button
-              onClick={onStart}
-              className="group w-full sm:w-auto justify-center flex items-center gap-3 px-8 py-4 bg-teal-500 text-white rounded-2xl font-semibold text-lg hover:bg-teal-400 transition shadow-xl shadow-teal-500/30 hover:-translate-y-1"
-            >
-              Ücretsiz CV Oluştur
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition" />
-            </button>
-            {onImport && (
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] mb-6 max-w-4xl mx-auto xl:mx-0">
+              Profesyonel CV'nizi<br />
+              <span className="bg-gradient-to-r from-teal-300 via-cyan-200 to-teal-300 bg-clip-text text-transparent">
+                3 Dakikada Oluşturun
+              </span>
+            </h1>
+
+            <p className="text-lg sm:text-xl text-slate-300 max-w-[34rem] mx-auto xl:mx-0 mb-9 leading-relaxed">
+              CV'nizi yalnızca oluşturmayın, başvuracağınız işe göre hazırlayın. ATS uyumlu şablonlar,
+              ilan eşleştirme ve kalite kontrolü; askerlik, ehliyet ve KPSS gibi Türkiye'ye özel alanlarla.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center xl:justify-start items-center mb-6">
               <button
-                onClick={onImport}
-                className="w-full sm:w-auto justify-center flex items-center gap-2.5 px-7 py-4 bg-white/10 border border-white/25 text-white rounded-2xl font-semibold text-lg hover:bg-white/15 transition"
+                onClick={onStart}
+                className="group w-full sm:w-auto justify-center flex items-center gap-3 px-8 py-4 bg-teal-700 text-white rounded-2xl font-semibold text-lg hover:bg-teal-600 transition shadow-xl shadow-teal-500/30 hover:-translate-y-1"
               >
-                <FileUp size={20} />
-                Mevcut CV'mi yükle
+                Ücretsiz CV Oluştur
+                <ArrowRight size={20} className="group-hover:translate-x-1 transition" />
               </button>
-            )}
+              {onImport && (
+                <button
+                  onClick={onImport}
+                  className="w-full sm:w-auto justify-center flex items-center gap-2.5 px-7 py-4 bg-white/10 border border-white/25 text-white rounded-2xl font-semibold text-lg hover:bg-white/15 transition"
+                >
+                  <FileUp size={20} />
+                  Mevcut CV'mi yükle
+                </button>
+              )}
+            </div>
+            <ul className="flex flex-wrap justify-center xl:justify-start gap-x-5 gap-y-2 text-sm text-slate-300" aria-label="Kısaca">
+              {['Kayıt yok', 'ATS Sade ile ücretsiz, filigransız PDF', 'Abonelik yok', 'CV’niz tarayıcınızda saklanır'].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5"><Check size={15} className="text-teal-300" aria-hidden="true" />{t}</li>
+              ))}
+            </ul>
           </div>
-          <p className="text-sm text-slate-400 mb-14">Kayıt yok • Önizleme ücretsiz • PDF, Word veya LinkedIn PDF'i • Paketler ₺59’dan</p>
+
+          <div className="xl:col-start-2 xl:row-start-1 xl:row-span-2">
+            <Suspense fallback={<div className="hero-placeholder" aria-hidden="true" />}>
+              <HeroShowcase onPick={(t) => (onStartTemplate ? onStartTemplate(t) : onStart())} />
+            </Suspense>
+          </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+          <div className="xl:col-start-1 xl:row-start-2 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto xl:mx-0 w-full">
             {stats.map((s, i) => (
               <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl py-4 px-3">
                 <div className="text-2xl sm:text-3xl font-bold text-teal-300">{s.value}</div>
@@ -249,7 +284,6 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
           </div>
         </section>
       </div>
-
 
       {/* Role starters */}
       <section className="max-w-6xl mx-auto px-4 -mt-10 relative z-10 mb-8">
@@ -287,6 +321,19 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
         </div>
       </section>
 
+      {/* Ücretsiz araçlar (v9.2): hepsi tarayıcıda, kayıtsız */}
+      <section id="araclar" className="max-w-6xl mx-auto px-4 pt-14 pb-6">
+        <div className="max-w-2xl mb-7">
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 mb-3">Kayıt olmadan deneyin</h2>
+          <p className="text-slate-600 leading-relaxed">
+            Başvurmadan önce üç hızlı kontrol. Hepsi tarayıcınızda çalışır; yazdığınız hiçbir yere gönderilmez.
+          </p>
+        </div>
+        <Suspense fallback={<div className="tools-shell" style={{ minHeight: 420 }} aria-hidden="true" />}>
+          <LandingTools onUseJobAd={(t) => (onUseJobAd ? onUseJobAd(t) : onStart())} />
+        </Suspense>
+      </section>
+
       {/* Features */}
 
       <section id="ozellikler" className="max-w-6xl mx-auto px-4 py-20">
@@ -315,6 +362,37 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
         </div>
       </section>
 
+      {/* Karşılaştırma (v9.2) */}
+      <section className="max-w-4xl mx-auto px-4 pb-20" aria-labelledby="fark-baslik">
+        <h2 id="fark-baslik" className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-6 text-center">Birçok CV sitesinden farkı</h2>
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-slate-50 text-left">
+                <th scope="col" className="px-4 py-3 font-semibold text-slate-500 w-[30%]"><span className="sr-only">Konu</span></th>
+                <th scope="col" className="px-4 py-3 font-semibold text-slate-500">Birçok sitede</th>
+                <th scope="col" className="px-4 py-3 font-semibold text-teal-800 bg-teal-50/70">CVDoldur</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ['PDF indirme', 'Form bitince ödeme isteniyor', 'ATS Sade ile ücretsiz ve filigransız'],
+                ['Ödeme', 'Aylık, otomatik yenilenen abonelik', 'Tek seferlik paket, otomatik yenileme yok'],
+                ['Kayıt', 'Hesap açmak zorunlu', 'Gerekmez'],
+                ['Türkiye’ye özel alanlar', 'Genellikle yok', 'Askerlik, ehliyet ve SRC, KPSS/YDS, referans'],
+                ['CV’nizin durduğu yer', 'Şirketin sunucusu', 'Kendi tarayıcınız'],
+              ].map(([k, a, b]) => (
+                <tr key={k} className="border-t border-slate-100 align-top">
+                  <th scope="row" className="px-4 py-3 text-left font-semibold text-slate-800">{k}</th>
+                  <td className="px-4 py-3 text-slate-500"><span className="inline-flex gap-2"><Minus size={15} className="text-slate-400 shrink-0 mt-0.5" aria-hidden="true" />{a}</span></td>
+                  <td className="px-4 py-3 text-slate-900 bg-teal-50/40"><span className="inline-flex gap-2"><Check size={15} className="text-teal-600 shrink-0 mt-0.5" aria-hidden="true" />{b}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="bg-slate-100 py-16">
         <div className="max-w-4xl mx-auto px-4">
@@ -326,7 +404,7 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
               { step: '03', title: 'PDF İndir, Takip Et', desc: 'Şablon seçin, PDF\'inizi indirin; başvurularınızı tek yerden takip edin.' },
             ].map((item, i) => (
               <div key={i} className="text-center">
-                <div className="text-4xl font-bold text-teal-200 mb-3">{item.step}</div>
+                <div className="text-4xl font-bold text-teal-600 mb-3">{item.step}</div>
                 <h3 className="font-semibold text-lg text-slate-900 mb-2">{item.title}</h3>
                 <p className="text-sm text-slate-600">{item.desc}</p>
               </div>
@@ -416,20 +494,21 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
       <section id="fiyatlar" className="max-w-5xl mx-auto px-4 py-16">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-slate-900 mb-3">Fiyatlar</h2>
-          <p className="text-slate-600">Abonelik yok, otomatik yenileme yok. Ödeme PayTR güvencesiyle, kart bilgisi bizde saklanmaz.</p>
+          <p className="text-slate-600">Abonelik yok, otomatik yenileme yok. Kart bilgisi bizde saklanmaz.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { name: 'Ücretsiz', price: '₺0', note: 'Önizleme ve düzenleme', items: ['CV oluşturma, canlı önizleme (filigranlı)', '5 şablon, CV kalite skoru', 'CV içe aktarma (günde 2)', 'İlan eşleştirme (uyum %)', 'Başvuru takibi', 'Günlük 3 AI hakkı', '1 CV profili'] },
-            { name: 'Başlangıç', price: '₺59', note: '7 gün · tek seferlik', items: ['İlana özel CV uyarlama (günde 8 ilana kadar)', 'Filigransız PDF, tüm şablonlar', '3 CV profili', 'Ön yazı ve mülakat soruları'] },
-            { name: 'Pro', price: '₺149', note: '30 gün · tek seferlik', best: true, items: ['İlana özel CV uyarlama (günde 20 ilana kadar)', 'Filigransız PDF, tüm şablonlar', '10 CV profili: her ilana ayrı CV', 'Ön yazı ve mülakat soruları', 'Sipariş koduyla erişimi geri yükleme'] },
-            { name: 'Pro+', price: '₺499', note: '30 gün · tek seferlik', items: ['Başkaları için CV hazırlama ve teslim hakkı', 'İlana özel CV uyarlama (günde 66 ilana kadar)', '40 müşteri/CV profili', 'Kırtasiye, kariyer danışmanı, kurs için'] },
+            { name: 'Ücretsiz', price: '₺0', note: 'Süresiz, kayıt yok', lead: 'Temiz bir CV isteyenler için', items: ['ATS Sade şablonuyla filigransız PDF', `Diğer ${TEMPLATE_COUNT - 1} şablonda canlı önizleme`, 'CV kalite skoru ve ilan eşleştirme', 'İlan Röntgeni, Madde Güçlendirici', 'CV içe aktarma (günde 2)', 'Günde 3 AI yazım hakkı', 'Başvuru takibi, 1 CV profili'] },
+            { name: 'Başlangıç', price: '₺59', note: '7 gün, tek seferlik', lead: 'Bu hafta başvuracaklar için', items: [`${TEMPLATE_COUNT} şablonun tamamında filigransız PDF`, 'AI ile ilana özel CV uyarlama', 'AI ön yazı ve mülakat soruları', '3 CV profili'] },
+            { name: 'Pro', price: '₺149', note: '30 gün, tek seferlik', best: true, lead: 'Bir ay boyunca aktif iş arayanlar için', items: [`${TEMPLATE_COUNT} şablonun tamamında filigransız PDF`, 'Her ilana ayrı, AI ile uyarlanmış CV', 'AI ön yazı ve mülakat soruları', '10 CV profili', 'Sipariş koduyla başka cihazda kullanım'] },
+            { name: 'Pro+', price: '₺499', note: '30 gün, tek seferlik', lead: 'Başkaları için CV hazırlayanlar için', items: ['Müşterileri için CV hazırlama ve teslim hakkı', 'Yüksek AI uyarlama kapasitesi', '40 müşteri / CV profili', 'Kırtasiye, kariyer danışmanı, kurslar'] },
           ].map((pl) => (
             <div key={pl.name} className={`relative rounded-2xl p-6 bg-white border-2 ${pl.best ? 'border-teal-500 shadow-lg' : 'border-slate-200'}`}>
-              {pl.best && <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-600 text-white text-[10px] font-bold px-3 py-1 rounded-full">EN POPÜLER</span>}
+              {pl.best && <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-700 text-white text-[10px] font-bold px-3 py-1 rounded-full">EN POPÜLER</span>}
               <h3 className="font-semibold text-slate-900">{pl.name}</h3>
               <p className="text-4xl font-bold text-slate-900 mt-2">{pl.price}</p>
-              <p className="text-xs text-slate-500 mb-4">{pl.note}</p>
+              <p className="text-xs text-slate-500">{pl.note}</p>
+              <p className="text-sm font-medium text-teal-800 mt-2 mb-4">{pl.lead}</p>
               <ul className="space-y-2 mb-5">
                 {pl.items.map((it) => (
                   <li key={it} className="flex items-start gap-2 text-sm text-slate-700"><CheckCircle2 size={15} className="text-teal-600 shrink-0 mt-0.5" />{it}</li>
@@ -441,7 +520,7 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
             </div>
           ))}
         </div>
-        <p className="text-center text-xs text-slate-500 mt-5">AI hakkı adil kullanım içindir: bir ilan uyarlaması 3 hak sayılır. Planlar kişisel kullanım içindir; başkaları için CV hazırlamak yalnızca Pro+ planında serbesttir.</p>
+        <p className="text-center text-xs text-slate-500 mt-5 max-w-3xl mx-auto">Adil kullanım: günde en fazla Başlangıç’ta 8, Pro’da 20, Pro+’da 66 ilana özel uyarlama. Planlar kişisel kullanım içindir; başkaları için CV hazırlamak yalnızca Pro+ planında serbesttir.</p>
         <p className="text-center text-xs text-slate-500 mt-6">
           Dijital hizmettir; ödeme sonrası anında ifa edilir. <a href="/mesafeli-satis-sozlesmesi" className="underline">Mesafeli Satış Sözleşmesi</a> · <a href="/iptal-ve-iade" className="underline">İptal ve İade</a> · <a href="/iletisim" className="underline">İletişim</a>
         </p>
@@ -485,25 +564,25 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
         </div>
       </section>
 
-      <footer className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-slate-300 pt-14 pb-7 px-4 sm:px-6">
+      <footer className="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 text-slate-300 pt-14 pb-24 xl:pb-7 px-4 sm:px-6">
         <div className="max-w-[1180px] mx-auto grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="sm:col-span-2 lg:col-span-1">
             <a href="/" className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-teal-600/30">C</div>
               <span className="font-bold text-white text-xl tracking-tight leading-none">CV<span className="text-teal-300">Doldur</span></span>
             </a>
-            <p className="text-[13px] text-slate-400 leading-relaxed my-3.5 max-w-[300px]">Türkiye için tasarlanmış, yapay zeka destekli CV oluşturucu. Önizleme ve düzenleme ücretsiz; üyelik ve otomatik yenileme yok.</p>
+            <p className="text-[13px] text-slate-400 leading-relaxed my-3.5 max-w-[300px]">Türkiye için tasarlanmış, yapay zeka destekli CV oluşturucu. ATS Sade ile PDF ücretsiz; üyelik ve otomatik yenileme yok.</p>
             <button onClick={onStart} className="px-5 py-[13px] bg-white text-teal-900 rounded-xl text-sm font-bold leading-none hover:bg-teal-50 transition shadow-lg shadow-black/20">Ücretsiz CV Oluştur</button>
           </div>
           {NAV.slice(0, 3).map((c) => (
             <div key={c.id}>
-              <h4 className="text-white font-semibold text-sm mb-3">{c.label}</h4>
+              <h3 className="text-white font-semibold text-sm mb-3">{c.label}</h3>
               {c.items.slice(0, 7).map((i) => (<a key={i.href} href={i.href} className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">{i.label}</a>))}
               <a href={`/rehberler#${c.id}`} className="block text-[13px] py-1 text-teal-300 font-semibold">Tümü →</a>
             </div>
           ))}
           <div>
-            <h4 className="text-white font-semibold text-sm mb-3">Kurumsal</h4>
+            <h3 className="text-white font-semibold text-sm mb-3">Kurumsal</h3>
             <a href="/rehberler" className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">Tüm Rehberler</a>
             <a href="/profesyonel-cv-hazirlama-hizmeti" className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">Profesyonel CV Hizmeti</a>
             {LEGAL_LINKS.map((l) => (<a key={l.href} href={l.href} className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">{l.label}</a>))}
@@ -524,6 +603,12 @@ export default function Landing({ onStart, onApplyStarter, onImport }: LandingPr
           </a>
         </div>
       </footer>
+
+      {/* Telefonda alt çağrı çubuğu: hero ekrandan çıkınca */}
+      <div className={`landing-sticky ${sticky ? 'is-on' : ''}`} aria-hidden={!sticky}>
+        <button onClick={onStart} tabIndex={sticky ? 0 : -1} className="flex-1 rounded-xl bg-teal-700 py-3 text-sm font-semibold text-white">Ücretsiz CV Oluştur</button>
+        {onImport && <button onClick={onImport} tabIndex={sticky ? 0 : -1} className="rounded-xl border border-white/25 px-4 py-3 text-sm font-semibold text-white">CV’mi yükle</button>}
+      </div>
     </div>
   );
 }

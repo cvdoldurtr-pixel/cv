@@ -1,112 +1,125 @@
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { CVData, SectionVisibility, SectionKey, defaultSectionOrder } from '../../types/cv';
-import { ChevronUp, ChevronDown } from 'lucide-react';
+import { ChevronUp, ChevronDown, Check } from 'lucide-react';
+import TemplateView from '../templates/TemplateView';
+import { TEMPLATES, TEMPLATE_FILTERS, TEMPLATE_COUNT, templateMeta, type TemplateMeta, type TemplateTag } from '../../utils/templates';
+import { HERO_SAMPLE } from '../../utils/heroSample';
+import { SAMPLE_AVATAR } from '../../utils/sampleAvatar';
 
 interface Props {
   data: CVData;
   setData: React.Dispatch<React.SetStateAction<CVData>>;
 }
 
-const templates = [
-  {
-    id: 'ats',
-    name: 'ATS Sade',
-    desc: 'Robotların en kolay okuduğu düzen',
-    preview: (
-      <div className="w-full h-full bg-white p-1.5 text-[4px] leading-tight overflow-hidden font-sans">
-        <div className="font-bold text-[5px]">AD SOYAD</div>
-        <div className="text-slate-500 mb-1">email | telefon | şehir</div>
-        <div className="font-bold border-b border-slate-400 mb-0.5">PROFESYONEL ÖZET</div>
-        <div className="bg-slate-100 h-1.5 rounded mb-1" />
-        <div className="font-bold border-b border-slate-400 mb-0.5">İŞ DENEYİMİ</div>
-        <div className="bg-slate-100 h-1.5 rounded mb-0.5" />
-        <div className="bg-slate-100 h-1.5 rounded w-3/4" />
-      </div>
-    ),
-  },
-  {
-    id: 'modern',
-    name: 'Modern',
-    desc: 'Temiz, ATS dostu, tek sütun',
-    preview: (
-      <div className="w-full h-full bg-white p-1.5 text-[4px] leading-tight overflow-hidden">
-        <div className="border-b-2 border-teal-600 pb-1 mb-1">
-          <div className="font-bold text-[5px]">Ad Soyad</div>
-          <div className="text-teal-600">Pozisyon</div>
-          <div className="text-slate-400">email · telefon</div>
-        </div>
-        <div className="font-bold text-teal-700 mb-0.5">ÖZET</div>
-        <div className="bg-slate-100 h-2 rounded mb-1" />
-        <div className="font-bold text-teal-700 mb-0.5">DENEYİM</div>
-        <div className="bg-slate-100 h-1.5 rounded mb-0.5" />
-        <div className="bg-slate-100 h-1.5 rounded w-3/4" />
-      </div>
-    ),
-  },
-  {
-    id: 'classic',
-    name: 'Klasik',
-    desc: 'Geleneksel, kurumsal',
-    preview: (
-      <div className="w-full h-full bg-white p-1.5 text-[4px] leading-tight overflow-hidden">
-        <div className="text-center border-b border-slate-300 pb-1 mb-1">
-          <div className="font-bold text-[5px] uppercase tracking-wide">Ad Soyad</div>
-          <div className="text-slate-500">Pozisyon</div>
-        </div>
-        <div className="font-bold border-b border-slate-200 mb-0.5">İŞ DENEYİMİ</div>
-        <div className="bg-slate-100 h-1.5 rounded mb-0.5" />
-        <div className="bg-slate-100 h-1.5 rounded w-4/5 mb-1" />
-        <div className="font-bold border-b border-slate-200 mb-0.5">EĞİTİM</div>
-        <div className="bg-slate-100 h-1.5 rounded w-2/3" />
-      </div>
-    ),
-  },
-  {
-    id: 'sidebar',
-    name: 'Yan Sütun',
-    desc: 'İki sütun, fotoğraflı (küçük firmalar için)',
-    preview: (
-      <div className="w-full h-full bg-white flex text-[4px] leading-tight overflow-hidden">
-        <div className="w-1/3 bg-teal-700 text-white p-1">
-          <div className="w-4 h-4 rounded-full bg-teal-500 mx-auto mb-1" />
-          <div className="font-bold text-center mb-0.5">Ad</div>
-          <div className="bg-teal-600 h-1 rounded mb-0.5" />
-          <div className="bg-teal-600 h-1 rounded w-3/4 mx-auto" />
-        </div>
-        <div className="flex-1 p-1">
-          <div className="font-bold text-teal-700 mb-0.5">DENEYİM</div>
-          <div className="bg-slate-100 h-1.5 rounded mb-0.5" />
-          <div className="bg-slate-100 h-1.5 rounded w-3/4" />
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: 'minimal',
-    name: 'Minimal',
-    desc: 'Sade ve şık',
-    preview: (
-      <div className="w-full h-full bg-white p-1.5 text-[4px] leading-tight overflow-hidden">
-        <div className="mb-1">
-          <div className="font-bold text-[5px]">Ad Soyad</div>
-          <div className="text-slate-400">Pozisyon · Şehir</div>
-        </div>
-        <div className="h-px bg-slate-200 mb-1" />
-        <div className="text-slate-500 mb-0.5">Deneyim</div>
-        <div className="bg-slate-50 h-1.5 rounded mb-0.5" />
-        <div className="bg-slate-50 h-1.5 rounded w-2/3" />
-      </div>
-    ),
-  },
+const colors = [
+  { id: '#0f766e', name: 'Turkuaz' },
+  { id: '#0e7490', name: 'Petrol' },
+  { id: '#1e40af', name: 'Mavi' },
+  { id: '#1e3a8a', name: 'Lacivert' },
+  { id: '#7c3aed', name: 'Mor' },
+  { id: '#5b21b6', name: 'Koyu mor' },
+  { id: '#be123c', name: 'Kırmızı' },
+  { id: '#7f1d1d', name: 'Bordo' },
+  { id: '#b45309', name: 'Kehribar' },
+  { id: '#9a3412', name: 'Kiremit' },
+  { id: '#059669', name: 'Yeşil' },
+  { id: '#14532d', name: 'Orman' },
+  { id: '#334155', name: 'Antrasit' },
+  { id: '#0f172a', name: 'Siyah' },
 ];
 
-const colors = [
-  { id: '#0f766e', name: 'Teal' },
-  { id: '#1e40af', name: 'Mavi' },
-  { id: '#7c3aed', name: 'Mor' },
-  { id: '#be123c', name: 'Bordo' },
-  { id: '#0f172a', name: 'Siyah' },
-  { id: '#059669', name: 'Yeşil' },
-];
+/* ---------- Şablon galerisi: her şablon kullanıcının kendi bilgileriyle küçük resim olarak çizilir ---------- */
+const A4_W = 794;
+const Thumb = memo(function Thumb({ data, scale, height }: { data: CVData; scale: number; height: number }) {
+  return (
+    <div className="relative overflow-hidden bg-white" style={{ height }}>
+      <div style={{ width: A4_W, transform: `scale(${scale})`, transformOrigin: '0 0', pointerEvents: 'none' }}>
+        <TemplateView data={data} />
+      </div>
+    </div>
+  );
+});
+
+function TemplateGallery({ data, setData }: { data: CVData; setData: Props['setData'] }) {
+  const [filter, setFilter] = useState<'all' | TemplateTag>('all');
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [colW, setColW] = useState(200);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const calc = () => setColW(Math.max(120, Math.floor((el.clientWidth - 12) / 2)));
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const scale = colW / A4_W;
+  const thumbH = Math.round(colW * 1.22);
+
+  // Kullanıcının bilgileri varsa küçük resimler onunla, yoksa örnek CV ile çizilir
+  const own = !!data.personal.fullName.trim();
+  const base = useMemo<CVData>(
+    () => (own
+      ? { ...data, sections: { ...data.sections, coverLetter: false } }
+      : { ...HERO_SAMPLE, personal: { ...HERO_SAMPLE.personal, photo: SAMPLE_AVATAR }, language: data.language }),
+    // Küçük resimler yalnızca içerik değişince yeniden çizilir
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [own, data.personal, data.experiences, data.educations, data.skills, data.languages, data.certificates, data.projects, data.references, data.referencesOnRequest, data.sections, data.sectionOrder, data.language, data.density],
+  );
+  const list = filter === 'all' ? TEMPLATES : TEMPLATES.filter((t) => t.tags.includes(filter));
+  const pick = (t: TemplateMeta) => setData((p) => ({ ...p, template: t.id, color: t.color || p.color }));
+  const current = templateMeta(data.template);
+
+  return (
+    <section>
+      <div className="flex items-baseline justify-between gap-3 mb-1">
+        <h3 className="font-semibold text-slate-800">Şablon seçin</h3>
+        <span className="text-xs text-slate-500">{TEMPLATE_COUNT} şablon</span>
+      </div>
+      <p className="text-xs text-slate-500 mb-3">
+        {own ? 'Küçük resimler sizin bilgilerinizle çizildi.' : 'Bilgilerinizi girdikçe küçük resimler sizin CV’nizi gösterir.'} ATS Sade ücretsiz ve filigransızdır.
+      </p>
+      <div className="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Şablon filtresi">
+        {TEMPLATE_FILTERS.map((f) => {
+          const n = f.id === 'all' ? TEMPLATE_COUNT : TEMPLATES.filter((t) => t.tags.includes(f.id as TemplateTag)).length;
+          return (
+            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${filter === f.id ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'}`}>
+              {f.label} <span className={filter === f.id ? 'text-teal-100' : 'text-slate-400'}>{n}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div ref={gridRef} className="grid grid-cols-2 gap-3">
+        {list.map((t) => {
+          const on = data.template === t.id;
+          return (
+            <div key={t.id} className={`rounded-xl border-2 overflow-hidden bg-white transition ${on ? 'border-teal-600 ring-2 ring-teal-200' : 'border-slate-200 hover:border-slate-300'}`}
+              style={{ contentVisibility: 'auto', containIntrinsicSize: `auto ${thumbH + 64}px` }}>
+              <div className="relative cursor-pointer" onClick={() => pick(t)} aria-hidden="true">
+                <Thumb data={{ ...base, template: t.id, color: t.color || (own ? data.color : '#0f766e') }} scale={scale} height={thumbH} />
+                {t.free && <span className="absolute bottom-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">Ücretsiz</span>}
+                {on && <span className="absolute top-2 right-2 w-6 h-6 bg-teal-600 text-white rounded-full flex items-center justify-center shadow"><Check size={14} strokeWidth={3} /></span>}
+              </div>
+              <button type="button" aria-pressed={on} onClick={() => pick(t)} className="w-full text-left px-2.5 py-2 border-t border-slate-100 hover:bg-slate-50">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="font-medium text-slate-900 text-sm">{t.name}</span>
+                  <span className={`shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded ${t.ats === 'yuksek' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>ATS {t.ats === 'yuksek' ? 'yüksek' : 'orta'}</span>
+                </span>
+                <span className="block text-[11px] text-slate-500 mt-0.5 leading-snug">{t.desc}</span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      <p className="text-xs text-slate-500 mt-3">
+        Seçili: <b className="text-slate-700">{current.name}</b>. {current.ats === 'yuksek'
+          ? 'Tek sütunlu; Kariyer.net, LinkedIn ve büyük şirketlerin ATS sistemleri sorunsuz okur.'
+          : 'Tasarımlı düzen; elden, e-postayla veya küçük firmalara başvuruda öne çıkar. Büyük şirket ilanlarında “ATS uyumlu” filtresindeki şablonları tercih edin.'}
+      </p>
+    </section>
+  );
+}
 
 const sectionLabels: { key: SectionKey; label: string }[] = [
   { key: 'summary', label: 'Profesyonel Özet' },
@@ -167,48 +180,17 @@ export default function TemplateForm({ data, setData }: Props) {
         </div>
       </section>
 
-      <section>
-        <h3 className="font-semibold text-slate-800 mb-3">Şablon Seçin</h3>
-        <div className="grid grid-cols-2 gap-3">
-          {templates.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              aria-pressed={data.template === t.id}
-              onClick={() => setData((p) => ({ ...p, template: t.id }))}
-              className={`rounded-xl border-2 text-left transition overflow-hidden ${
-                data.template === t.id
-                  ? 'border-teal-600 ring-2 ring-teal-200'
-                  : 'border-slate-200 hover:border-slate-300'
-              }`}
-            >
-              <div className="h-20 bg-slate-50 border-b border-slate-100 relative">
-                {t.preview}
-                {data.template === t.id && (
-                  <div className="absolute top-1 right-1 w-5 h-5 bg-teal-600 rounded-full flex items-center justify-center">
-                    <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                )}
-              </div>
-              <div className="p-2.5">
-                <div className="font-medium text-slate-900 text-sm">{t.name}</div>
-                <div className="text-[11px] text-slate-500 mt-0.5">{t.desc}</div>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
+      <TemplateGallery data={data} setData={setData} />
 
       <section>
-        <h3 className="font-semibold text-slate-800 mb-3">Ana Renk</h3>
-        <div className="flex flex-wrap gap-3">
+        <h3 className="font-semibold text-slate-800 mb-1">Ana renk</h3>
+        <p className="text-xs text-slate-500 mb-3">Her şablon kendi rengiyle gelir; buradan istediğiniz gibi değiştirin.</p>
+        <div className="flex flex-wrap gap-2.5">
           {colors.map((c) => (
             <button
               key={c.id}
               onClick={() => setData((p) => ({ ...p, color: c.id }))}
-              className={`w-10 h-10 rounded-full border-2 transition ${
+              className={`w-9 h-9 rounded-full border-2 transition ${
                 data.color === c.id ? 'border-slate-900 scale-110' : 'border-transparent'
               }`}
               style={{ backgroundColor: c.id }}
@@ -241,7 +223,7 @@ export default function TemplateForm({ data, setData }: Props) {
 
       <section>
         <h3 className="font-semibold text-slate-800 mb-1">Bölüm sırası</h3>
-        <p className="text-xs text-slate-500 mb-3">Yukarı / aşağı ile sırayı değiştirin. Yan Sütun şablonunda yetenek ve diller sol sütunda kalır.</p>
+        <p className="text-xs text-slate-500 mb-3">Yukarı / aşağı ile sırayı değiştirin. İki sütunlu şablonlarda yetenek ve diller yan sütunda kalır.</p>
         <div className="space-y-1.5">
           {order.filter((k) => k !== 'coverLetter').map((key, index) => {
             const label = sectionLabels.find((s) => s.key === key)?.label || key;
@@ -308,9 +290,9 @@ export default function TemplateForm({ data, setData }: Props) {
       <div className="bg-teal-50 rounded-xl p-4 text-sm text-teal-800">
         <p className="font-medium mb-1">ATS İpucu</p>
         <p>
-          Büyük şirketler ve kurumsal ilanlar için “ATS Sade” veya “Modern” en güvenli seçeneklerdir.
-          Kariyer.net, LinkedIn ve İŞKUR'a yüklerken tek sütunlu şablon kullanın; Yan Sütun daha çok elden/e-postayla
-          verilen başvurular için uygundur.
+          Büyük şirketler ve kurumsal ilanlar için “ATS uyumlu” filtresindeki tek sütunlu şablonlar (ATS Sade, Modern,
+          Kurumsal, Yönetici…) en güvenli seçeneklerdir. İki sütunlu ve renkli bantlı şablonlar elden, e-postayla veya
+          küçük firmalara verilen başvurularda öne çıkar.
         </p>
       </div>
     </div>

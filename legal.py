@@ -19,7 +19,7 @@ import datetime as _d2
 _n=_d2.date.today()
 UPD = f'{_n.day} {_AY[_n.month-1]} {_n.year}'
 
-def _page(slug, title, desc, body, updated=True):
+def _page(slug, title, desc, body, updated=True, wide=False):
     robots = 'noindex, follow' if _ph else 'index, follow'
     return f'''<!doctype html>
 <html lang="tr">
@@ -41,7 +41,7 @@ def _page(slug, title, desc, body, updated=True):
     <a href="/" class="g-logo"><div class="g-logo-mark">C</div><div class="g-logo-text">CV<span>Doldur</span></div></a>
     <a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a>
   </div></header>
-  <main class="g-article">
+  <main class="g-article{' c-wide' if wide else ''}">
     <nav class="g-crumb"><a href="/">Ana Sayfa</a> / {_e(title)}</nav>
     <h1>{_e(title)}</h1>
     {('<p class="g-lede">Son güncelleme: ' + UPD + '</p>') if updated else ''}
@@ -119,7 +119,7 @@ PAGES['kvkk-aydinlatma-metni'] = ('KVKK Aydınlatma Metni', '6698 sayılı KVKK 
 
 PAGES['kullanim-sartlari'] = ('Kullanım Şartları', 'CVDoldur kullanım şartları: hizmetin kapsamı, AI içerik sorumluluğu, ücretli planlar ve sınırlamalar.', f'''
     <h2>1. Hizmet</h2>
-    <p>CVDoldur, kullanıcıların tarayıcıda CV hazırlamasını sağlayan bir araçtır. Önizleme ücretsizdir; filigransız PDF çıktısı ve gelişmiş AI kullanımı ücretli planlarla sunulur.</p>
+    <p>CVDoldur, kullanıcıların tarayıcıda CV hazırlamasını sağlayan bir araçtır. ATS Sade şablonunda PDF çıktısı ücretsizdir; diğer şablonlarda filigransız PDF çıktısı ve gelişmiş AI kullanımı ücretli planlarla sunulur.</p>
     <h2>2. Planlar</h2>
     <ul>
       <li><strong>Başlangıç (7 gün):</strong> ilana özel CV uyarlama, filigransız PDF, tüm şablonlar, günlük 24 AI hakkı (bir ilan uyarlaması 3 hak), 3 CV profili.</li>
@@ -178,47 +178,113 @@ PAGES['iptal-ve-iade'] = ('İptal ve İade Koşulları', 'CVDoldur iptal ve iade
     <h2>Nasıl başvurulur?</h2>
     <p>{S['eposta']} adresine sipariş numaranız ve ödemede kullandığınız e-posta ile yazın. Onaylanan iadeler, ödemenin yapıldığı karta ödeme kuruluşu üzerinden yapılır; bankanıza göre yansıma süresi değişebilir.</p>''')
 
-PAGES['iletisim'] = ('İletişim', 'CVDoldur iletişim formu: destek, iade ve KVKK başvuruları için bize yazın.', f'''
-    <p class="g-contact-intro">Destek, sipariş ve iade soruları için formu doldurun; iş günlerinde genellikle 1-2 gün içinde dönüş yapıyoruz.</p>
-    <form class="g-form" id="g-contact" action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
-      <input type="hidden" name="subject" value="CVDoldur iletişim formu">
-      <input type="hidden" name="from_name" value="CVDoldur">
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-      <div class="g-form-row">
-        <label>Ad Soyad<input type="text" name="name" required autocomplete="name"></label>
-        <label>E-posta<input type="email" name="email" required autocomplete="email"></label>
-      </div>
-      <div class="g-form-row">
-        <label>Konu<select name="topic"><option>Destek</option><option>Sipariş / ödeme</option><option>İade</option><option>Kişisel veri (KVKK) talebi</option><option>Diğer</option></select></label>
-        <label><span>Sipariş kodu <em>(varsa)</em></span><input type="text" name="order" autocomplete="off" placeholder="CV ile başlayan kod"></label>
-      </div>
-      <label>Mesajınız<textarea name="message" rows="6" required></textarea></label>
-      <p class="g-form-note">Sipariş kodu, ödeme sonrası ekranda ve e-postada gösterilen koddur; ödeme ile ilgili bir sorunuz yoksa boş bırakabilirsiniz. Mesajınız yalnızca size yanıt vermek için kullanılır ve form hizmeti (Web3Forms) üzerinden bize iletilir. Ayrıntılar: <a href="/kvkk-aydinlatma-metni">KVKK Aydınlatma Metni</a>.</p>
-      <button type="submit" class="g-cta-btn">Mesajı Gönder</button>
-      <p class="g-form-status" id="g-contact-status" role="status" aria-live="polite"></p>
-    </form>
+_CONTACT_JS = """
     <script>
-    (function(){{
-      var f=document.getElementById('g-contact'),st=document.getElementById('g-contact-status'),btn=f.querySelector('button');
-      f.addEventListener('submit',function(e){{
-        e.preventDefault(); st.className='g-form-status';
-        if(!f.checkValidity()){{f.reportValidity();return}}
+    (function(){
+      var f=document.getElementById('g-contact'); if(!f) return;
+      var st=document.getElementById('g-contact-status'), btn=f.querySelector('button[type=submit]');
+      var order=document.getElementById('c-order'), msg=f.elements.message, cnt=document.getElementById('c-count');
+      var done=document.getElementById('c-done'), MAIL='@@MAIL@@';
+      function topic(){ var r=f.querySelector('input[name=topic]:checked'); return r?r.value:'Destek'; }
+      function sync(){ var t=topic(), show=(t==='Sipariş / ödeme'||t==='İade'); order.hidden=!show; if(!show) order.querySelector('input').value=''; }
+      var map={odeme:'Sipariş / ödeme',siparis:'Sipariş / ödeme',iade:'İade',kurumsal:'Kurumsal (Pro+)',kvkk:'Kişisel veri (KVKK) talebi',oneri:'Öneri veya hata'};
+      var q=(location.search.match(/[?&]konu=([^&]+)/)||[])[1];
+      if(q&&map[q]){ var el=f.querySelector('input[name=topic][value="'+map[q]+'"]'); if(el) el.checked=true; }
+      f.addEventListener('change',function(e){ if(e.target.name==='topic') sync(); });
+      function count(){ cnt.textContent=msg.value.length+' / 2000'; }
+      msg.addEventListener('input',count); sync(); count();
+      function showDone(mail){ f.hidden=true; done.hidden=false; document.getElementById('c-done-mail').textContent=mail; done.focus(); f.reset(); sync(); count(); }
+      document.getElementById('c-again').addEventListener('click',function(){ done.hidden=true; f.hidden=false; f.elements.name.focus(); });
+      f.addEventListener('submit',function(e){
+        e.preventDefault(); st.textContent=''; st.className='c-status';
+        if(!f.checkValidity()){ f.reportValidity(); return; }
+        if(btn.disabled) return;
+        var data={}; new FormData(f).forEach(function(v,k){ data[k]=typeof v==='string'?v.trim():v; });
+        if(data.botcheck){ showDone(data.email); return; }
+        data.subject='CVDoldur · '+topic()+' · '+data.name;
+        data.replyto=data.email;
+        if(!data.order) delete data.order;
         btn.disabled=true; btn.textContent='Gönderiliyor…';
-        fetch(f.action,{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify(Object.fromEntries(new FormData(f)))}})
-          .then(function(r){{return r.json()}})
-          .then(function(d){{ if(d.success){{f.reset();st.textContent='Mesajınız alındı, teşekkürler. En kısa sürede dönüş yapacağız.';st.className='g-form-status ok'}} else throw 0 }})
-          .catch(function(){{st.textContent='Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.';st.className='g-form-status err'}})
-          .finally(function(){{btn.disabled=false;btn.textContent='Mesajı Gönder'}});
-      }});
-    }})();
-    </script>
-    <h2>Satıcı bilgileri</h2>
-    {_seller_box}''', False)
+        var ctrl=('AbortController' in window)?new AbortController():null;
+        var tm=setTimeout(function(){ if(ctrl) ctrl.abort(); },15000);
+        fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+          .then(function(r){ return r.json().catch(function(){ return {}; }); })
+          .then(function(d){ if(d&&d.success){ showDone(data.email); } else { throw 0; } })
+          .catch(function(){ st.innerHTML='Mesaj gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin ya da <a href="mailto:'+MAIL+'">'+MAIL+'</a> adresine yazın.'; st.className='c-status err'; })
+          .then(function(){ clearTimeout(tm); btn.disabled=false; btn.textContent='Mesajı gönder'; });
+      });
+    })();
+    </script>"""
 
+_TOPICS = ['Destek', 'Sipariş / ödeme', 'İade', 'Öneri veya hata', 'Kurumsal (Pro+)', 'Kişisel veri (KVKK) talebi']
+_topic_html = ''.join(
+    f'<label><input type="radio" name="topic" value="{_e(t)}"{" checked" if i == 0 else ""}><span>{_e(t)}</span></label>'
+    for i, t in enumerate(_TOPICS))
+
+PAGES['iletisim'] = ('İletişim', 'CVDoldur iletişim formu: destek, sipariş, iade, kurumsal kullanım ve KVKK talepleri için bize yazın.', f'''
+    <div class="c-wrap">
+    <p class="g-contact-intro">Sorunuzu yazın; iş günlerinde genellikle 1-2 gün içinde e-postayla yanıtlıyoruz.</p>
+    <div class="c-grid">
+      <div>
+        <form class="g-form" id="g-contact" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
+          <input type="hidden" name="from_name" value="CVDoldur İletişim">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+          <fieldset class="c-topics"><legend>Konu</legend>{_topic_html}</fieldset>
+          <div class="g-form-row">
+            <label>Ad soyad<input type="text" name="name" required autocomplete="name" maxlength="80"></label>
+            <label>E-posta<input type="email" name="email" required autocomplete="email" maxlength="120" placeholder="yanıtı buraya göndereceğiz"></label>
+          </div>
+          <label id="c-order" hidden>Sipariş kodu <span class="c-hint">Ödeme sonrası ekranda ve e-postada gösterilen, CV ile başlayan kod</span><input type="text" name="order" autocomplete="off" maxlength="60" placeholder="CV…"></label>
+          <label>Mesajınız<textarea name="message" rows="6" required minlength="10" maxlength="2000" placeholder="Ne oldu, ne bekliyordunuz? Ekran adı veya adım yazmanız çözümü hızlandırır."></textarea><span class="c-count" id="c-count" aria-hidden="true">0 / 2000</span></label>
+          <p class="g-form-note">Mesajınız yalnızca size yanıt vermek için kullanılır ve form hizmeti (Web3Forms) üzerinden bize iletilir. Ayrıntılar: <a href="/kvkk-aydinlatma-metni">KVKK Aydınlatma Metni</a>.</p>
+          <button type="submit" class="g-cta-btn">Mesajı gönder</button>
+          <p class="c-status" id="g-contact-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="c-done" id="c-done" hidden tabindex="-1" role="status">
+          <div class="c-done-icon" aria-hidden="true">✓</div>
+          <h2>Mesajınız alındı</h2>
+          <p>Yanıtımızı <b id="c-done-mail"></b> adresine göndereceğiz. İş günlerinde genellikle 1-2 gün içinde dönüyoruz.</p>
+          <button type="button" class="c-link" id="c-again">Yeni mesaj yaz</button>
+        </div>
+      </div>
+      <aside class="c-side">
+        <section class="c-card">
+          <h2>Önce bunlara bakın</h2>
+          <a class="c-quick" href="/?restore=1"><b>Paketim görünmüyor</b><span>Sipariş kodu ve e-postanızla erişiminizi geri yükleyin.</span></a>
+          <a class="c-quick" href="/#sss"><b>Sık sorulan sorular</b><span>Ücretsiz özellikler, ATS, İngilizce CV, verileriniz.</span></a>
+          <a class="c-quick" href="/iptal-ve-iade"><b>İptal ve iade</b><span>Hangi durumlarda iade yapılır, nasıl istenir.</span></a>
+          <a class="c-quick" href="/kvkk-aydinlatma-metni"><b>Kişisel verileriniz</b><span>Hangi veri nerede tutulur, haklarınız neler.</span></a>
+        </section>
+        <section class="c-card c-facts">
+          <p><b>Yanıt süresi</b><span>İş günlerinde 1-2 gün</span></p>
+          <p><b>Kurumsal kullanım</b><span>Kırtasiye, kariyer danışmanı ve kurslar için Pro+: konu olarak “Kurumsal”ı seçin.</span></p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="c-faq" aria-labelledby="c-faq-h">
+      <h2 id="c-faq-h">Sık gelen sorular</h2>
+      <details><summary>Ödeme yaptım ama paket açılmadı</summary><p>Ödeme onayı birkaç dakika sürebilir. Sayfayı yenileyin; açılmazsa menüden “Satın alımı geri yükle”ye sipariş kodunuzu ve ödemede kullandığınız e-postayı girin. Sorun sürerse formda “Sipariş / ödeme” konusunu seçip sipariş kodunuzu yazın.</p></details>
+      <details><summary>Sipariş kodumu kaybettim</summary><p>Formda “Sipariş / ödeme” konusunu seçin; ödemede kullandığınız e-posta adresini ve yaklaşık ödeme tarihini yazın. Kontrol edip kodunuzu size iletiriz.</p></details>
+      <details><summary>CV’m başka bilgisayarda görünmüyor</summary><p>CV’niz sunucumuzda değil, kullandığınız tarayıcıda saklanır. Menüden “Yedek al” ile indirdiğiniz dosyayı diğer cihazda “Yedeği geri yükle” ile açabilirsiniz.</p></details>
+      <details><summary>Kişisel verilerimin silinmesini istiyorum</summary><p>Formda “Kişisel veri (KVKK) talebi” konusunu seçin; talebinizi en geç 30 gün içinde yanıtlarız. CV içeriğiniz zaten sunucumuzda tutulmaz.</p></details>
+    </section>
+
+    <section class="c-legal" aria-labelledby="c-legal-h">
+      <h2 id="c-legal-h">Satıcı ve veri sorumlusu bilgileri</h2>
+      <p class="c-legal-note">6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun ve KVKK gereği yayımlanır.</p>
+      {_seller_box}
+    </section>
+    </div>''' + _CONTACT_JS.replace('@@MAIL@@', SELLER['eposta']), False, True)
+
+# LEGAL_ONLY=iletisim gibi verilirse yalnız o sayfalar yeniden yazılır (diğerlerinin "son güncelleme" tarihi değişmez)
+_only = [x for x in _os.environ.get('LEGAL_ONLY', '').split(',') if x]
 for slug, v in PAGES.items():
+    if _only and slug not in _only:
+        continue
     t, d, b = v[:3]
-    open(f'{PUB}/{slug}.html', 'w', encoding='utf-8').write(_page(slug, t, d, b, v[3] if len(v) > 3 else True))
+    open(f'{PUB}/{slug}.html', 'w', encoding='utf-8').write(_page(slug, t, d, b, v[3] if len(v) > 3 else True, v[4] if len(v) > 4 else False))
 
 # _redirects ve sitemap'e ekle (tekrar çalıştırmada çoğaltmaz)
 _rp = PUB + '/_redirects'

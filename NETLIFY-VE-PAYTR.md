@@ -17,6 +17,8 @@
 
 Yayından önce: `npm ci && npm run typecheck && npm run build && python3 kontrol.py`
 
+> **v9.2:** PayTR bilgileri (`PAYTR_MERCHANT_ID/KEY/SALT`) ve `TOKEN_SECRET` girilmediği sürece site paket satmaya çalışmaz; paket penceresinde "Paket satışı çok yakında açılıyor" yazar ve ATS Sade ile ücretsiz indirme önerilir. Bilgileri girip **Deploys → Trigger deploy** yaptığınızda satış kendiliğinden açılır. Kontrol: `https://cvdoldur.com.tr/.netlify/functions/paytr-token` adresini tarayıcıda açın; `{"enabled":true}` görmelisiniz.
+
 ## 2. PayTR görüşmesi için kontrol listesi
 
 **Bildirim URL'si** (PayTR panelinde tanımlanacak):

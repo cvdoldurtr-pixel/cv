@@ -9,6 +9,8 @@ export async function downloadImagePdf(fileName: string): Promise<void> {
     .filter((el): el is HTMLElement => !!el);
   if (!targets.length) throw new Error('Önizleme bulunamadı');
 
+  const fonts = (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts;
+  if (fonts?.ready) await Promise.race([fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
   const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
   // Telefonda önizleme ekrana sığsın diye ölçeklenir; yakalama sırasında ölçek kaldırılır (bkz. index.css)
   document.documentElement.classList.add('pdf-capturing');

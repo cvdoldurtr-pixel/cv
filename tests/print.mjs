@@ -5,7 +5,7 @@ const OUT = new URL('.', import.meta.url).pathname;
 const b = await chromium.launch();
 let fails = 0;
 const ok = (n, c, x = '') => { console.log(`${c ? 'PASS' : 'FAIL'}  ${n}${x ? '  — ' + x : ''}`); if (!c) fails++; };
-async function run(name, mutate, vp = { width: 1366, height: 900 }, mobileView) {
+async function run(name, mutate, vp = { width: 1366, height: 900 }, mobileView, printBackground = true) {
   const p = await b.newPage({ viewport: vp });
   await p.route('**/.netlify/functions/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"valid":false}' }));
   await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
@@ -15,12 +15,13 @@ async function run(name, mutate, vp = { width: 1366, height: 900 }, mobileView) 
   if (mobileView) await p.click(`[role="tab"]:has-text("${mobileView}")`);
   await p.emulateMedia({ media: 'print' });
   const f = OUT + name + '.pdf';
-  fs.writeFileSync(f, await p.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true }));
+  fs.writeFileSync(f, await p.pdf({ format: 'A4', printBackground, preferCSSPageSize: true }));
   await p.close();
   const pages = Number(execSync(`pdfinfo ${f}`).toString().match(/Pages:\s+(\d+)/)[1]);
   const p1 = execSync(`pdftotext -f 1 -l 1 ${f} -`).toString();
   const all = execSync(`pdftotext ${f} -`).toString();
-  return { pages, p1, all };
+  const images = execSync(`pdfimages -list ${f}`).toString().trim().split('\n').length - 2;
+  return { pages, p1, all, images };
 }
 const base = (extra) => `(() => { const d = JSON.parse(localStorage.getItem('cvdoldur_data')); d.personal.fullName='Test Kişi'; ${extra}; localStorage.setItem('cvdoldur_data', JSON.stringify(d)); })()`;
 
@@ -42,6 +43,13 @@ ok('Telefonda Düzenle sekmesindeyken yazdırma → CV basılır, 1 sayfa', r.pa
 
 r = await run('p-mobile-prev', base(`d.coverLetter.content='Sayın Yetkili,\\n\\nMOBİL ÖN YAZI.'`), { width: 390, height: 844 }, 'Önizle');
 ok('Telefonda Önizle + ön yazı → 2 sayfa, ölçeksiz', r.pages === 2 && !/MOBİL ÖN YAZI/.test(r.p1), `sayfa=${r.pages}`);
+// v9.2: ücretsiz önizleme filigranı resim olarak basılır, PDF metnine karışmaz
+r = await run('p-watermark', base(`d.template='modern'`), undefined, undefined, false);
+ok('Filigran metni PDF metin katmanında yok (ATS temiz okur)', !/Önizleme|CVDoldur/.test(r.all) && /Test Kişi/.test(r.all));
+ok('Filigran, "arka plan grafikleri" kapalıyken de basılıyor', r.images >= 1, `resim=${r.images}`);
+r = await run('p-ats-free', base(`d.template='ats'`), undefined, undefined, false);
+ok('ATS Sade: filigransız (resim yok) ve metin tam', r.images === 0 && /Test Kişi/.test(r.all), `resim=${r.images}`);
+
 await b.close();
 console.log(fails ? `${fails} başarısız` : 'Hepsi geçti');
 process.exit(fails ? 1 : 0);

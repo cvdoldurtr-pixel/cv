@@ -284,7 +284,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5eead4;outline-offset:2p
 .g-footer{margin-top:auto;background:linear-gradient(135deg,#0f172a 0%,#0f3d3a 60%,#0f172a 100%);color:#cbd5e1;text-align:left;padding:56px var(--g-gut) 28px;border-top:0}
 .g-footer-grid{max-width:var(--g-wrap);margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
 .g-fbrand p{font-size:13px;line-height:1.65;color:#94a3b8;margin:14px 0 18px;max-width:300px}
-.g-fcol h4{color:#fff;font-size:14px;font-weight:600;margin:0 0 12px}
+.g-fcol h3{color:#fff;font-size:14px;font-weight:600;margin:0 0 12px;font-family:Inter,system-ui,sans-serif}
 .g-fcol a{display:block;color:#cbd5e1;font-size:13px;padding:4px 0;text-decoration:none}
 .g-fcol a:hover{color:#5eead4;text-decoration:none}
 .g-footer .g-fall{color:#5eead4;font-weight:600}
@@ -294,11 +294,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #5eead4;outline-offset:2p
 
 /* Yasal sayfalar ve genel makale başlığı (h1, kırıntı, güncelleme notu) */
 .g-crumb{font-size:13px;color:var(--slate-500);margin:0 0 14px}
-.g-crumb a{color:var(--primary-dark);text-decoration:none}.g-crumb a:hover{text-decoration:underline}
+.g-crumb a,.g-breadcrumb a{color:var(--primary-dark);text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(15,118,110,.4)}.g-crumb a:hover,.g-breadcrumb a:hover{text-decoration-color:currentColor}
+.g-inline-cta-box .g-cta-btn{background:#0f766e}.g-inline-cta-box .g-cta-btn:hover{background:#115e59}
 main.g-article{padding-top:40px;padding-bottom:64px}
 .g-article>h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4.5vw,40px);font-weight:700;line-height:1.2;color:var(--slate-900);margin:0 0 10px}
 .g-article>.g-lede{font-size:14px;color:var(--slate-500);margin:0 0 22px}
 .g-article a{color:var(--primary-dark)}
+/* Fiyat kutusu: makale stilleri (16px liste, link rengi) kutunun içine sızmasın */
+.g-article .g-plan-feats{font-size:12.5px;line-height:1.45;padding:0;margin:10px 0 16px;color:#475569}
+.g-article .g-plan-feats li{margin:0;padding:3px 0;font-size:12.5px}
+.g-article a.g-plan-btn{text-decoration:none}
+.g-article a.g-plan-btn-paid,.g-article a.g-plan-btn-prem{color:#fff}
+.g-plan-btn-paid{background:#0f766e}.g-plan-btn-paid:hover{background:#115e59}
+.g-plan-badge{background:#0f766e}
+.g-plan-period{color:#64748b}
 
 .g-contact-intro{font-size:16px;color:var(--slate-700);margin:0 0 24px}
 .g-form{background:#fff;border:1px solid var(--slate-200);border-radius:20px;padding:28px;box-shadow:0 8px 30px rgba(15,23,42,.05);display:grid;gap:16px}
@@ -316,6 +325,58 @@ main.g-article{padding-top:40px;padding-bottom:64px}
 .g-form-status{margin:0;font-size:14px;font-weight:600;min-height:20px}
 .g-form-status.ok{color:#047857}.g-form-status.err{color:#be123c}
 @media(max-width:640px){.g-form{padding:20px}.g-form-row{grid-template-columns:1fr}.g-form .g-cta-btn{justify-self:stretch}}
+
+/* İletişim sayfası (v9.3): form solda, yardım kartları sağda; altta SSS ve yasal bilgi */
+.g-article.c-wide{max-width:1080px}
+.c-wrap [hidden]{display:none!important}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.c-topics{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.c-topics legend{font-size:14px;font-weight:600;color:var(--slate-900);padding:0;margin:0 0 8px;float:left;width:100%}
+.c-topics label{display:inline-flex;gap:0;font-weight:500;cursor:pointer;position:relative}
+.c-topics input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.c-topics span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:var(--slate-700);font-size:13.5px;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+.c-topics label:hover span{border-color:var(--primary);color:var(--primary-dark)}
+.c-topics input:checked+span{background:#0f766e;border-color:#0f766e;color:#fff;font-weight:600}
+.c-topics input:focus-visible+span{outline:2px solid #5eead4;outline-offset:2px}
+.g-form .c-hint{font-weight:400;font-size:12.5px;color:var(--slate-500);margin-top:-2px}
+.g-form .c-count{justify-self:end;font-weight:400;font-size:12px;color:var(--slate-500);margin-top:-2px}
+.g-form input:user-invalid,.g-form textarea:user-invalid{border-color:#e11d48;background:#fff1f2}
+.c-status{margin:0;font-size:14px;font-weight:500;min-height:0}
+.c-status:empty{display:none}
+.g-article .c-status.err{color:#9f1239;background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:12px 14px}
+.c-status.err a{color:#9f1239;font-weight:600}
+.c-done{background:#fff;border:1px solid var(--slate-200);border-radius:20px;padding:44px 28px;text-align:center;box-shadow:0 8px 30px rgba(15,23,42,.05);outline:0}
+.c-done-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#ccfbf1;color:#0f766e;font-size:28px;font-weight:700}
+.g-article .c-done h2{margin:0 0 8px;font-size:24px}
+.g-article .c-done p{margin:0 auto 18px;max-width:440px}
+.c-link{background:none;border:0;padding:6px 4px;color:var(--primary-dark);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.c-side{display:grid;gap:16px}
+.c-card{background:#fff;border:1px solid var(--slate-200);border-radius:20px;padding:20px}
+.g-article .c-card h2{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;margin:0 0 10px}
+.c-quick{display:block;padding:10px 12px;margin:0 -12px;border-radius:12px;text-decoration:none;transition:background .15s}
+.c-quick:hover{background:var(--slate-50);text-decoration:none}
+.c-quick b{display:block;font-size:14px;color:var(--slate-900)}
+.c-quick b::after{content:' →';color:var(--primary-dark)}
+.c-quick span{display:block;font-size:13px;line-height:1.45;color:var(--slate-500);margin-top:2px}
+.c-facts{background:#f0fdfa;border-color:#ccfbf1}
+.g-article .c-facts p{margin:0 0 12px;font-size:13.5px;line-height:1.5}
+.g-article .c-facts p:last-child{margin:0}
+.c-facts b{display:block;color:var(--slate-900);font-size:14px}
+.c-facts span{color:var(--slate-600)}
+.c-faq{margin-top:48px}
+.g-article .c-faq h2{margin:0 0 14px;font-size:24px}
+.c-faq details{background:#fff;border:1px solid var(--slate-200);border-radius:14px;margin:0 0 10px;padding:0 18px}
+.c-faq summary{cursor:pointer;list-style:none;padding:15px 28px 15px 0;font-weight:600;font-size:15px;color:var(--slate-900);position:relative}
+.c-faq summary::-webkit-details-marker{display:none}
+.c-faq summary::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:20px;font-weight:400;color:var(--primary-dark)}
+.c-faq details[open] summary::after{content:'–'}
+.g-article .c-faq details p{margin:0 0 16px;font-size:15px;line-height:1.6}
+.c-legal{margin-top:40px;padding-top:22px;border-top:1px solid var(--slate-200)}
+.g-article .c-legal h2{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--slate-500);margin:0 0 4px}
+.g-article .c-legal p{font-size:13px;line-height:1.7;color:var(--slate-500);margin:0 0 6px}
+.g-article .c-legal strong{color:var(--slate-600);font-weight:600}
+@media(max-width:900px){.c-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.c-done{padding:32px 18px}.c-faq summary{font-size:14.5px}}
 
 /* Rehber merkezi */
 .g-hub{max-width:var(--g-wrap);margin:0 auto;padding:40px var(--g-gut) 56px}
