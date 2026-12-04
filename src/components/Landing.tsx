@@ -26,7 +26,7 @@ const guides = [
   { href: '/kariyer-degisikligi-cv', title: 'Kariyer Değişikliği CV', desc: "Sektör veya meslek değiştirenler için CV rehberi" },
   { href: '/cv-de-yetenekler-nasil-yazilir', title: "CV'de Yetenekler ve Beceriler Nasıl Yazılır? Örnek Liste ve Doğru Kullanım", desc: "CV'de yetenekler bölümü nasıl yazılır? Teknik ve kişisel becerileri ayırma, sev…" },
   { href: '/cv-kac-sayfa-olmali', title: 'CV Kaç Sayfa Olmalı? Tek Sayfa mı İki Sayfa mı? Deneyime Göre Rehber', desc: "CV kaç sayfa olmalı? Deneyim yılına göre tek veya iki sayfa kuralı, sığdırma yö…" },
-  { href: '/cv-sablonlari', title: 'CV Şablonları 2026: Ücretsiz Profesyonel Özgeçmiş Şablonu İndir', desc: "ATS uyumlu ücretsiz CV şablonları. Klasik, modern, minimal ve iki sütunlu özgeç…" },
+  { href: '/cv-sablonlari', title: 'CV Şablonları 2026: Ücretsiz Profesyonel Özgeçmiş Şablonu İndir', desc: "25 profesyonel CV şablonu: ATS uyumlu tek sütun, renkli bantlı, iki sütunlu ve…" },
   { href: '/linkedin-profili-nasil-hazirlanir', title: 'LinkedIn Profili Nasıl Hazırlanır? İş Başvurusu İçin Adım Adım Rehber', desc: "İş bulmak için LinkedIn profili nasıl hazırlanır? Başlık, hakkında bölümü, dene…" },
   { href: '/ozgecmis-ornekleri', title: 'Özgeçmiş Örnekleri 2026: 50+ Meslege Özel Hazır CV Şablonu', desc: "Türkçe özgeçmiş örnekleri ve hazır CV şablonları. Mühendis, öğretmen, hemşire,…" },
   { href: '/rehberler', title: 'CV Rehberleri: Örnekler, Şablonlar ve Şehir Rehberleri', desc: "Meslek bazlı CV örnekleri, şehre özel CV rehberleri, ATS uyumlu şablonlar, ön y…" },

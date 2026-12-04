@@ -2,9 +2,9 @@
 # Yasal sayfalar. build.py sonunda çalışır. SATICI BİLGİLERİNİ BURADAN DOLDURUN, sonra: python3 build.py
 import html as _h, os as _os
 SELLER = {
-    'unvan':   'Hüseyin OLGUN (bireysel satıcı)',
-    'adres':   'Cumhuriyet Mahallesi Sondurak Caddesi Kömür Sokak No: 2, Payas / Hatay',
-    'vergi':   'Vergi levhası bulunmamaktadır (bireysel satıcı)',
+    'unvan':   'Hüseyin OLGUN',
+    'adres':   'Cumhuriyet Mah. Kömür Sk. No: 2 İç Kapı No: 1, Payas / Hatay',
+    'vergi':   'Dörtyol Vergi Dairesi – 6410172700',
     'telefon': '0542 721 70 85',
     'eposta':  'cvdoldurtr@gmail.com',
 }

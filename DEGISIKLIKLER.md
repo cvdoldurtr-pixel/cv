@@ -1,3 +1,21 @@
+# CVDoldur v9.3.2 — Satıcı bilgileri güncellendi (vergi levhası)
+
+AKO Dijital artık Dörtyol Vergi Dairesi'ne kayıtlı bir şahıs işletmesi. Sitedeki satıcı bilgileri buna göre düzeltildi. PayTR Canlı Mod başvurusunda bu bilgilerin doğru görünmesi gerekiyor.
+
+| Alan | Önce | Sonra |
+|---|---|---|
+| Ünvan | Hüseyin OLGUN (bireysel satıcı) | Hüseyin OLGUN |
+| Vergi | Vergi levhası bulunmamaktadır (bireysel satıcı) | Dörtyol Vergi Dairesi – 6410172700 |
+| Adres | Cumhuriyet Mahallesi Sondurak Caddesi Kömür Sokak No: 2, Payas / Hatay | Cumhuriyet Mah. Kömür Sk. No: 2 İç Kapı No: 1, Payas / Hatay |
+
+Adres, vergi levhasındaki iş yeri adresiyle birebir aynı olacak şekilde düzeltildi.
+
+**Yeniden üretilen sayfalar:** `mesafeli-satis-sozlesmesi.html`, `kvkk-aydinlatma-metni.html`, `gizlilik-politikasi.html`, `iletisim.html`
+
+Kodda başka değişiklik yok. Ödeme altyapısı (PayTR iFrame API) 9.3.1'deki haliyle duruyor; ödemenin açılması yalnızca Netlify ortam değişkenleriyle yapıldı.
+
+---
+
 # CVDoldur v9.3.1 — Hız ve erişilebilirlik düzeltmeleri (Lighthouse ölçümüyle)
 
 Ölçüm: Lighthouse 12, telefon ayarı (yavaş 4G, 4 kat yavaş işlemci), yerel derleme.
