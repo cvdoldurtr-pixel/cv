@@ -6,8 +6,10 @@
  */
 import { CVData, defaultCVData } from '../types/cv';
 import { migrateData } from './migrate';
-import { getToken } from './premium';
+import { getToken, deviceId, setLeft, isPremiumNow, openQuotaGate, deviceLost } from './premium';
+import { FREE } from './plans';
 import { track } from './track';
+import { slowMsg } from './aiApi';
 
 export const MAX_IMPORT_CHARS = 12000;
 
@@ -143,20 +145,25 @@ export async function parseCv(text: string): Promise<ImportResult> {
     const res = await fetch('/.netlify/functions/ai-import', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: clean, token: getToken() }),
+      body: JSON.stringify({ text: clean, token: getToken(), dev: deviceId() }),
     });
     const body = await res.json().catch(() => ({}));
     if (res.ok && body.cv) {
+      setLeft(body.left);
       track('import_ok');
       return { data: migrateData(body.cv), usedAI: true };
     }
+    if (res.status === 401 && body.error === 'DEVICE') deviceLost();
+    if (res.status === 429 && body.error === 'LIMIT' && isPremiumNow()) openQuotaGate('import', body.left);
     const reason =
       res.status === 429
         ? body.error === 'BUSY'
           ? 'Bugünkü ücretsiz AI kontenjanı doldu'
-          : 'Günlük ücretsiz içe aktarma hakkınız doldu (günde 2)'
-        : body.error || 'AI şu an yanıt vermedi';
-    return { data: heuristicParse(clean), usedAI: false, note: `${reason}. Yalnızca iletişim bilgileri otomatik dolduruldu; diğer bölümleri metinden kopyalayabilirsiniz.` };
+          : isPremiumNow()
+            ? 'Paketinizdeki CV içe aktarma hakkı bitti'
+            : `Günlük ücretsiz içe aktarma hakkınız doldu (günde ${FREE.iceAktarma})`
+        : (typeof body.error === 'string' && body.error) || (res.status >= 500 ? slowMsg() : 'AI şu an yanıt vermedi');
+    return { data: heuristicParse(clean), usedAI: false, note: `${reason.replace(/[.\s]+$/, '')}. Yalnızca iletişim bilgileri otomatik dolduruldu; diğer bölümleri metinden kopyalayabilirsiniz.` };
   } catch {
     return { data: heuristicParse(clean), usedAI: false, note: 'Sunucuya ulaşılamadı. Yalnızca iletişim bilgileri otomatik dolduruldu.' };
   }

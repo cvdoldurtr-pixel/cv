@@ -1,3 +1,150 @@
+# CVDoldur v9.4.0 — Paketler, AI hakları ve güvenlik (satışa hazır sürüm)
+
+7 yapay zekâ ile yapılan istişarenin ve iki eleştiri turunun (GPT, DeepSeek) sonucu. Amaç: zarar etmeyen, her sayfada aynı yazan, yönetmeliğe uygun ve kötüye kullanılamayan bir paket sistemi.
+
+> **Yayından önce zorunlu:** Upstash Redis kurulup `UPSTASH_REDIS_REST_URL` ve `UPSTASH_REDIS_REST_TOKEN` Netlify'a girilmeden bu sürüm yayınlanırsa AI özellikleri "geçici olarak kapalı" der ve paket satışı kendiliğinden kapanır (güvenli kapanış). Adımlar: `NETLIFY-VE-PAYTR.md`.
+
+## Paketler (tek seferlik, KDV dâhil, otomatik yenileme yok)
+
+| | Ücretsiz | Başlangıç | Pro | İşletme |
+|---|---|---|---|---|
+| Fiyat | 0 | **59 TL** | **149 TL** | **499 TL** |
+| Süre | süresiz | 7 gün | 30 gün | 30 gün |
+| İlana özel CV uyarlaması | günde 1 uyum analizi | 8 | 30 | 100 |
+| AI yazım (özet, madde, ön yazı) | günde 3 | 40 | 150 | 500 |
+| CV içe aktarma | günde 1 | 3 | 10 | 40 |
+| CV profili | 1 | 3 | 10 | 40 |
+| Filigransız PDF | ATS Sade (sınırsız) | 25 şablon | 25 şablon | 25 şablon |
+| Başkaları için CV hazırlama | — | — | — | ✓ |
+
+- Paket hakları **paket süresi boyunca toplamdır**, her gün sıfırlanmaz. Önceki model günde 24 / 60 / 200 AI hakkı veriyordu (Pro+ 30 günde 6.000 çağrıya kadar); en kötü durumda AI maliyeti paket fiyatını aşabiliyordu. Fiyatlar aynı kaldı; "Pro+" adı "İşletme" oldu.
+- Ücretsiz kullanıcılar için site geneli günlük tavan: 150 yazım, 30 içe aktarma, 50 uyum analizi (maliyet kalkanı).
+- Satın alma anındaki haklar siparişe kopyalanır: paketler sonradan değişse bile satılmış paket aynen çalışır.
+
+## Haklar nasıl sayılır
+
+- **1 ilan uyarlaması** = aynı ilan için uyum değerlendirmesi + başarı maddeleri + ön yazı ve mülakat soruları (üç bölüm paralel hazırlanır).
+- Hiçbir bölüm hazırlanamazsa hak düşmez. Bir bölüm eksik kalırsa "Eksik bölümleri tekrar dene (hak düşmez)" düğmesiyle aynı ilan için 24 saat içinde ücretsiz yeniden denenir. Bu düğme sunucuda "yalnızca ücretsiz deneme" olarak işaretlidir: 24 saat geçmişse ya da bölüm hakkı kesinleşmişse yeni hak düşmez, düğme kalkar ve nedeni yazılır.
+- AI yazım ve içe aktarma başarısız olursa hak düşmez.
+- **Yarıda kalan işlem (yeni):** Her ayrılan hak bir "kira" taşır. Sunucu işlevi zaman aşımı ya da çökme yüzünden yarıda kesilirse kira 75 sn sonra dolar ve hak kendiliğinden geri gelir. Aynı bölüm hâlâ hazırlanırken tekrar istenirse ikinci hak düşülmez ("1-2 dakika sonra tekrar deneyin" mesajı).
+- **AI üst süresi (yeni):** AI çağrısı 50 sn'de kesilir (Netlify işlevi 60 sn'de durur); hak iade edilir. Süre aşımında Anthropic çağrıyı faturalamış olabileceği için bu iade, okunamayan yanıtlarla aynı paket başına 5 iade sınırına dahildir.
+- **Kötüye kullanım kalkanı:** AI yanıtı okunamaz, yarım ya da boş gelirse veya süre sınırını aşarsa hak iade edilir; bu tür iade paket başına 5 kez ile sınırlı (ilan metnine gizli talimat yazıp bilerek bozuk yanıt ürettirerek sınırsız maliyet çıkarılamasın). Sınır sözleşmede ve ekranda yazıyor. Ücretsiz katmanda bu tür iade yok; ücretsiz kullanıcıya "bu deneme bugünkü ücretsiz hakkınızdan sayıldı" denir.
+
+## Cihaz ve erişim güvenliği
+
+| Konu | Önce | Sonra |
+|---|---|---|
+| Ödeme sonrası erişim anahtarı | Sipariş kodunu bilen herkes alabiliyordu | Yalnızca ödemeyi yapan tarayıcı (ilk sahiplenen) alır; diğerleri "geri yükle" ile e-posta doğrulayarak girer |
+| Aynı anda cihaz | sınırsız | En fazla **3 cihaz**; yeni cihaz eklenince en uzun süredir kullanılmayan kapanır |
+| Geri yükleme | IP başına saatte 8 deneme (sayaç eşzamanlı isteklerde aşılabiliyordu); sipariş başına sınır yoktu | Sipariş başına günde 5, IP başına saatte 8 deneme (atomik sayaç) |
+| Sipariş kodu adres çubuğunda | geçmişte kalıyordu | Açılışta adres çubuğundan ve geçmişten silinir |
+| Cihaz kimliği | — | Tarayıcıda rastgele kimlik; sunucuda yalnızca şifreli özeti (gizlilik ve KVKK metinlerinde yazıyor) |
+
+## Ödeme ve sözleşme (Mesafeli Sözleşmeler Yönetmeliği)
+
+- Fiyatların altında **"KDV dâhil"** (paket penceresi, ana sayfa, 16 rehber sayfası, sözleşme). Ödeme **tek çekim** (taksit kapalı): taksitte vade farkı müşteriye yansıyabiliyordu, sözleşme ise "ek ücret yoktur" diyor.
+- Ödeme penceresinde **iki ayrı, işaretsiz onay kutusu**: (1) Ön Bilgilendirme + Mesafeli Satış + Kullanım Şartları + İptal/İade; (2) anında ifa edilen dijital hizmette cayma hakkı istisnası (m.15/1-ğ). İkisi de işaretlenmeden "Öde" düğmesi açılmaz; sunucu da ikisini ayrıca denetler.
+- Onay kaydı siparişe yazılır: zaman, IP, sözleşme sürümü (**2**), cayma onayı.
+- Kullanım Şartları'na "2.1 Hakların işleyişi" ve "2.2 Kişisel ve ticari kullanım" eklendi; Mesafeli Satış Sözleşmesi paket haklarını birebir listeler.
+- Aktif paketi olan biri yeni paket alırsa uyarılır: yeni paketin hakları ve süresi geçerli olur, iki paketin hakları birleşmez.
+
+## Bağımsız denetim sonrası düzeltmeler
+
+Çalışmayı görmemiş ayrı bir denetçi kodu baştan inceledi; doğrulanan bulgular düzeltildi ve her biri teste bağlandı:
+
+| Bulgu | Düzeltme |
+|---|---|
+| `PAYTR_TEST_MODE` boş kalırsa site test modunda çalışıyor, test kartıyla ödenen sipariş gerçek paket açıyordu | Değer tam olarak `0` ya da `1` olmalı; başka her durumda satış kapanır. Canlı modda gelen test ödemesi bildirimi erişim açmaz (`test_rejected`). Test modunda: paketler 1 gün geçerli, site geneli günde en fazla 10 ödeme denemesi |
+| Ödemeden sonra sekme kapanır/yenilenirse sipariş kodu kayboluyor, paket kimseye açılmıyordu | Sipariş kodu ödeme penceresinde hemen gösteriliyor ve tarayıcıda saklanıyor; uygulama açılınca ilk 45 dakika kaldığı yerden yokluyor, sonra 7 güne kadar her açılışta bir kez kontrol ediyor |
+| Sipariş e-postası gönderilemezse bir daha denenmiyordu | Gönderilemezse işaret kalkıyor, sonraki bildirimde yeniden deneniyor; başarıdan sonra tekrar gönderilmiyor |
+| "Eksik bölümleri tekrar dene (hak düşmez)" bazı durumlarda yeni hak düşebiliyordu | Sunucu bu istekle asla yeni hak düşmüyor (yukarıda) |
+| Bir satın almadan sonra açılan her paket penceresi eski ödeme çerçevesini gösteriyordu; onay kutuları işaretli kalıyordu | Her satış penceresi temiz açılıyor, iki onay her satın almada yeniden isteniyor |
+| Ücretsiz kullanıcıya "bu pakette çok sayıda başarısız deneme" deniyordu | Ücretsize uygun mesaj |
+| Boş madde sonucu ve boş içe aktarma başarılı sayılıp hak düşüyordu | Başarı sayılmıyor, hak iade, bölüm yeniden denenebilir |
+| Herkese açık sayaç uç noktasına "paid" gönderilerek satış sayısı şişirilebiliyordu | Satış/iade sayaçlarını yalnızca sunucu artırabiliyor |
+| Ödeme bildirimi siparişi önbellekten okuyabiliyordu | Güçlü okuma; ödenmiş sipariş bir daha değişmiyor |
+| Gizlilik/KVKK metninde saklama süreleri koddan farklıydı, Upstash hizmet sağlayıcı olarak yazmıyordu | Metinler düzeltildi (paket bitiminden sonra 7 gün; ücretsiz sayaçlar 2 gün; Upstash yurt dışı aktarım listesinde) |
+| Seri isteklerle Upstash komut bütçesi tüketilebilirdi | AI, durum, geri yükleme, ödeme ve sayaç uç noktalarında Redis harcamayan bellek içi hız kısıcı |
+| Kira süresi ortam değişkeniyle canlıda kısaltılabiliyordu | Canlıda en az 75 sn; kısaltma yalnızca testte |
+
+Aynı denetçi düzeltmeleri ikinci kez inceledi; para güvenliğinde gerileme bulmadı. Kalan küçük noktalar da düzeltildi:
+- İptal-İade sayfası, ana sayfa ve uyarlama paneli iade sınırını (okunamayan ya da süre aşan yanıtta paket başına 5) açıkça yazıyor.
+- E-postadaki "geri yükle" bağlantısı, yarım kalmış bir ödeme kaydı varken de çalışıyor.
+- Aynı siparişte önce "başarısız" sonra "başarılı" bildirimi gelirse ödeyen tarayıcı paketi yine sahipleniyor; PayTR çerçevesi ödeme sonucunu ana pencereye hemen bildiriyor.
+- Birden çok eksik bölümden yalnızca ücretsiz denemesi kapanan düğmeden düşüyor.
+- Ödeme isteği kısıldığında "satış yakında açılıyor" yerine "birkaç saniye sonra deneyin" görünüyor.
+- Sipariş e-postası gönderimi 8 sn'de kesiliyor; takılan gönderim bir sonraki bildirimde yeniden deneniyor.
+
+## Altyapı
+
+- **Upstash Redis:** Paket hakları, cihazlar ve ücretsiz günlük haklar atomik Lua betikleriyle sayılır. Neden: Netlify Blobs sayaç için uygun değil (Netlify'ın kendi kuralı); 20 eşzamanlı istekte 1 kalan hak varsa yalnızca 1'i geçer (test edildi). Redis'e ulaşılamazsa AI çalışmaz ve kimseden hak düşmez (güvenli kapanış).
+- **Token sayacı Redis'te:** yönetici panelindeki günlük AI maliyet tablosu artık eşzamanlı çağrılarda sayı kaybetmiyor.
+- **Model:** varsayılan Claude Haiku 5.5 (`claude-haiku-5-5`), "düşünme" kapalı; yeni tokenizer için çıktı sınırları ×1,35.
+- **Tek kaynak:** `paketler.json` → `python3 build.py` → uygulama, sunucu (`_plans.mjs`), sözleşmeler ve 16 SEO sayfasındaki fiyat kutuları. `kontrol.py` eski ifadeler (Pro+, günlük 24 hak) ve uyuşmazlık arar.
+
+## Arayüz
+
+- Ücretsiz kullanıcı ilan adımında **"Ücretsiz uyum analizi"** yapar (skor, dürüst değerlendirme, eksik terimler); tam uyarlama için "Paketi seç · 8 ilan uyarlaması ₺59".
+- Paketli kullanıcı kalan haklarını görür; menüde **"Paketim"** (paket, bitiş tarihi, kalan haklar, sipariş kodu kopyalama).
+- Hak bitince "Paketinizdeki … hakkı bitti" penceresi bir üst paketi önerir.
+- Paket başka cihazda açıldığı için bu cihazda kapanırsa geri yükleme penceresi sipariş koduyla dolu açılır.
+- Sunucu zamanında yanıt veremezse anlaşılır mesaj (paketliye "hakkınız düşmez").
+- **Zarif şablonu (ATS düzeltmesi):** adın harf aralığı 0.12em → 0.08em. Geniş aralık PDF metninde adı "E L İ F YI L D I R I M" diye bölüyordu; artık "ELİF YILDIRIM" okunuyor.
+
+## Maliyet (en kötü durum, hesapla doğrulandı)
+
+Varsayımlar: 1 USD = 50,90 TL; PayTR %3; KDV %20; her hak sonuna kadar ve her yanıt çıktı sınırına kadar kullanılır; ayrıca paket başına 5 iade.
+
+| Paket | Net gelir | En kötü AI maliyeti (Haiku 5.5) | Oran |
+|---|---|---|---|
+| Başlangıç 59 TL | 47,40 TL | 4,60 TL | %9,7 |
+| Pro 149 TL | 119,70 TL | 14,63 TL | %12,2 |
+| İşletme 499 TL | 400,86 TL | 47,88 TL | %11,9 |
+
+Ücretsiz katmanın en kötü maliyeti (tüm günlük tavanlar dolarsa): 12,66 TL/gün. Gerçek kullanımda paketlerin çoğu sonuna kadar kullanılmaz; bu tablo üst sınırdır.
+**Haiku 4.5'e geri dönülürse** aynı oranlar %73–92 olur: 4.5 yalnızca acil durum içindir.
+
+## Testler
+
+| Test | Sonuç |
+|---|---|
+| `tests/quota.mjs` (gerçek Redis üzerinde) | 115/115 — eşzamanlılık, iade, kira, zaman aşımı, cihaz, geri yükleme, ödeme onayı, test modu, mükerrer bildirim ve e-posta, sayaç güvenliği, ücretsiz deneme düğmesi, veri saklamama |
+| `tests/paket.mjs` (yeni, gerçek Chrome) | 83/83 — fiyatlar, iki onay, sipariş kodu, yarıda kalan ve çerçeveden bildirilen ödeme, geri yükleme bağlantısı, ödeme kısıtlaması, temiz yeniden açılan pencere, ücretsiz analiz, kalan hak, eksik bölüm, hak bitti, cihaz/geri yükleme, yasal sayfalar, telefon genişliği |
+| `tests/e2e.mjs` | 56/56 |
+| `tests/landing.mjs`, `tests/contact.mjs`, `tests/print.mjs` | geçti |
+| `tests/templates.mjs` | 1320/1320 (25 şablon × 5 senaryo) |
+| `tests/unit.mjs`, `tests/fn.mjs`, `kontrol.py` | geçti / TEMİZ |
+
+**Yeni dosyalar:** `paketler.json`, `plans.py`, `netlify/functions/_plans.mjs` (üretilir), `_redis.mjs`, `_quota.mjs`, `_aigate.mjs`, `src/utils/plans.ts`, `tests/quota.mjs`, `tests/redis-harness.mjs`, `tests/maliyet.mjs`, `tests/paket.mjs`
+
+**Değişen dosyalar:** `build.py`, `legal.py`, `siteshell.py`, `kontrol.py`, `tsconfig.json`, `netlify/functions/_lib.mjs`, `_import.mjs`, `ai-generate.mjs`, `ai-tailor.mjs`, `ai-import.mjs`, `premium-status.mjs`, `restore-access.mjs`, `paytr-token.mjs`, `paytr-callback.mjs`, `stats.mjs`, `track.mjs`, `src/utils/premium.ts`, `aiApi.ts`, `importCv.ts`, `src/components/PremiumGate.tsx`, `Landing.tsx`, `Header.tsx`, `ImportModal.tsx`, `forms/TailorPanel.tsx`, `templates/ConfigTemplate.tsx`, yasal sayfalar ve 16 rehber sayfası (üretildi), `tests/fn.mjs`, `tests/landing.mjs`, `tests/contact.mjs`, `tests/fakeblobs.mjs`, `package.json`
+
+---
+
+# CVDoldur v9.3.3 — AI modeli tek ayardan seçiliyor, ödeme penceresi genişledi
+
+## AI modeli: Netlify'da tek değişken
+Üç AI işlevi (yazım, ilana uyarlama, CV içe aktarma) artık modeli aynı yerden okuyor. Önceden `ai-generate.mjs` içinde model sabit yazılıydı; Netlify'dan değiştirilemiyordu.
+
+| Netlify değişkeni | Etkisi |
+|---|---|
+| `AI_MODEL` | Üç işlevin modelini birden seçer. Örnek: `claude-haiku-5-5` |
+| `GENERATE_MODEL` / `TAILOR_MODEL` / `IMPORT_MODEL` | Yalnızca o işlevi ayrıca değiştirmek için (isteğe bağlı) |
+| Hiçbiri yok | Eskisi gibi `claude-haiku-4-5-20251001` |
+
+Kod tek başına hiçbir şeyi değiştirmez: değişken eklenmedikçe site Haiku 4.5 ile çalışmaya devam eder. Geri dönmek için değişkeni silip yeniden yayınlamak yeterli.
+
+Fiyat (Anthropic, 1M token): Haiku 4.5 girdi $1 / çıktı $5; Haiku 5.5 girdi $0,10 / çıktı $0,50 (100 bin token altı istemler).
+
+## Ödeme penceresi genişledi
+PayTR ödeme adımında pencere 448 px'ten 576 px'e çıktı (`max-w-md` → `max-w-xl`). Bankanın 3D doğrulama sayfası dar pencerede yatay kaydırma çubuğu açıyordu. Paket seçim ekranı eskisi gibi dar.
+
+**Değişen dosyalar:** `netlify/functions/_lib.mjs`, `ai-generate.mjs`, `ai-tailor.mjs`, `ai-import.mjs`, `src/components/PremiumGate.tsx`, `package.json`
+
+**Denendi:** model seçimi 4 durumda (değişken yok / AI_MODEL / AI_MODEL + işleve özel), `tests/unit.mjs` ve `tests/fn.mjs` geçti. Haiku 5.5'in Türkçe CV çıktısı bu ortamda denenmedi (API anahtarı burada yok); canlıda elle denenmeli.
+
+---
+
 # CVDoldur v9.3.2 — Satıcı bilgileri güncellendi (vergi levhası)
 
 AKO Dijital artık Dörtyol Vergi Dairesi'ne kayıtlı bir şahıs işletmesi. Sitedeki satıcı bilgileri buna göre düzeltildi. PayTR Canlı Mod başvurusunda bu bilgilerin doğru görünmesi gerekiyor.

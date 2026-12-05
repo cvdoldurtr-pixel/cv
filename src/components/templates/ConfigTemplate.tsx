@@ -359,7 +359,8 @@ export default function ConfigTemplate({ data, spec }: { data: CVData; spec: Tem
   const body = bodyOrder(data).map((k) => renderSection(k));
 
   /* ---------- Başlık parçaları ---------- */
-  const nameClass = spec.nameUpper ? 'uppercase tracking-[0.12em] font-semibold' : 'font-bold tracking-tight';
+  // Harf aralığı 0.08em ile sınırlı: daha genişi PDF metninde adı "E L İ F" diye harf harf böldürüyor (ATS adı okuyamaz)
+  const nameClass = spec.nameUpper ? 'uppercase tracking-[0.08em] font-semibold' : 'font-bold tracking-tight';
   const Photo = ({ className = '', style }: { className?: string; style?: CSSProperties }) => {
     if (!p.photo) return null;
     const shape = spec.photo === 'circle' ? 'rounded-full' : spec.photo === 'portrait' ? 'rounded-[2px]' : 'rounded-lg';

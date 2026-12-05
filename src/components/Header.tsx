@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { SavedProfile, CVData } from '../types/cv';
 import { cvToAtsText } from '../utils/atsMatch';
-import { requestPdf, openGate, profileLimit } from '../utils/premium';
+import { requestPdf, openGate, profileLimit, usePremiumState, PLAN_PRICES, type PlanId } from '../utils/premium';
 
 interface HeaderProps {
   onReset: () => void;
@@ -37,6 +37,9 @@ export default function Header({
   data,
 }: HeaderProps) {
   const [menu, setMenu] = useState<Menu>(null);
+  const prem = usePremiumState();
+  const isPrem = prem.plan !== 'free' && prem.exp > Date.now();
+  const [oidCopied, setOidCopied] = useState(false);
   const [saveName, setSaveName] = useState('');
   const [copied, setCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -190,6 +193,22 @@ export default function Header({
           </button>
           {menu === 'more' && (
             <div role="menu" className="absolute right-0 top-full mt-1 w-72 max-w-[calc(100vw-24px)] bg-white border border-slate-200 rounded-xl shadow-xl z-50 py-1">
+              {isPrem && (
+                <div className="mx-2 my-1 rounded-lg bg-teal-50 border border-teal-100 px-3 py-2 text-[11px] text-slate-700 leading-relaxed">
+                  <p className="font-semibold text-teal-900">Paketim: {PLAN_PRICES[prem.plan as PlanId]?.label}</p>
+                  <p>{new Date(prem.exp).toLocaleDateString('tr-TR')} tarihine kadar</p>
+                  {prem.left && <p>Kalan: <b>{prem.left.tailor}</b> ilan uyarlaması · <b>{prem.left.write}</b> AI yazım · <b>{prem.left.import}</b> içe aktarma</p>}
+                  <p className="mt-1 flex items-center gap-1.5">
+                    <span>Sipariş kodu:</span>
+                    <code className="font-mono text-[10px] bg-white border border-teal-100 rounded px-1 break-all select-all">{prem.oid}</code>
+                    <button type="button" aria-label="Sipariş kodunu kopyala" className="text-teal-700 hover:text-teal-900"
+                      onClick={() => { void navigator.clipboard?.writeText(prem.oid).then(() => { setOidCopied(true); setTimeout(() => setOidCopied(false), 1500); }).catch(() => {}); }}>
+                      {oidCopied ? <Check size={12} /> : <Copy size={12} />}
+                    </button>
+                  </p>
+                  <p className="text-[10px] text-slate-500 mt-0.5">Başka cihazda devam etmek için bu kod ve ödeme e-postanızla “Satın alımı geri yükle”.</p>
+                </div>
+              )}
               <button role="menuitem" type="button" onClick={() => { requestPdf(data); setMenu(null); }} className={ITEM}>
                 <FileText size={14} /> PDF indir
               </button>

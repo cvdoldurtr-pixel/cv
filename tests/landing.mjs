@@ -175,7 +175,12 @@ const front = (p) => p.locator('.hero-card.is-front').getAttribute('data-templat
   await p.locator('button:has-text("PDF İndir")').first().click();
   await p.waitForSelector('[role="dialog"] input[type="email"]');
   await p.fill('[role="dialog"] input[type="email"]', 'deneme@ornek.com');
-  await p.check('[role="dialog"] input[type="checkbox"]');
+  // v9.4: iki ayrı onay (sözleşmeler + cayma hakkı istisnası); ikisi de işaretlenmeden ödeme başlamaz
+  const boxes = p.locator('[role="dialog"] input[type="checkbox"]');
+  ok('Ödeme penceresinde iki ayrı onay kutusu', (await boxes.count()) === 2);
+  await boxes.nth(0).check();
+  ok('Tek onayla öde düğmesi kapalı', await p.locator('button:has-text("ile güvenle öde")').isDisabled());
+  await boxes.nth(1).check();
   await p.click('button:has-text("ile güvenle öde")');
   await p.waitForSelector('text=Paket satışı çok yakında açılıyor');
   ok('Ödeme 503: kullanıcıya anlaşılır bilgi', true);

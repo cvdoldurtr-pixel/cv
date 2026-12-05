@@ -74,3 +74,10 @@ export function sanitizeImported(o) {
       .filter((r) => r.name),
   };
 }
+
+/** İçe aktarılan CV'den hiçbir kullanılabilir bilgi çıkmadı mı? (ad, iletişim, özet, deneyim, eğitim, beceri yok) */
+export function isEmptyImport(cv) {
+  const p = cv.personal || {};
+  return !p.fullName && !p.email && !p.phone && !p.title && !p.summary &&
+    !cv.experiences.length && !cv.educations.length && !cv.skills.length;
+}

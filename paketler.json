@@ -1,0 +1,53 @@
+{
+  "_aciklama": "TEK KAYNAK: paket fiyatlari, sureleri ve haklari. Burayi degistirdikten sonra 'python3 build.py' calistirin; uygulama, sunucu, sozlesme ve SEO sayfalari buradan uretilir. Satilmis paketler satin alma anindaki haklarla calisir (siparise kopyalanir). Haklari dusururseniz sozlesmeSurumu'nu artirin.",
+  "sozlesmeSurumu": "2",
+  "ayniAndaCihaz": 3,
+  "gundeGeriYukleme": 5,
+  "okunamayanYanitIadesi": 5,
+  "ucretsiz": {
+    "yazim": 3,
+    "iceAktarma": 1,
+    "uyumAnalizi": 1,
+    "profil": 1
+  },
+  "ucretsizGunlukTavan": {
+    "yazim": 150,
+    "iceAktarma": 30,
+    "uyumAnalizi": 50
+  },
+  "paketler": {
+    "week": {
+      "ad": "Başlangıç",
+      "fiyat": 59,
+      "gun": 7,
+      "uyarlama": 8,
+      "yazim": 40,
+      "iceAktarma": 3,
+      "profil": 3,
+      "kime": "Bu hafta başvuracaklar için",
+      "ticari": false
+    },
+    "pro": {
+      "ad": "Pro",
+      "fiyat": 149,
+      "gun": 30,
+      "uyarlama": 30,
+      "yazim": 150,
+      "iceAktarma": 10,
+      "profil": 10,
+      "kime": "Bir ay boyunca aktif iş arayanlar için",
+      "ticari": false
+    },
+    "proplus": {
+      "ad": "İşletme",
+      "fiyat": 499,
+      "gun": 30,
+      "uyarlama": 100,
+      "yazim": 500,
+      "iceAktarma": 40,
+      "profil": 40,
+      "kime": "Başkaları için CV hazırlayanlar için (kırtasiye, kariyer danışmanı, kurs)",
+      "ticari": true
+    }
+  }
+}

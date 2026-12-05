@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Wand2, Lock, Check, Undo2, RefreshCw, Plus, MessageCircleQuestion, Mail, ListChecks } from 'lucide-react';
 import { CVData, emptySkill } from '../../types/cv';
-import { aiTailor, TailorBullets, TailorCore, TailorExtra } from '../../utils/aiApi';
+import { aiTailor, aiAnalyze, AILimitError, TailorBullets, TailorCore, TailorExtra, type TailorPart } from '../../utils/aiApi';
 import { openGate, usePremiumState } from '../../utils/premium';
+import { PLANS, FREE, FAIR_REFUNDS } from '../../utils/plans';
 
 interface Props {
   data: CVData;
@@ -18,11 +19,16 @@ interface Result {
 }
 
 export default function TailorPanel({ data, setData, coverage }: Props) {
-  const { plan, exp } = usePremiumState();
+  const { plan, exp, left } = usePremiumState();
   const premium = plan !== 'free' && exp > Date.now();
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState('');
   const [res, setRes] = useState<Result | null>(null);
+  const [missing, setMissing] = useState<TailorPart[]>([]);
+  const [lastJob, setLastJob] = useState('');
+  const [free, setFree] = useState<TailorCore | null>(null);
+  const [freeBusy, setFreeBusy] = useState(false);
+  const [freeErr, setFreeErr] = useState('');
   const [applied, setApplied] = useState<Record<string, boolean>>({});
   const [undo, setUndo] = useState<null | { label: string; run: () => void }>(null);
 
@@ -31,17 +37,42 @@ export default function TailorPanel({ data, setData, coverage }: Props) {
   const unmark = (k: string) => setApplied((a) => { const n = { ...a }; delete n[k]; return n; });
 
   async function run() {
-    setErr(''); setRes(null); setApplied({}); setUndo(null); setLoading(true);
+    setErr(''); setRes(null); setApplied({}); setUndo(null); setMissing([]); setLoading(true);
     const expIds = data.experiences.slice(0, 4).map((e) => e.id);
     try {
       const r = await aiTailor(data);
-      if (!r.core && !r.bullets && !r.extra) setErr(r.error || 'AI şu an yanıt vermiyor, biraz sonra tekrar deneyin.');
+      if (!r.core && !r.bullets && !r.extra) { if (!r.limit) setErr(r.error || 'AI şu an yanıt vermiyor; hakkınız düşmedi, biraz sonra tekrar deneyin.'); }
       else {
         setRes({ core: r.core, bullets: r.bullets, extra: r.extra, expIds });
-        if (r.error) setErr('Bazı bölümler hazırlanamadı: ' + r.error);
+        setLastJob(data.jobDescription);
+        const miss = (['core', 'bullets', 'extra'] as TailorPart[]).filter((k) => !r[k]);
+        setMissing(miss);
+        if (miss.length && r.error) setErr('Bazı bölümler hazırlanamadı: ' + r.error);
       }
     } catch (e) { setErr((e as Error).message || 'Beklenmeyen hata'); }
     setLoading(false);
+  }
+
+  /** Aynı ilan için eksik kalan bölümleri ücretsiz yeniden dene (sunucu aynı uyarlama oturumuna sayar). */
+  async function retryMissing() {
+    if (!res || !missing.length) return;
+    setErr(''); setLoading(true);
+    try {
+      const r = await aiTailor({ ...data, jobDescription: lastJob }, missing, true);
+      setRes((prev) => (prev ? { ...prev, core: r.core ?? prev.core, bullets: r.bullets ?? prev.bullets, extra: r.extra ?? prev.extra } : prev));
+      const still = missing.filter((k) => !r[k]);
+      // Ücretsiz yeniden denemesi kapanan bölüm düğmeden düşer (yeni hak ancak "İlana göre uyarla" ile, bilerek kullanılır)
+      setMissing(still.filter((k) => !r.closedParts.includes(k)));
+      if (still.length && r.error) setErr((r.closed ? '' : 'Hâlâ hazırlanamayan bölüm var: ') + r.error);
+    } catch (e) { setErr((e as Error).message || 'Beklenmeyen hata'); }
+    setLoading(false);
+  }
+
+  async function analyze() {
+    setFreeErr(''); setFree(null); setFreeBusy(true);
+    try { setFree(await aiAnalyze(data)); }
+    catch (e) { if (!(e instanceof AILimitError)) setFreeErr((e as Error).message || 'Analiz yapılamadı'); }
+    setFreeBusy(false);
   }
 
   const applySummary = (text: string) => {
@@ -87,30 +118,59 @@ export default function TailorPanel({ data, setData, coverage }: Props) {
     </button>
   );
 
-  /* ---------- Ücretsiz kullanıcı: değeri göster, kilidi aç ---------- */
+  /* ---------- Ücretsiz kullanıcı: önce ücretsiz uyum analizi, sonra tam uyarlama için paket ---------- */
   if (!premium) {
+    const scoreColor = (n: number) => (n >= 70 ? 'text-emerald-300' : n >= 45 ? 'text-amber-300' : 'text-red-300');
     return (
       <div className="rounded-xl border border-teal-200 bg-gradient-to-br from-slate-900 to-teal-900 text-white p-4">
         <div className="flex items-start gap-3">
           <Wand2 size={20} className="text-teal-300 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <h3 className="font-semibold text-sm">İlana özel CV — bu ilan için yeniden yazılsın</h3>
+            <h3 className="font-semibold text-sm">Bu ilana ne kadar uygunsunuz? — ücretsiz AI analizi</h3>
             <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-              {typeof coverage === 'number'
-                ? `Şu an bu ilanla uyumunuz %${coverage}. Aynı CV'yi her ilana göndermek yerine, ilana göre uyarlanmış hâlini 30 saniyede alın:`
-                : 'İlanı yapıştırın; CV’niz o ilana göre uyarlansın:'}
+              {typeof coverage === 'number' ? `Anahtar kelime uyumunuz %${coverage}. ` : ''}
+              Yapay zekâ CV'nizi bu ilana göre değerlendirsin: uyum puanı, dürüst yorum ve ilanda olup CV'nizde olmayan terimler. Günde {FREE.uyumAnalizi} ücretsiz.
             </p>
-            <ul className="mt-2 space-y-1 text-xs text-slate-200">
-              <li className="flex gap-2"><ListChecks size={13} className="text-teal-300 shrink-0 mt-0.5" /> Özet ve başarı maddeleri ilanın diliyle, gerçek deneyiminize sadık kalarak yeniden yazılır</li>
-              <li className="flex gap-2"><ListChecks size={13} className="text-teal-300 shrink-0 mt-0.5" /> Dürüst uyum yorumu ve eksik anahtar kelimeler</li>
-              <li className="flex gap-2"><Mail size={13} className="text-teal-300 shrink-0 mt-0.5" /> O ilana özel ön yazı</li>
-              <li className="flex gap-2"><MessageCircleQuestion size={13} className="text-teal-300 shrink-0 mt-0.5" /> Bu ilan için olası mülakat soruları ve cevap ipuçları</li>
-            </ul>
-            <button type="button" onClick={() => openGate('tailor')}
-              className="mt-3 inline-flex items-center gap-2 bg-white text-slate-900 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-teal-50">
-              <Lock size={13} /> Paketi seç · ₺59’dan başlar
-            </button>
-            <p className="text-[10px] text-slate-400 mt-2">Tek seferlik ödeme, otomatik yenileme yok. AI çıktısı öneridir; göndermeden önce okuyup düzeltin.</p>
+            {!free && (
+              <button type="button" onClick={analyze} disabled={freeBusy || !jobOk}
+                className="mt-3 inline-flex items-center gap-2 bg-white text-slate-900 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-teal-50 disabled:opacity-60">
+                {freeBusy ? <><RefreshCw size={13} className="animate-spin" /> Analiz ediliyor…</> : <><Wand2 size={13} /> Ücretsiz uyum analizi yap</>}
+              </button>
+            )}
+            {!jobOk && <p className="text-[11px] text-amber-300 mt-2">Önce ilan metnini yapıştırın (en az ~80 karakter).</p>}
+            {freeErr && <p className="text-[11px] text-amber-200 mt-2">{freeErr}</p>}
+
+            {free && (
+              <div className="mt-3 rounded-lg bg-white/10 p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs font-semibold">AI uyum değerlendirmesi</p>
+                  <span className={`text-base font-bold ${scoreColor(free.score)}`}>{free.score}/100</span>
+                </div>
+                <p className="text-xs text-slate-200 mt-1 leading-relaxed">{free.verdict}</p>
+                {free.keywords.length > 0 && (
+                  <>
+                    <p className="text-[11px] font-semibold text-amber-200 mt-2">İlanda geçen, CV'nizde olmayan terimler</p>
+                    <ul className="mt-1 flex flex-wrap gap-1.5">
+                      {free.keywords.map((k) => <li key={k.term} className="text-[11px] bg-amber-400/20 text-amber-100 rounded px-2 py-0.5">{k.term}</li>)}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
+
+            <div className="mt-3 border-t border-white/10 pt-3">
+              <p className="text-xs font-semibold text-teal-200">Tam uyarlama (paketle): CV'niz bu ilana göre yeniden yazılsın</p>
+              <ul className="mt-2 space-y-1 text-xs text-slate-200">
+                <li className="flex gap-2"><ListChecks size={13} className="text-teal-300 shrink-0 mt-0.5" /> Özet ve başarı maddeleri ilanın diliyle, gerçek deneyiminize sadık kalarak yeniden yazılır</li>
+                <li className="flex gap-2"><Mail size={13} className="text-teal-300 shrink-0 mt-0.5" /> O ilana özel ön yazı</li>
+                <li className="flex gap-2"><MessageCircleQuestion size={13} className="text-teal-300 shrink-0 mt-0.5" /> Bu ilan için olası mülakat soruları ve cevap ipuçları</li>
+              </ul>
+              <button type="button" onClick={() => openGate('tailor')}
+                className="mt-3 inline-flex items-center gap-2 bg-teal-500 text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-teal-400">
+                <Lock size={13} /> Paketi seç · {PLANS.week.uyarlama} ilan uyarlaması ₺{PLANS.week.fiyat}
+              </button>
+              <p className="text-[10px] text-slate-400 mt-2">Tek seferlik ödeme, abonelik ve otomatik yenileme yok. AI çıktısı öneridir; göndermeden önce okuyup düzeltin.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -132,11 +192,21 @@ export default function TailorPanel({ data, setData, coverage }: Props) {
             {loading ? <><RefreshCw size={14} className="animate-spin" /> Uyarlanıyor… (10-20 sn)</> : <><Wand2 size={14} /> İlana göre uyarla</>}
           </button>
           {!jobOk && <p className="text-[11px] text-amber-600 mt-2">Önce ilan metnini yapıştırın (en az ~80 karakter).</p>}
-          <p className="text-[10px] text-slate-400 mt-2">Bir uyarlama 3 günlük AI hakkı kullanır.</p>
+          <p className="text-[10px] text-slate-500 mt-2">
+            Her “İlana göre uyarla” 1 ilan uyarlaması kullanır; teknik bir hatada hak iade edilir (okunamayan ya da süre aşan yanıtlarda paket başına {FAIR_REFUNDS} kez), eksik bölüm ücretsiz yeniden denenir.
+            {left ? <> Kalan: <strong className="text-slate-700">{left.tailor} ilan uyarlaması</strong>.</> : null}
+          </p>
         </div>
       </div>
 
       {err && <p className="text-xs text-red-600 bg-red-50 border border-red-100 rounded-lg p-2">{err}</p>}
+
+      {res && missing.length > 0 && !loading && (
+        <button type="button" onClick={retryMissing}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 border border-teal-200 bg-teal-50 hover:bg-teal-100 rounded-md px-2.5 py-1.5">
+          <RefreshCw size={12} /> Eksik bölümleri tekrar dene (hak düşmez)
+        </button>
+      )}
 
       {undo && (
         <button type="button" onClick={() => { undo.run(); setUndo(null); }}

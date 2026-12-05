@@ -14,6 +14,12 @@ WEB3FORMS_KEY = 'ed417ef1-eee7-40a4-b2b8-853f6fa42017'
 _ph = any('DOLDURULACAK' in v for v in SELLER.values())
 _e = lambda s: _h.escape(s, quote=True)
 S = {k: _e(v) for k, v in SELLER.items()}
+import plans as _pl
+_NT = _pl.template_count()
+_PK = _pl.P
+_FR = _pl.FREE
+_DEV = _pl.DATA['ayniAndaCihaz']
+_SURUM = _pl.DATA['sozlesmeSurumu']
 _AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık']
 import datetime as _d2
 _n=_d2.date.today()
@@ -66,7 +72,7 @@ PAGES['gizlilik-politikasi'] = ('Gizlilik Politikası', 'CVDoldur gizlilik polit
     <h2>Kısaca</h2>
     <ul>
       <li>CV bilgileriniz düzenleme sırasında <strong>tarayıcınızın yerel depolamasında (localStorage)</strong> tutulur; hesap açmanız gerekmez.</li>
-      <li><strong>AI özelliklerini</strong> (özet, başarı maddesi, ön yazı, ilana özel uyarlama) kullandığınızda, yalnızca o istek için gereken alanlar (ör. unvan, deneyim ve başarı maddeleri, beceriler, yapıştırdığınız iş ilanı metni, ön yazıda ad ve şirket) sunucumuz üzerinden yapay zeka sağlayıcısına (Anthropic) gönderilir. CV'niz ve ilan metni sunucumuzda saklanmaz.</li>
+      <li><strong>AI özelliklerini</strong> (özet, başarı maddesi, ön yazı, ilan uyum analizi, ilana özel uyarlama) kullandığınızda, yalnızca o istek için gereken alanlar (ör. unvan, deneyim ve başarı maddeleri, beceriler, yapıştırdığınız iş ilanı metni, ön yazıda ad ve şirket) sunucumuz üzerinden yapay zeka sağlayıcısına (Anthropic) gönderilir. CV'niz ve ilan metni sunucumuzda saklanmaz.</li>
       <li><strong>CV içe aktarma</strong> ("Mevcut CV'mi yükle") kullandığınızda yüklediğiniz dosya (PDF/Word) sunucumuza gönderilmez; metin tarayıcınızda çıkarılır. Yalnızca bu metin, bölümlere ayrılması için sunucumuz üzerinden yapay zeka sağlayıcısına (Anthropic) iletilir ve saklanmaz. Günlük ücretsiz kullanım sınırı için IP adresiniz kısa süreli bir sayaçta kullanılır.</li>
       <li><strong>Başvuru takibi</strong> ("Başvurularım") kayıtları yalnızca tarayıcınızda tutulur; sunucumuza gönderilmez.</li>
       <li><strong>Ödeme</strong> yaptığınızda e-posta adresiniz ve sipariş kaydınız sunucumuzda tutulur; erişim kodunuzu e-postayla göndermek için bir e-posta gönderim hizmeti kullanılabilir. Kart bilgileriniz bize ulaşmaz; ödemeyi PayTR alır.</li>
@@ -75,8 +81,10 @@ PAGES['gizlilik-politikasi'] = ('Gizlilik Politikası', 'CVDoldur gizlilik polit
     <ul>
       <li><strong>CV içeriği (ad, iletişim, deneyim, eğitim vb.):</strong> yalnızca tarayıcınızda; PDF/önizleme üretmek için. AI özelliği kullanılırsa ilgili kısım geçici olarak işlenmek üzere iletilir.</li>
       <li><strong>E-posta, sipariş numarası, plan, ödeme durumu:</strong> ödemeyi doğrulamak, erişiminizi açmak, makbuz ve destek için.</li>
-      <li><strong>IP adresi:</strong> günlük ücretsiz AI hakkını sınırlamak, kötüye kullanımı önlemek ve ödeme altyapısının zorunlu kıldığı işlemler için.</li>
-      <li><strong>Erişim anahtarı ve sipariş kodu:</strong> ödeme sonrası tarayıcınıza yazılan imzalı anahtar ve size verilen kod; Premium/Pro süresini doğrular ve cihaz değiştirdiğinizde erişimi geri yüklemenizi sağlar.</li>
+      <li><strong>IP adresi:</strong> günlük ücretsiz AI hakkını sınırlamak (sayaçlarda IP adresinin kendisi değil, geri çevrilemeyen şifreli özeti tutulur), kötüye kullanımı önlemek, ödeme altyapısının zorunlu kıldığı işlemler ve ödeme sırasında verdiğiniz sözleşme onayının ispatı için.</li>
+      <li><strong>Cihaz kimliği:</strong> paket erişiminin aynı anda en fazla {_DEV} cihazda açık kalabilmesi için tarayıcınızda rastgele bir kimlik oluşturulur. Sunucuda yalnızca bu kimliğin şifreli özeti, sipariş kaydıyla birlikte ve son kullanım zamanıyla tutulur. Cihazınız veya tarayıcınız hakkında başka bilgi (parmak izi, model, konum) toplanmaz.</li>
+      <li><strong>Paket kullanım sayaçları:</strong> paketinizde kaç ilan uyarlaması, AI yazım ve CV içe aktarma kullandığınız sipariş numaranızla tutulur. Aynı ilanın iki kez sayılmaması için ilan metninin kendisi değil, geri çevrilemeyen kısa özeti tutulur; bu özet genellikle 48 saat içinde, en geç paket kayıtlarıyla birlikte silinir.</li>
+      <li><strong>Erişim anahtarı ve sipariş kodu:</strong> ödeme sonrası tarayıcınıza yazılan imzalı anahtar ve size verilen kod; paket süresini doğrular ve cihaz değiştirdiğinizde erişimi geri yüklemenizi sağlar.</li>
       <li><strong>Anonim kullanım sayaçları:</strong> sitenin nasıl kullanıldığını anlamak için günlük toplam olay sayıları (ör. kaç kişi siteyi açtı) tutulur. Bu sayaçlar çerez, IP adresi veya kimlik içermez ve sizinle ilişkilendirilemez.</li>
     </ul>
     <h2>Çerezler ve yerel depolama</h2>
@@ -84,6 +92,7 @@ PAGES['gizlilik-politikasi'] = ('Gizlilik Politikası', 'CVDoldur gizlilik polit
     <h2>Paylaşılan hizmet sağlayıcılar</h2>
     <ul>
       <li><strong>Netlify</strong> — barındırma, sunucu işlevleri ve sipariş kayıtları.</li>
+      <li><strong>Upstash</strong> — paket kullanım sayaçları, cihaz kimliği özetleri ve günlük ücretsiz kullanım sayaçları (sipariş numarası ve geri çevrilemeyen özetler; CV içeriği veya ilan metni değil).</li>
       <li><strong>Anthropic</strong> — AI metin üretimi ve CV içe aktarmada metnin bölümlere ayrılması (yalnızca bu özellikler kullanıldığında).</li>
       <li><strong>E-posta gönderim hizmeti</strong> — sipariş kodunuzu e-postayla iletmek için (yalnızca e-posta adresiniz ve sipariş bilgisi).</li>
       <li><strong>Web3Forms</strong> — iletişim formuna yazdığınız ad, e-posta, mesaj ve (varsa) sipariş kodunun bize e-postayla iletilmesi için. Form yalnızca siz gönderdiğinizde çalışır.</li>
@@ -91,7 +100,7 @@ PAGES['gizlilik-politikasi'] = ('Gizlilik Politikası', 'CVDoldur gizlilik polit
     </ul>
     <p>Bu sağlayıcıların bir kısmı yurt dışında yer alır; ayrıntı için <a href="/kvkk-aydinlatma-metni">KVKK Aydınlatma Metni</a>'ne bakın. Verilerinizi reklam amacıyla satmayız veya paylaşmayız.</p>
     <h2>Saklama süresi</h2>
-    <p>CV verisi sunucuda saklanmaz. Sipariş kayıtları ilgili mevzuatın öngördüğü süre boyunca; günlük AI kullanım sayaçları kısa süreli tutulur.</p>
+    <p>CV verisi ve ilan metni sunucuda saklanmaz. Sipariş kayıtları (sözleşme onayı dahil) ilgili mevzuatın öngördüğü süre boyunca; paket kullanım sayaçları ve cihaz kimliği özetleri paket süresi boyunca ve bitiminden sonra en fazla 7 gün; günlük ücretsiz kullanım sayaçları en fazla 2 gün tutulur.</p>
     <h2>Haklarınız ve iletişim</h2>
     <p>KVKK m.11 kapsamındaki haklarınız için <a href="/kvkk-aydinlatma-metni">KVKK Aydınlatma Metni</a>'ne ve <a href="/iletisim">İletişim</a> sayfasına bakabilirsiniz.</p>
     {_seller_box}''')
@@ -103,14 +112,15 @@ PAGES['kvkk-aydinlatma-metni'] = ('KVKK Aydınlatma Metni', '6698 sayılı KVKK 
     <h2>2. İşlenen veriler ve amaçlar</h2>
     <ul>
       <li><strong>Kimlik/iletişim:</strong> e-posta adresi (ödeme ve destek); AI özelliği kullanılırsa CV'de yazdığınız ad, unvan, deneyim ve beceri bilgileri (yalnızca metin üretimi için, saklanmadan).</li>
-      <li><strong>İşlem güvenliği:</strong> IP adresi, sipariş numarası, ödeme durumu.</li>
+      <li><strong>İşlem güvenliği:</strong> IP adresi, sipariş numarası, ödeme durumu, paket erişiminin kullanıldığı cihazların rastgele kimlik özetleri.</li>
+      <li><strong>Hukuki işlem:</strong> ödeme öncesi verdiğiniz sözleşme ve cayma hakkı onayının zamanı, sözleşme sürümü ve IP adresi.</li>
       <li><strong>Müşteri işlemi:</strong> plan, ödeme tutarı ve tarihi.</li>
       <li><strong>İletişim formu:</strong> ad soyad, e-posta, mesaj içeriği ve (varsa) sipariş kodu; yalnızca talebinizi yanıtlamak için.</li>
     </ul>
     <h2>3. Hukuki sebepler</h2>
     <p>Sözleşmenin kurulması ve ifası (KVKK m.5/2-c), hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç), meşru menfaat — güvenlik ve kötüye kullanımın önlenmesi (m.5/2-f).</p>
     <h2>4. Aktarım</h2>
-    <p>Veriler; ödeme için PayTR'ye, barındırma için Netlify'a, AI özellikleri için Anthropic'e, iletişim formu mesajlarının iletilmesi için Web3Forms'a, sipariş kodu e-postası için e-posta gönderim hizmetine ve yasal zorunluluk halinde yetkili kurumlara aktarılabilir. Netlify ve Anthropic'in hizmet altyapısı yurt dışında bulunabildiğinden, AI özelliğini kullanmanız veya ödeme yapmanız halinde ilgili veriler yurt dışına aktarılabilir. Yurt dışı aktarım KVKK m.9 hükümlerine uygun olarak yapılır.</p>
+    <p>Veriler; ödeme için PayTR'ye, barındırma için Netlify'a, paket kullanım sayaçları için Upstash'e, AI özellikleri için Anthropic'e, iletişim formu mesajlarının iletilmesi için Web3Forms'a, sipariş kodu e-postası için e-posta gönderim hizmetine ve yasal zorunluluk halinde yetkili kurumlara aktarılabilir. Netlify, Upstash ve Anthropic'in hizmet altyapısı yurt dışında bulunabildiğinden, AI özelliğini kullanmanız veya ödeme yapmanız halinde ilgili veriler yurt dışına aktarılabilir. Yurt dışı aktarım KVKK m.9 hükümlerine uygun olarak yapılır.</p>
     <h2>5. Toplama yöntemi</h2>
     <p>Veriler, sitedeki formlar, ödeme ekranı ve sunucu kayıtları aracılığıyla otomatik yolla toplanır.</p>
     <h2>6. Haklarınız (m.11)</h2>
@@ -122,13 +132,19 @@ PAGES['kullanim-sartlari'] = ('Kullanım Şartları', 'CVDoldur kullanım şartl
     <p>CVDoldur, kullanıcıların tarayıcıda CV hazırlamasını sağlayan bir araçtır. ATS Sade şablonunda PDF çıktısı ücretsizdir; diğer şablonlarda filigransız PDF çıktısı ve gelişmiş AI kullanımı ücretli planlarla sunulur.</p>
     <h2>2. Planlar</h2>
     <ul>
-      <li><strong>Başlangıç (7 gün):</strong> ilana özel CV uyarlama, filigransız PDF, tüm şablonlar, günlük 24 AI hakkı (bir ilan uyarlaması 3 hak), 3 CV profili.</li>
-      <li><strong>Pro (30 gün):</strong> Başlangıç'ın tümü, günlük 60 AI hakkı, 10 CV profili.</li>
-      <li><strong>Pro+ (30 gün):</strong> Pro'nun tümü, günlük 200 AI hakkı, 40 profil ve başkaları için CV hazırlayıp teslim etme hakkı.</li>
+      {_pl.contract_items(_NT)}
     </ul>
-    <p>Planlar otomatik yenilenmez; süre bitince erişim kapanır. Güncel fiyatlar ödeme ekranında gösterilir. AI hakları adil kullanım içindir; günlük hak her gün yenilenir. Paket süresi ödemenin onaylandığı anda başlar ve paket kullanılmasa da sürenin sonunda sona erer; kullanılmayan süre uzatılmaz.</p>
-    <h2>2.1 Kişisel ve ticari kullanım</h2>
-    <p>Başlangıç ve Pro planlar kişisel kullanım içindir. Başkaları için ücretli CV hazırlamak (kırtasiye, danışmanlık, kurs vb.) yalnızca Pro+ planında serbesttir; müşteriye teslim edilen CV'lerdeki bilgilerin sorumluluğu hizmeti verene aittir.</p>
+    <p><strong>Ücretsiz kullanım:</strong> ATS Sade şablonunda filigransız PDF sınırsızdır. Ayrıca günde {_FR['uyumAnalizi']} AI ilan uyum analizi, {_FR['yazim']} AI yazım ve {_FR['iceAktarma']} CV içe aktarma ücretsizdir; günlük ücretsiz haklar Türkiye saatiyle gece yarısı yenilenir.</p>
+    <h2>2.1 Hakların işleyişi</h2>
+    <ul>
+      <li>Paket hakları <strong>paket süresi boyunca toplam</strong> olarak geçerlidir; her gün sıfırlanmaz. Süre bitince kullanılmayan haklar sona erer ve devredilmez.</li>
+      <li>Bir “İlana göre uyarla” işlemi, o ilan için uyum değerlendirmesi, başarı maddeleri, ön yazı ve mülakat sorularını birlikte hazırlar ve <strong>1 ilan uyarlaması</strong> hakkı kullanır. Teknik nedenle hiçbir bölüm hazırlanamazsa hak düşmez; bir bölüm eksik kalırsa o bölüm aynı ilan için 24 saat içinde ücretsiz yeniden denenebilir (“Eksik bölümleri tekrar dene” hiçbir zaman yeni hak kullanmaz; ücretsiz deneme artık mümkün değilse ekranda bildirilir). AI yazım ve CV içe aktarma işlemleri başarısız olursa hak düşmez (bir sonraki maddedeki iade sınırı saklıdır). Sunucu tarafında yarıda kesilen bir işlemin hakkı en geç birkaç dakika içinde kendiliğinden geri yüklenir.</li>
+      <li>Yapay zekâ yanıtı okunamaz ya da yarım gelirse veya yanıt süre sınırını (yaklaşık 50 saniye) aşarsa hak yine iade edilir; kötüye kullanımı önlemek için bu tür iadeler paket başına <strong>{_pl.DATA['okunamayanYanitIadesi']} kez</strong> ile sınırlıdır. Sınır dolduktan sonra bu durumlarda hak düşer ve bu ekranda ayrıca bildirilir.</li>
+      <li>Paketiniz aynı anda en fazla <strong>{_DEV} cihazda</strong> açık kalabilir. Sipariş kodunuzla yeni bir cihazda erişimi geri yüklediğinizde, sınır aşılıyorsa en uzun süredir kullanılmayan cihazın erişimi kapanır. Aynı sipariş için günde en fazla {_pl.DATA['gundeGeriYukleme']} geri yükleme yapılabilir.</li>
+      <li>Planlar otomatik yenilenmez; süre bitince erişim kapanır. Süre ödemenin onaylandığı anda başlar; kullanılmayan süre uzatılmaz. Aktif paketiniz varken yeni paket satın alırsanız o cihazda yeni paketin hakları ve süresi geçerli olur; iki paketin hakları birleştirilmez.</li>
+    </ul>
+    <h2>2.2 Kişisel ve ticari kullanım</h2>
+    <p>Başlangıç ve Pro planlar kişisel kullanım içindir. Başkaları için CV hazırlamak (kırtasiye, danışmanlık, kurs vb.) yalnızca İşletme planında serbesttir; sipariş kodunun başkalarıyla paylaşılması kişisel kullanım kapsamında değildir ve erişimin askıya alınmasına neden olabilir; müşteriye teslim edilen CV'lerdeki bilgilerin sorumluluğu hizmeti verene aittir.</p>
     <h2>3. AI içerikleri</h2>
     <p>AI tarafından üretilen metinler öneridir; doğruluğunu ve size uygunluğunu kontrol etmek sizin sorumluluğunuzdadır. Gerçeğe aykırı bilgi, unvan veya rakam eklemeyin. Bir işe alım veya mülakat sonucu garanti edilmez; ATS uyumu, işverenin kullandığı sisteme göre değişebilir.</p>
     <h2>4. Kabul edilebilir kullanım</h2>
@@ -138,29 +154,30 @@ PAGES['kullanim-sartlari'] = ('Kullanım Şartları', 'CVDoldur kullanım şartl
     <h2>6. Sorumluluk sınırı</h2>
     <p>Hizmet "olduğu gibi" sunulur; kesintisiz veya hatasız olacağı garanti edilmez. Verilerinizin tarayıcı depolamasında tutulduğunu unutmayın; düzenli yedek almanız önerilir. Yasaların izin verdiği ölçüde sorumluluğumuz ödediğiniz tutarla sınırlıdır.</p>
     <h2>7. Değişiklik ve iletişim</h2>
-    <p>Şartlar güncellenebilir; güncel sürüm bu sayfada yayımlanır. Sorularınız için <a href="/iletisim">İletişim</a>.</p>''')
+    <p>Şartlar güncellenebilir; güncel sürüm bu sayfada yayımlanır. Satın alınmış paketler, satın alma anındaki haklarla süresi sonuna kadar çalışır. Sorularınız için <a href="/iletisim">İletişim</a>.</p>
+    <p><small>Şartların sürümü: {_SURUM}</small></p>''')
 
 PAGES['mesafeli-satis-sozlesmesi'] = ('Mesafeli Satış Sözleşmesi ve Ön Bilgilendirme', 'CVDoldur mesafeli satış sözleşmesi ve ön bilgilendirme formu: dijital içerik, ödeme, cayma hakkı.', f'''
     <h2>1. Taraflar</h2>
     <p><strong>Satıcı:</strong> {S['unvan']} — {S['adres']} — Vergi: {S['vergi']} — Tel: {S['telefon']} — E-posta: {S['eposta']}</p>
     <p><strong>Alıcı:</strong> Ödeme ekranında e-posta adresini girerek sipariş veren kişi.</p>
     <h2>2. Konu</h2>
-    <p>Alıcının, cvdoldur.com.tr üzerinden satın aldığı dijital hizmetin (Başlangıç 7 günlük, Pro veya Pro+ 30 günlük erişim) satışı ve ifasına ilişkin tarafların hak ve yükümlülükleri.</p>
+    <p>Alıcının, cvdoldur.com.tr üzerinden satın aldığı dijital hizmetin (Başlangıç 7 günlük, Pro veya İşletme 30 günlük erişim) satışı ve ifasına ilişkin tarafların hak ve yükümlülükleri.</p>
     <h2>3. Ürün ve fiyat</h2>
     <ul>
-      <li><strong>Başlangıç — 7 gün:</strong> 59 TL (ilana özel CV uyarlama, filigransız PDF, tüm şablonlar, günlük 24 AI hakkı, 3 profil).</li>
-      <li><strong>Pro — 30 gün:</strong> 149 TL (Başlangıç'ın tümü, günlük 60 AI hakkı, 10 profil).</li>
-      <li><strong>Pro+ — 30 gün:</strong> 499 TL (Pro'nun tümü, günlük 200 AI hakkı, 40 profil, başkaları için CV hazırlama hakkı).</li>
+      {_pl.contract_items(_NT)}
     </ul>
-    <p>Gösterilen fiyatlar ödenecek toplam tutardır; ödeme ekranında ek ücret yoktur. Ödeme, PayTR güvenli ödeme sayfasında kredi/banka kartıyla yapılır.</p>
+    <p>Haklar paket süresi boyunca toplam olarak geçerlidir, her gün sıfırlanmaz; süre sonunda kullanılmayan haklar sona erer. Bir “İlana göre uyarla” işlemi 1 ilan uyarlaması hakkı kullanır. Teknik nedenle hiçbir bölümü hazırlanamayan işlemde hak düşmez; bir bölümü eksik kalırsa o bölüm aynı ilan için 24 saat içinde ücretsiz yeniden denenebilir. Yapay zekâ yanıtının okunamaz ya da yarım geldiği veya süre sınırını aştığı durumlarda hak iadesi paket başına {_pl.DATA['okunamayanYanitIadesi']} kez ile sınırlıdır (ayrıntı: Kullanım Şartları, madde 2.1).</p>
+    <p>Gösterilen fiyatlar <strong>KDV dâhil</strong> ödenecek toplam tutardır; ödeme tek çekimdir (taksit uygulanmaz) ve ödeme ekranında ek ücret yoktur. Ödeme, PayTR güvenli ödeme sayfasında kredi/banka kartıyla yapılır. Abonelik ve otomatik yenileme yoktur.</p>
     <h2>4. İfa (teslimat)</h2>
-    <p>Ürün dijitaldir; ödeme onaylandığında erişim anahtarı otomatik tanımlanır ve süre o andan başlar; kullanılmasa da süre sonunda sona erer. Sipariş kodunuz ekranda gösterilir; tarayıcı verisi silinirse sipariş kodu ve e-posta ile erişim geri yüklenebilir (süre uzamaz). Fiziksel teslimat ve kargo yoktur.</p>
+    <p>Ürün dijitaldir; ödeme onaylandığında erişim anahtarı otomatik tanımlanır ve süre o andan başlar; kullanılmasa da süre sonunda sona erer. Sipariş kodunuz ödeme penceresinde ve ödeme onaylandığında ekranda gösterilir; tarayıcı verisi silinirse veya başka cihazdan devam edilecekse sipariş kodu ve e-posta ile erişim geri yüklenebilir (süre uzamaz). Erişim aynı anda en fazla {_DEV} cihazda açık kalabilir; sınır aşılırsa en uzun süredir kullanılmayan cihazın erişimi kapanır. Fiziksel teslimat ve kargo yoktur.</p>
     <h2>5. Cayma hakkı</h2>
-    <p>Mesafeli Sözleşmeler Yönetmeliği m.15/1-ğ uyarınca, elektronik ortamda anında ifa edilen ve tüketiciye teslim edilen dijital içeriklerde, ifaya tüketicinin onayıyla başlanmışsa cayma hakkı kullanılamaz. Alıcı, ödeme öncesinde bu konuda onay verir. Onay verilmeyen siparişler tamamlanmaz.</p>
+    <p>Mesafeli Sözleşmeler Yönetmeliği m.15/1-ğ uyarınca, elektronik ortamda anında ifa edilen ve tüketiciye teslim edilen dijital içeriklerde, ifaya tüketicinin onayıyla başlanmışsa cayma hakkı kullanılamaz. Alıcı, ödeme öncesinde ödeme ekranındaki ayrı ve önceden işaretlenmemiş onay kutusuyla bu konuda onay verir; onay zamanı, sözleşme sürümü ve IP adresi sipariş kaydında saklanır. Onay verilmeyen siparişler tamamlanmaz.</p>
     <h2>6. Teknik sorun ve iade</h2>
     <p>Ödeme alındığı halde erişim açılmaz veya hizmet teknik nedenle kullanılamazsa alıcı {S['eposta']} adresine sipariş numarasıyla başvurabilir; sorun giderilemezse ücret iade edilir. Ayrıntılar için <a href="/iptal-ve-iade">İptal ve İade</a>.</p>
     <h2>7. Uyuşmazlık</h2>
-    <p>Uyuşmazlıklarda Ticaret Bakanlığı'nca her yıl ilan edilen parasal sınırlar dahilinde tüketici hakem heyetleri ve tüketici mahkemeleri yetkilidir.</p>''')
+    <p>Uyuşmazlıklarda Ticaret Bakanlığı'nca her yıl ilan edilen parasal sınırlar dahilinde tüketici hakem heyetleri ve tüketici mahkemeleri yetkilidir.</p>
+    <p><small>Sözleşme sürümü: {_SURUM}. Satın alınmış paketler, satın alma anındaki sözleşme sürümü ve haklarla çalışır.</small></p>''')
 
 PAGES['iptal-ve-iade'] = ('İptal ve İade Koşulları', 'CVDoldur iptal ve iade koşulları: dijital içerik, teknik sorun halinde iade, otomatik yenileme yoktur.', f'''
     <h2>Genel</h2>
@@ -174,6 +191,7 @@ PAGES['iptal-ve-iade'] = ('İptal ve İade Koşulları', 'CVDoldur iptal ve iade
       <li>Ödeme alındığı halde erişimin açılmaması ve sorunun çözülememesi (önce "Satın alımı geri yükle" bölümünü deneyin).</li>
       <li>Aynı sipariş için mükerrer çekim.</li>
       <li>Hizmetin teknik nedenle kullanılamaması ve tarafımızca giderilememesi.</li>
+      <li>Bir AI işlemi teknik nedenle hiç tamamlanamazsa ilgili hak kendiliğinden iade edilir; ilan uyarlamasında eksik kalan bölüm 24 saat içinde ücretsiz yeniden denenebilir. Bunun için başvuru gerekmez. Yapay zekâ yanıtının okunamaz ya da yarım geldiği veya süre sınırını aştığı durumlarda bu iade paket başına {_pl.DATA['okunamayanYanitIadesi']} kez ile sınırlıdır (Kullanım Şartları, madde 2.1).</li>
     </ul>
     <h2>Nasıl başvurulur?</h2>
     <p>{S['eposta']} adresine sipariş numaranız ve ödemede kullandığınız e-posta ile yazın. Onaylanan iadeler, ödemenin yapıldığı karta ödeme kuruluşu üzerinden yapılır; bankanıza göre yansıma süresi değişebilir.</p>''')
@@ -187,7 +205,7 @@ _CONTACT_JS = """
       var done=document.getElementById('c-done'), MAIL='@@MAIL@@';
       function topic(){ var r=f.querySelector('input[name=topic]:checked'); return r?r.value:'Destek'; }
       function sync(){ var t=topic(), show=(t==='Sipariş / ödeme'||t==='İade'); order.hidden=!show; if(!show) order.querySelector('input').value=''; }
-      var map={odeme:'Sipariş / ödeme',siparis:'Sipariş / ödeme',iade:'İade',kurumsal:'Kurumsal (Pro+)',kvkk:'Kişisel veri (KVKK) talebi',oneri:'Öneri veya hata'};
+      var map={odeme:'Sipariş / ödeme',siparis:'Sipariş / ödeme',iade:'İade',kurumsal:'Kurumsal (İşletme)',kvkk:'Kişisel veri (KVKK) talebi',oneri:'Öneri veya hata'};
       var q=(location.search.match(/[?&]konu=([^&]+)/)||[])[1];
       if(q&&map[q]){ var el=f.querySelector('input[name=topic][value="'+map[q]+'"]'); if(el) el.checked=true; }
       f.addEventListener('change',function(e){ if(e.target.name==='topic') sync(); });
@@ -216,7 +234,7 @@ _CONTACT_JS = """
     })();
     </script>"""
 
-_TOPICS = ['Destek', 'Sipariş / ödeme', 'İade', 'Öneri veya hata', 'Kurumsal (Pro+)', 'Kişisel veri (KVKK) talebi']
+_TOPICS = ['Destek', 'Sipariş / ödeme', 'İade', 'Öneri veya hata', 'Kurumsal (İşletme)', 'Kişisel veri (KVKK) talebi']
 _topic_html = ''.join(
     f'<label><input type="radio" name="topic" value="{_e(t)}"{" checked" if i == 0 else ""}><span>{_e(t)}</span></label>'
     for i, t in enumerate(_TOPICS))
@@ -258,7 +276,7 @@ PAGES['iletisim'] = ('İletişim', 'CVDoldur iletişim formu: destek, sipariş, 
         </section>
         <section class="c-card c-facts">
           <p><b>Yanıt süresi</b><span>İş günlerinde 1-2 gün</span></p>
-          <p><b>Kurumsal kullanım</b><span>Kırtasiye, kariyer danışmanı ve kurslar için Pro+: konu olarak “Kurumsal”ı seçin.</span></p>
+          <p><b>Kurumsal kullanım</b><span>Kırtasiye, kariyer danışmanı ve kurslar için İşletme paketi: konu olarak “Kurumsal”ı seçin.</span></p>
         </section>
       </aside>
     </div>

@@ -18,12 +18,12 @@
   <main class="g-article">
     <nav class="g-crumb"><a href="/">Ana Sayfa</a> / Gizlilik Politikası</nav>
     <h1>Gizlilik Politikası</h1>
-    <p class="g-lede">Son güncelleme: 4 Aralık 2026</p>
+    <p class="g-lede">Son güncelleme: 5 Aralık 2026</p>
 
     <h2>Kısaca</h2>
     <ul>
       <li>CV bilgileriniz düzenleme sırasında <strong>tarayıcınızın yerel depolamasında (localStorage)</strong> tutulur; hesap açmanız gerekmez.</li>
-      <li><strong>AI özelliklerini</strong> (özet, başarı maddesi, ön yazı, ilana özel uyarlama) kullandığınızda, yalnızca o istek için gereken alanlar (ör. unvan, deneyim ve başarı maddeleri, beceriler, yapıştırdığınız iş ilanı metni, ön yazıda ad ve şirket) sunucumuz üzerinden yapay zeka sağlayıcısına (Anthropic) gönderilir. CV'niz ve ilan metni sunucumuzda saklanmaz.</li>
+      <li><strong>AI özelliklerini</strong> (özet, başarı maddesi, ön yazı, ilan uyum analizi, ilana özel uyarlama) kullandığınızda, yalnızca o istek için gereken alanlar (ör. unvan, deneyim ve başarı maddeleri, beceriler, yapıştırdığınız iş ilanı metni, ön yazıda ad ve şirket) sunucumuz üzerinden yapay zeka sağlayıcısına (Anthropic) gönderilir. CV'niz ve ilan metni sunucumuzda saklanmaz.</li>
       <li><strong>CV içe aktarma</strong> ("Mevcut CV'mi yükle") kullandığınızda yüklediğiniz dosya (PDF/Word) sunucumuza gönderilmez; metin tarayıcınızda çıkarılır. Yalnızca bu metin, bölümlere ayrılması için sunucumuz üzerinden yapay zeka sağlayıcısına (Anthropic) iletilir ve saklanmaz. Günlük ücretsiz kullanım sınırı için IP adresiniz kısa süreli bir sayaçta kullanılır.</li>
       <li><strong>Başvuru takibi</strong> ("Başvurularım") kayıtları yalnızca tarayıcınızda tutulur; sunucumuza gönderilmez.</li>
       <li><strong>Ödeme</strong> yaptığınızda e-posta adresiniz ve sipariş kaydınız sunucumuzda tutulur; erişim kodunuzu e-postayla göndermek için bir e-posta gönderim hizmeti kullanılabilir. Kart bilgileriniz bize ulaşmaz; ödemeyi PayTR alır.</li>
@@ -32,8 +32,10 @@
     <ul>
       <li><strong>CV içeriği (ad, iletişim, deneyim, eğitim vb.):</strong> yalnızca tarayıcınızda; PDF/önizleme üretmek için. AI özelliği kullanılırsa ilgili kısım geçici olarak işlenmek üzere iletilir.</li>
       <li><strong>E-posta, sipariş numarası, plan, ödeme durumu:</strong> ödemeyi doğrulamak, erişiminizi açmak, makbuz ve destek için.</li>
-      <li><strong>IP adresi:</strong> günlük ücretsiz AI hakkını sınırlamak, kötüye kullanımı önlemek ve ödeme altyapısının zorunlu kıldığı işlemler için.</li>
-      <li><strong>Erişim anahtarı ve sipariş kodu:</strong> ödeme sonrası tarayıcınıza yazılan imzalı anahtar ve size verilen kod; Premium/Pro süresini doğrular ve cihaz değiştirdiğinizde erişimi geri yüklemenizi sağlar.</li>
+      <li><strong>IP adresi:</strong> günlük ücretsiz AI hakkını sınırlamak (sayaçlarda IP adresinin kendisi değil, geri çevrilemeyen şifreli özeti tutulur), kötüye kullanımı önlemek, ödeme altyapısının zorunlu kıldığı işlemler ve ödeme sırasında verdiğiniz sözleşme onayının ispatı için.</li>
+      <li><strong>Cihaz kimliği:</strong> paket erişiminin aynı anda en fazla 3 cihazda açık kalabilmesi için tarayıcınızda rastgele bir kimlik oluşturulur. Sunucuda yalnızca bu kimliğin şifreli özeti, sipariş kaydıyla birlikte ve son kullanım zamanıyla tutulur. Cihazınız veya tarayıcınız hakkında başka bilgi (parmak izi, model, konum) toplanmaz.</li>
+      <li><strong>Paket kullanım sayaçları:</strong> paketinizde kaç ilan uyarlaması, AI yazım ve CV içe aktarma kullandığınız sipariş numaranızla tutulur. Aynı ilanın iki kez sayılmaması için ilan metninin kendisi değil, geri çevrilemeyen kısa özeti tutulur; bu özet genellikle 48 saat içinde, en geç paket kayıtlarıyla birlikte silinir.</li>
+      <li><strong>Erişim anahtarı ve sipariş kodu:</strong> ödeme sonrası tarayıcınıza yazılan imzalı anahtar ve size verilen kod; paket süresini doğrular ve cihaz değiştirdiğinizde erişimi geri yüklemenizi sağlar.</li>
       <li><strong>Anonim kullanım sayaçları:</strong> sitenin nasıl kullanıldığını anlamak için günlük toplam olay sayıları (ör. kaç kişi siteyi açtı) tutulur. Bu sayaçlar çerez, IP adresi veya kimlik içermez ve sizinle ilişkilendirilemez.</li>
     </ul>
     <h2>Çerezler ve yerel depolama</h2>
@@ -41,6 +43,7 @@
     <h2>Paylaşılan hizmet sağlayıcılar</h2>
     <ul>
       <li><strong>Netlify</strong> — barındırma, sunucu işlevleri ve sipariş kayıtları.</li>
+      <li><strong>Upstash</strong> — paket kullanım sayaçları, cihaz kimliği özetleri ve günlük ücretsiz kullanım sayaçları (sipariş numarası ve geri çevrilemeyen özetler; CV içeriği veya ilan metni değil).</li>
       <li><strong>Anthropic</strong> — AI metin üretimi ve CV içe aktarmada metnin bölümlere ayrılması (yalnızca bu özellikler kullanıldığında).</li>
       <li><strong>E-posta gönderim hizmeti</strong> — sipariş kodunuzu e-postayla iletmek için (yalnızca e-posta adresiniz ve sipariş bilgisi).</li>
       <li><strong>Web3Forms</strong> — iletişim formuna yazdığınız ad, e-posta, mesaj ve (varsa) sipariş kodunun bize e-postayla iletilmesi için. Form yalnızca siz gönderdiğinizde çalışır.</li>
@@ -48,7 +51,7 @@
     </ul>
     <p>Bu sağlayıcıların bir kısmı yurt dışında yer alır; ayrıntı için <a href="/kvkk-aydinlatma-metni">KVKK Aydınlatma Metni</a>'ne bakın. Verilerinizi reklam amacıyla satmayız veya paylaşmayız.</p>
     <h2>Saklama süresi</h2>
-    <p>CV verisi sunucuda saklanmaz. Sipariş kayıtları ilgili mevzuatın öngördüğü süre boyunca; günlük AI kullanım sayaçları kısa süreli tutulur.</p>
+    <p>CV verisi ve ilan metni sunucuda saklanmaz. Sipariş kayıtları (sözleşme onayı dahil) ilgili mevzuatın öngördüğü süre boyunca; paket kullanım sayaçları ve cihaz kimliği özetleri paket süresi boyunca ve bitiminden sonra en fazla 7 gün; günlük ücretsiz kullanım sayaçları en fazla 2 gün tutulur.</p>
     <h2>Haklarınız ve iletişim</h2>
     <p>KVKK m.11 kapsamındaki haklarınız için <a href="/kvkk-aydinlatma-metni">KVKK Aydınlatma Metni</a>'ne ve <a href="/iletisim">İletişim</a> sayfasına bakabilirsiniz.</p>
     <p><strong>Satıcı / Veri Sorumlusu:</strong> Hüseyin OLGUN<br>

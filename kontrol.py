@@ -25,10 +25,26 @@ _noako=[f for f in _h if 'akodijital.com' not in open(f,encoding='utf-8').read()
 _extra=bad
 if _noako: _extra.append(f'AKO Dijital imzası olmayan sayfa: {len(_noako)} (örn. {_noako[0]})')
 _il=open('public/iletisim.html',encoding='utf-8').read()
-for _k in ['Sondurak','0542','Hüseyin']:
+for _k in ['Kömür Sk.','6410172700','0542','Hüseyin']:
     if _k not in _il: _extra.append(f'public/iletisim.html: satıcı bilgisi eksik ({_k})')
 for _f in _h+['src/components/Landing.tsx']:
     if "KVKK'ya uygun" in open(_f,encoding='utf-8').read(): _extra.append(f'{_f}: kanıtlanamayan "KVKK\'ya uygun" ifadesi')
+
+# --- v9.4: paket metinleri tek kaynaktan (paketler.json) gelmeli; eski ifadeler kalmasın ---
+for _f in _h + glob.glob('src/**/*.ts*', recursive=True):
+    _t = open(_f, encoding='utf-8').read()
+    for _p in ['günlük 24 AI', 'günlük 60 AI', 'günlük 200 AI', 'günde 8 ilan', 'günde 20 ilan', 'günde 66 ilan', 'Günlük AI hakkınız doldu', '3 günlük AI hakkı', 'Pro+']:
+        if _p in _t: bad.append(f'{_f}: eski paket ifadesi "{_p}"')
+import json as _json
+_pk = _json.load(open('paketler.json', encoding='utf-8'))
+_srv = open('netlify/functions/_plans.mjs', encoding='utf-8').read()
+for _k, _v in _pk['paketler'].items():
+    if f'"amountTL": {_v["fiyat"]}' not in _srv or f'"tailor": {_v["uyarlama"]}' not in _srv:
+        bad.append(f'netlify/functions/_plans.mjs paketler.json ile uyuşmuyor ({_k}); python3 build.py çalıştırın')
+_ms = open('public/mesafeli-satis-sozlesmesi.html', encoding='utf-8').read()
+for _k, _v in _pk['paketler'].items():
+    if f'{_v["uyarlama"]} ilana özel CV uyarlaması' not in _ms: bad.append(f'mesafeli satış sözleşmesi {_k} haklarını içermiyor')
+if 'KDV dâhil' not in _ms: bad.append('mesafeli satış sözleşmesinde "KDV dâhil" yok')
 
 print('\n'.join(bad) if bad else 'TEMİZ: yayına hazır (Netlify env ve PayTR testini unutmayın)')
 sys.exit(1 if bad else 0)

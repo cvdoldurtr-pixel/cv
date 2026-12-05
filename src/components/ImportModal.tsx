@@ -3,6 +3,7 @@ import { X, Upload, FileText, ClipboardPaste, RefreshCw, CheckCircle2, AlertCirc
 import { CVData } from '../types/cv';
 import { extractText, parseCv, mergeImported, summarize, ImportError, MAX_IMPORT_CHARS, ImportResult } from '../utils/importCv';
 import { track } from '../utils/track';
+import { FREE } from '../utils/plans';
 
 interface Props {
   open: boolean;
@@ -147,7 +148,7 @@ export default function ImportModal({ open, current, hasExisting, onClose, onApp
             )}
             <p className="text-[11px] text-slate-500 mt-4 leading-relaxed">
               Dosyanız sunucuya yüklenmez; metin tarayıcınızda çıkarılır. Bölümlere ayırmak için yalnızca metin, sunucumuz üzerinden yapay zeka sağlayıcısına (Anthropic) iletilir ve saklanmaz.
-              Ücretsiz kullanımda günde 2 içe aktarma hakkı vardır. Ayrıntı: <a href="/gizlilik-politikasi" target="_blank" rel="noopener" className="underline">Gizlilik Politikası</a>.
+              Ücretsiz kullanımda günde {FREE.iceAktarma} içe aktarma hakkı vardır; paketlerde paket boyunca geçerli içe aktarma hakkı bulunur. Ayrıntı: <a href="/gizlilik-politikasi" target="_blank" rel="noopener" className="underline">Gizlilik Politikası</a>.
             </p>
           </div>
         )}

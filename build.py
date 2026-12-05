@@ -399,6 +399,8 @@ if 'roleGuides.map' not in t:
     t=t.replace(anchor,roleblock+anchor,1)
 open(lp,'w',encoding='utf-8').write(t)
 print('pages:',len(allslugs))
+# Paket bilgisi tek kaynaktan (paketler.json): sunucu modülü + SEO fiyat kutuları, ardından yasal sayfalar
+import plans; plans.run()
 exec(open(ROOT+'/legal.py',encoding='utf-8').read())
 
 import siteshell; siteshell.main()

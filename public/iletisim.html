@@ -28,7 +28,7 @@
           <input type="hidden" name="access_key" value="ed417ef1-eee7-40a4-b2b8-853f6fa42017">
           <input type="hidden" name="from_name" value="CVDoldur İletişim">
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-          <fieldset class="c-topics"><legend>Konu</legend><label><input type="radio" name="topic" value="Destek" checked><span>Destek</span></label><label><input type="radio" name="topic" value="Sipariş / ödeme"><span>Sipariş / ödeme</span></label><label><input type="radio" name="topic" value="İade"><span>İade</span></label><label><input type="radio" name="topic" value="Öneri veya hata"><span>Öneri veya hata</span></label><label><input type="radio" name="topic" value="Kurumsal (Pro+)"><span>Kurumsal (Pro+)</span></label><label><input type="radio" name="topic" value="Kişisel veri (KVKK) talebi"><span>Kişisel veri (KVKK) talebi</span></label></fieldset>
+          <fieldset class="c-topics"><legend>Konu</legend><label><input type="radio" name="topic" value="Destek" checked><span>Destek</span></label><label><input type="radio" name="topic" value="Sipariş / ödeme"><span>Sipariş / ödeme</span></label><label><input type="radio" name="topic" value="İade"><span>İade</span></label><label><input type="radio" name="topic" value="Öneri veya hata"><span>Öneri veya hata</span></label><label><input type="radio" name="topic" value="Kurumsal (İşletme)"><span>Kurumsal (İşletme)</span></label><label><input type="radio" name="topic" value="Kişisel veri (KVKK) talebi"><span>Kişisel veri (KVKK) talebi</span></label></fieldset>
           <div class="g-form-row">
             <label>Ad soyad<input type="text" name="name" required autocomplete="name" maxlength="80"></label>
             <label>E-posta<input type="email" name="email" required autocomplete="email" maxlength="120" placeholder="yanıtı buraya göndereceğiz"></label>
@@ -56,7 +56,7 @@
         </section>
         <section class="c-card c-facts">
           <p><b>Yanıt süresi</b><span>İş günlerinde 1-2 gün</span></p>
-          <p><b>Kurumsal kullanım</b><span>Kırtasiye, kariyer danışmanı ve kurslar için Pro+: konu olarak “Kurumsal”ı seçin.</span></p>
+          <p><b>Kurumsal kullanım</b><span>Kırtasiye, kariyer danışmanı ve kurslar için İşletme paketi: konu olarak “Kurumsal”ı seçin.</span></p>
         </section>
       </aside>
     </div>
@@ -87,7 +87,7 @@
       var done=document.getElementById('c-done'), MAIL='cvdoldurtr@gmail.com';
       function topic(){ var r=f.querySelector('input[name=topic]:checked'); return r?r.value:'Destek'; }
       function sync(){ var t=topic(), show=(t==='Sipariş / ödeme'||t==='İade'); order.hidden=!show; if(!show) order.querySelector('input').value=''; }
-      var map={odeme:'Sipariş / ödeme',siparis:'Sipariş / ödeme',iade:'İade',kurumsal:'Kurumsal (Pro+)',kvkk:'Kişisel veri (KVKK) talebi',oneri:'Öneri veya hata'};
+      var map={odeme:'Sipariş / ödeme',siparis:'Sipariş / ödeme',iade:'İade',kurumsal:'Kurumsal (İşletme)',kvkk:'Kişisel veri (KVKK) talebi',oneri:'Öneri veya hata'};
       var q=(location.search.match(/[?&]konu=([^&]+)/)||[])[1];
       if(q&&map[q]){ var el=f.querySelector('input[name=topic][value="'+map[q]+'"]'); if(el) el.checked=true; }
       f.addEventListener('change',function(e){ if(e.target.name==='topic') sync(); });

@@ -178,6 +178,7 @@ main.g-article{padding-top:40px;padding-bottom:64px}
 .g-article a.g-plan-btn-paid,.g-article a.g-plan-btn-prem{color:#fff}
 .g-plan-btn-paid{background:#0f766e}.g-plan-btn-paid:hover{background:#115e59}
 .g-plan-badge{background:#0f766e}
+.g-plan-note{font-size:12px;color:#64748b;text-align:center;margin:12px 0 0}
 .g-plan-period{color:#64748b}
 
 .g-contact-intro{font-size:16px;color:var(--slate-700);margin:0 0 24px}

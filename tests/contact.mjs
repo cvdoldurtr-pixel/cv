@@ -45,7 +45,7 @@ async function fill(p, msg = 'PDF indirirken sayfa ikiye bölünüyor, nasıl d�
   const legal = await p.locator('.c-legal').boundingBox(), faq = await p.locator('.c-faq').boundingBox();
   ok('yasal bilgi SSS\'nin altında', legal.y > faq.y + faq.height - 1);
   const legalText = await p.locator('.c-legal').innerText();
-  for (const s of ['Hüseyin OLGUN', 'Sondurak', '0542', 'cvdoldurtr@gmail.com', '6563']) ok(`yasal bilgi: ${s}`, legalText.includes(s));
+  for (const s of ['Hüseyin OLGUN', 'Kömür Sk.', '6410172700', '0542', 'cvdoldurtr@gmail.com', '6563']) ok(`yasal bilgi: ${s}`, legalText.includes(s));
   ok('yatay taşma yok', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.screenshot({ path: OUT + 'contact-desktop.png', fullPage: true });
   await ctx.close();
@@ -70,7 +70,7 @@ async function fill(p, msg = 'PDF indirirken sayfa ikiye bölünüyor, nasıl d�
 }
 
 /* 3) ?konu= ile ön seçim */
-for (const [q, v, order] of [['iade', 'İade', true], ['kvkk', 'Kişisel veri (KVKK) talebi', false], ['kurumsal', 'Kurumsal (Pro+)', false], ['xyz', 'Destek', false]]) {
+for (const [q, v, order] of [['iade', 'İade', true], ['kvkk', 'Kişisel veri (KVKK) talebi', false], ['kurumsal', 'Kurumsal (İşletme)', false], ['xyz', 'Destek', false]]) {
   const { p, ctx } = await open('/iletisim?konu=' + q);
   ok(`?konu=${q} → ${v}`, (await p.locator('.c-topics input:checked').getAttribute('value')) === v);
   ok(`?konu=${q} sipariş alanı ${order ? 'açık' : 'kapalı'}`, (await p.locator('#c-order').isVisible()) === order);

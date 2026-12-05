@@ -9,6 +9,7 @@ const HeroShowcase = lazy(() => import('./HeroShowcase'));
 const LandingTools = lazy(() => import('./LandingTools'));
 import { NAV, LEGAL_LINKS } from '../utils/navData';
 import { TEMPLATE_COUNT } from '../utils/templates';
+import { PLAN_IDS, PLANS, FREE, MAX_DEVICES, cardItems, freeItems, FAIR_REFUNDS } from '../utils/plans';
 import { CVData } from '../types/cv';
 import { starters } from '../utils/starters';
 
@@ -124,7 +125,7 @@ export default function Landing({ onStart, onApplyStarter, onImport, onStartTemp
   const faqs = [
     {
       q: 'CVDoldur ücretsiz mi?',
-      a: `Evet. ATS Sade şablonuyla filigransız PDF indirmek tamamen ücretsizdir ve süre sınırı yoktur. CV oluşturma, ${TEMPLATE_COUNT} şablonun canlı önizlemesi, CV kalite skoru, ilan eşleştirme, başvuru takibi, İlan Röntgeni, Madde Güçlendirici, E-posta Kontrolü, günde 2 CV içe aktarma ve günde 3 AI yazım hakkı da ücretsizdir. Diğer ${TEMPLATE_COUNT - 1} şablonda filigransız PDF ve AI ile ilana özel CV uyarlama için tek seferlik paket gerekir (7 günlük ₺59, 30 günlük ₺149). Otomatik yenileme veya gizli abonelik yoktur.`
+      a: `Evet. ATS Sade şablonuyla filigransız PDF indirmek tamamen ücretsizdir ve süre sınırı yoktur. CV oluşturma, ${TEMPLATE_COUNT} şablonun canlı önizlemesi, CV kalite skoru, ilan eşleştirme, başvuru takibi, İlan Röntgeni, Madde Güçlendirici, E-posta Kontrolü da ücretsizdir; ayrıca her gün ${FREE.uyumAnalizi} AI ilan uyum analizi, ${FREE.yazim} AI yazım ve ${FREE.iceAktarma} CV içe aktarma hakkınız olur. Diğer ${TEMPLATE_COUNT - 1} şablonda filigransız PDF ve AI ile ilana özel CV uyarlama için tek seferlik paket gerekir (${PLANS.week.gun} günlük ₺${PLANS.week.fiyat}'da ${PLANS.week.uyarlama} ilan uyarlaması, ${PLANS.pro.gun} günlük ₺${PLANS.pro.fiyat}'da ${PLANS.pro.uyarlama} ilan uyarlaması; fiyatlara KDV dâhildir). Otomatik yenileme veya gizli abonelik yoktur.`
     },
     {
       q: 'Eski CV\'mi veya LinkedIn profilimi yükleyebilir miyim?',
@@ -494,14 +495,15 @@ export default function Landing({ onStart, onApplyStarter, onImport, onStartTemp
       <section id="fiyatlar" className="max-w-5xl mx-auto px-4 py-16">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-slate-900 mb-3">Fiyatlar</h2>
-          <p className="text-slate-600">Abonelik yok, otomatik yenileme yok. Kart bilgisi bizde saklanmaz.</p>
+          <p className="text-slate-600">Abonelik yok, otomatik yenileme yok. Haklar paket süresi boyunca geçerli, her gün sıfırlanmaz. Kart bilgisi bizde saklanmaz.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
-            { name: 'Ücretsiz', price: '₺0', note: 'Süresiz, kayıt yok', lead: 'Temiz bir CV isteyenler için', items: ['ATS Sade şablonuyla filigransız PDF', `Diğer ${TEMPLATE_COUNT - 1} şablonda canlı önizleme`, 'CV kalite skoru ve ilan eşleştirme', 'İlan Röntgeni, Madde Güçlendirici', 'CV içe aktarma (günde 2)', 'Günde 3 AI yazım hakkı', 'Başvuru takibi, 1 CV profili'] },
-            { name: 'Başlangıç', price: '₺59', note: '7 gün, tek seferlik', lead: 'Bu hafta başvuracaklar için', items: [`${TEMPLATE_COUNT} şablonun tamamında filigransız PDF`, 'AI ile ilana özel CV uyarlama', 'AI ön yazı ve mülakat soruları', '3 CV profili'] },
-            { name: 'Pro', price: '₺149', note: '30 gün, tek seferlik', best: true, lead: 'Bir ay boyunca aktif iş arayanlar için', items: [`${TEMPLATE_COUNT} şablonun tamamında filigransız PDF`, 'Her ilana ayrı, AI ile uyarlanmış CV', 'AI ön yazı ve mülakat soruları', '10 CV profili', 'Sipariş koduyla başka cihazda kullanım'] },
-            { name: 'Pro+', price: '₺499', note: '30 gün, tek seferlik', lead: 'Başkaları için CV hazırlayanlar için', items: ['Müşterileri için CV hazırlama ve teslim hakkı', 'Yüksek AI uyarlama kapasitesi', '40 müşteri / CV profili', 'Kırtasiye, kariyer danışmanı, kurslar'] },
+            { name: 'Ücretsiz', price: '₺0', note: 'Süresiz, kayıt yok', lead: 'Temiz bir CV isteyenler için', items: freeItems(), best: false },
+            ...PLAN_IDS.map((k) => ({
+              name: PLANS[k].ad, price: `₺${PLANS[k].fiyat}`, note: `${PLANS[k].gun} gün · tek seferlik · KDV dâhil`,
+              lead: PLANS[k].kime, items: cardItems(k), best: k === 'pro',
+            })),
           ].map((pl) => (
             <div key={pl.name} className={`relative rounded-2xl p-6 bg-white border-2 ${pl.best ? 'border-teal-500 shadow-lg' : 'border-slate-200'}`}>
               {pl.best && <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-700 text-white text-[10px] font-bold px-3 py-1 rounded-full">EN POPÜLER</span>}
@@ -520,7 +522,7 @@ export default function Landing({ onStart, onApplyStarter, onImport, onStartTemp
             </div>
           ))}
         </div>
-        <p className="text-center text-xs text-slate-500 mt-5 max-w-3xl mx-auto">Adil kullanım: günde en fazla Başlangıç’ta 8, Pro’da 20, Pro+’da 66 ilana özel uyarlama. Planlar kişisel kullanım içindir; başkaları için CV hazırlamak yalnızca Pro+ planında serbesttir.</p>
+        <p className="text-center text-xs text-slate-500 mt-5 max-w-3xl mx-auto">Her “İlana göre uyarla” 1 ilan uyarlaması kullanır; özet, başarı maddeleri, ön yazı ve mülakat soruları birlikte hazırlanır. Teknik bir hatada hak iade edilir (okunamayan ya da süre aşan yanıtlarda paket başına {FAIR_REFUNDS} kez); eksik kalan bölüm ücretsiz yeniden denenir. Başlangıç ve Pro kişisel kullanım içindir; başkaları için CV hazırlamak yalnızca {PLANS.proplus.ad} paketinde serbesttir. Paket aynı anda en fazla {MAX_DEVICES} cihazda açık kalır.</p>
         <p className="text-center text-xs text-slate-500 mt-6">
           Dijital hizmettir; ödeme sonrası anında ifa edilir. <a href="/mesafeli-satis-sozlesmesi" className="underline">Mesafeli Satış Sözleşmesi</a> · <a href="/iptal-ve-iade" className="underline">İptal ve İade</a> · <a href="/iletisim" className="underline">İletişim</a>
         </p>
