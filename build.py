@@ -338,7 +338,7 @@ for s_ in EXIST:
 # ---------------- redirects / sitemap / noscript / landing ----------------
 allslugs=EXIST+['cv-nasil-hazirlanir','ingilizce-cv-ornegi','profesyonel-cv-hazirlama-hizmeti']+NEWPAGES+[c['slug'] for c in C]
 # Diskteki tüm rehber sayfalarını da kat (üreticide olmayan eski sayfalar sitemap/yönlendirmeden düşmesin)
-_legal={'gizlilik-politikasi','kvkk-aydinlatma-metni','kullanim-sartlari','mesafeli-satis-sozlesmesi','iptal-ve-iade','iletisim'}
+_legal={'fiyatlar','gizlilik-politikasi','kvkk-aydinlatma-metni','kullanim-sartlari','mesafeli-satis-sozlesmesi','iptal-ve-iade','iletisim'}
 for _f in sorted(os.listdir(PUB)):
     if _f.endswith('.html') and _f[:-5] not in allslugs and _f[:-5] not in _legal:
         allslugs.append(_f[:-5])
@@ -350,7 +350,7 @@ for _s in _orph:
     _ti=_hh.unescape(re.search(r'<title>(.*?)</title>',_t,re.S).group(1)).replace(' | CVDoldur','').strip()
     _de=_hh.unescape(re.search(r'<meta name="description" content="(.*?)"\s*/?>',_t,re.S).group(1)).strip()
     ALL[_s]=(_ti,_de if len(_de)<=80 else _de[:79].rstrip()+'…','rehber')
-red='# SEO rehber sayfaları: temiz URL -> statik .html (SPA yedek kuralından ÖNCE gelmeli)\n'+''.join(f'/{s}    /{s}.html    200\n' for s in allslugs)+'\n# Uygulama (SPA) yedek yönlendirmesi\n/*    /index.html   200\n'
+red='# SEO rehber sayfaları: temiz URL -> statik .html (SPA yedek kuralından ÖNCE gelmeli)\n'+''.join(f'/{s}    /{s}.html    200\n' for s in allslugs)+'\n# Editor kisayolu\n/olustur    /?start=1    301\n'+'\n# Uygulama (SPA) yedek yönlendirmesi\n/*    /index.html   200\n'
 open(PUB+'/_redirects','w').write(red)
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://cvdoldur.com.tr/</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n'%TODAY
 for s in allslugs:

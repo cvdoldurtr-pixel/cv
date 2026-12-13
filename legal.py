@@ -239,6 +239,30 @@ _topic_html = ''.join(
     f'<label><input type="radio" name="topic" value="{_e(t)}"{" checked" if i == 0 else ""}><span>{_e(t)}</span></label>'
     for i, t in enumerate(_TOPICS))
 
+PAGES['fiyatlar'] = ('Fiyatlar', 'CVDoldur fiyatları: ücretsiz ATS Sade PDF, Başlangıç, Pro ve İşletme paketleri. Tek seferlik ödeme, abonelik ve otomatik yenileme yoktur.', f'''
+    <p>CVDoldur'u <strong>kayıt olmadan, ücretsiz</strong> kullanabilirsiniz: ATS Sade şablonuyla filigransız PDF indirmek için ödeme gerekmez. Ücretli paketler, {_NT} şablonun tamamını ve yapay zekâ özelliklerini açar.</p>
+    {_pl.pricing_box(_NT, "Paketler ve Fiyatlar")}
+    <h2>Ödeme ve iade</h2>
+    <ul>
+      <li>Tüm fiyatlar <strong>KDV dâhil</strong> ödenecek toplam tutardır; ek ücret yoktur.</li>
+      <li>Ödeme tek çekimdir. <strong>Abonelik ve otomatik yenileme yoktur</strong>; süre bitince kendiliğinden kapanır, sizden tekrar ücret alınmaz.</li>
+      <li>Ödemeyi PayTR'nin güvenli sayfası alır; kart bilgileriniz bize ulaşmaz.</li>
+      <li>Haklar paket süresi boyunca geçerlidir, her gün sıfırlanmaz. Süre sonunda kullanılmayan haklar sona erer.</li>
+      <li>Ayrıntı için <a href="/iptal-ve-iade">İptal ve İade Koşulları</a> ile <a href="/mesafeli-satis-sozlesmesi">Mesafeli Satış Sözleşmesi</a> sayfalarına bakın.</li>
+    </ul>
+    <h2>Sık sorulanlar</h2>
+    <h3>Hiç ödeme yapmadan CV indirebilir miyim?</h3>
+    <p>Evet. ATS Sade şablonunda filigransız PDF indirmek sınırsız ve ücretsizdir. Ayrıca her gün belirli sayıda yapay zekâ işlemi ücretsizdir.</p>
+    <h3>Ücretli pakette ne değişiyor?</h3>
+    <p>{_NT} şablonun tamamında filigransız PDF, ilana özel CV uyarlaması ve çok daha yüksek yapay zekâ hakkı. Hangi paketin ne kadar hak verdiğini yukarıdaki tabloda görebilirsiniz.</p>
+    <h3>Paket bitince ne oluyor?</h3>
+    <p>Erişim kapanır, kart bilgileriniz saklanmadığı için sizden tekrar ücret alınmaz. İsterseniz yeniden paket alırsınız.</p>
+    <h3>Başka cihazdan devam edebilir miyim?</h3>
+    <p>Evet. Ödeme sonrası verilen sipariş kodunu ve e-posta adresinizi "Satın alımı geri yükle" bölümüne girerek erişiminizi açarsınız. Paket aynı anda en fazla {_DEV} cihazda açık kalabilir.</p>
+    <h3>İşletme paketi kimler için?</h3>
+    <p>Başkaları için CV hazırlayıp teslim etmek isteyenler için: kırtasiyeler, kariyer danışmanları, kurslar ve CV hazırlama hizmeti veren işletmeler. Ticari kullanım izni yalnızca bu pakette vardır.</p>
+''', True, True)
+
 PAGES['iletisim'] = ('İletişim', 'CVDoldur iletişim formu: destek, sipariş, iade, kurumsal kullanım ve KVKK talepleri için bize yazın.', f'''
     <div class="c-wrap">
     <p class="g-contact-intro">Sorunuzu yazın; iş günlerinde genellikle 1-2 gün içinde e-postayla yanıtlıyoruz.</p>

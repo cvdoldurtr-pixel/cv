@@ -65,5 +65,9 @@
 /iptal-ve-iade    /iptal-ve-iade.html    200
 /iletisim    /iletisim.html    200
 
+/olustur    /?start=1    301
+
+/fiyatlar    /fiyatlar.html    200
+
 # Uygulama (SPA) yedek yönlendirmesi
 /*    /index.html   200

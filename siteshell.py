@@ -69,7 +69,7 @@ def build_nav():
             '<a href="/" class="g-logo"><div class="g-logo-mark">C</div><div class="g-logo-text">CV<span>Doldur</span></div></a>'
             '<button type="button" class="g-burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button>'
             '<nav class="g-nav" aria-label="Ana menü">' + ''.join(parts) +
-            '<a class="g-nav-link" href="/#fiyatlar">Fiyatlar</a><a class="g-nav-link" href="/iletisim">İletişim</a>'
+            '<a class="g-nav-link" href="/fiyatlar">Fiyatlar</a><a class="g-nav-link" href="/iletisim">İletişim</a>'
             '<a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></nav></div></header>')
 
 def build_footer():
@@ -299,6 +299,37 @@ def hub_page():
             '<div class="g-hub-tabs">%s</div>%s</main>\n%s\n</body>\n</html>\n') % ('@@H@@', tabs, secs, '@@F@@')
     open(PUB + '/rehberler.html', 'w', encoding='utf-8').write(head + body)
 
+# --- İstatistik şeridi (başlığın hemen altı) ---
+# Daha önce sayfalara elle eklenmişti ve her build.py çalıştırmasında siliniyordu.
+# Artık burada üretiliyor; şablon sayısı paketler/templates.ts'ten gelir, elle güncelleme gerekmez.
+STATS_PAGES = {
+    'cv-sablonlari', 'ozgecmis-ornekleri', 'lojistik-uzman-cv-ornegi', 'muhasebe-cv-ornegi',
+    'denizli-cv-hazirlama', 'diyarbakir-cv-hazirlama', 'eskisehir-cv-hazirlama',
+    'hatay-cv-hazirlama', 'kayseri-cv-hazirlama', 'kocaeli-cv-hazirlama',
+    'malatya-cv-hazirlama', 'manisa-cv-hazirlama', 'mersin-cv-hazirlama',
+    'samsun-cv-hazirlama', 'sanliurfa-cv-hazirlama', 'trabzon-cv-hazirlama',
+}
+
+
+def stats_bar():
+    import plans as _p
+    return ('\n<div class="g-stats-bar">\n  <div class="g-stats-bar-inner">\n'
+            '    <div class="g-stat"><span class="g-stat-num">%d</span><span class="g-stat-lbl">Profesyonel \u015eablon</span></div>\n'
+            '    <div class="g-stat"><span class="g-stat-num">\u20ba0</span><span class="g-stat-lbl">\u00d6nizleme ve D\u00fczenleme</span></div>\n'
+            '    <div class="g-stat"><span class="g-stat-num">30 sn</span><span class="g-stat-lbl">Ba\u015flang\u0131\u00e7 S\u00fcresi</span></div>\n'
+            '  </div>\n</div>\n' % _p.template_count())
+
+
+def apply_stats_bar(slug, t):
+    """Şeridi ekler, varsa güncel sayıyla yeniler."""
+    if slug not in STATS_PAGES:
+        return t
+    bar = stats_bar()
+    if 'g-stats-bar' in t:
+        return re.sub(r'\n?<div class="g-stats-bar">.*?</div>\n</div>\n', lambda m: bar, t, count=1, flags=re.S)
+    return t.replace('</header>', '</header>\n' + bar, 1)
+
+
 def main():
     css = open(PUB + '/guide.css', encoding='utf-8').read()
     css = css.split('/* === SHELL (siteshell.py) === */')[0].rstrip() + '\n' + CSS
@@ -309,6 +340,7 @@ def main():
         t = t.replace('@@H@@', H).replace('@@F@@', F)
         t = re.sub(r'<header class="g-topbar".*?</header>', lambda m: H, t, count=1, flags=re.S)
         t = re.sub(r'<footer class="g-footer".*?</footer>(\s*<script>\(function\(\)\{var b=document\.querySelector\(".g-burger"\).*?</script>)?', lambda m: F, t, count=1, flags=re.S)
+        t = apply_stats_bar(os.path.basename(f)[:-5], t)
         if t != o: open(f, 'w', encoding='utf-8').write(t); n += 1
     # yönlendirme + sitemap
     r = open(PUB + '/_redirects', encoding='utf-8').read()
