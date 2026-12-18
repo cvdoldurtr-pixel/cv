@@ -32,24 +32,40 @@
 /konya-cv-hazirlama    /konya-cv-hazirlama.html    200
 /adana-cv-hazirlama    /adana-cv-hazirlama.html    200
 /gaziantep-cv-hazirlama    /gaziantep-cv-hazirlama.html    200
+/asci-cv-ornegi    /asci-cv-ornegi.html    200
+/belediye-is-basvurusu-cv-ornegi    /belediye-is-basvurusu-cv-ornegi.html    200
+/cagri-merkezi-cv-ornegi    /cagri-merkezi-cv-ornegi.html    200
 /cv-de-yetenekler-nasil-yazilir    /cv-de-yetenekler-nasil-yazilir.html    200
 /cv-kac-sayfa-olmali    /cv-kac-sayfa-olmali.html    200
 /cv-sablonlari    /cv-sablonlari.html    200
 /denizli-cv-hazirlama    /denizli-cv-hazirlama.html    200
+/depo-elemani-cv-ornegi    /depo-elemani-cv-ornegi.html    200
+/dilekce-ornekleri    /dilekce-ornekleri.html    200
 /diyarbakir-cv-hazirlama    /diyarbakir-cv-hazirlama.html    200
+/elektrik-teknisyeni-cv-ornegi    /elektrik-teknisyeni-cv-ornegi.html    200
 /eskisehir-cv-hazirlama    /eskisehir-cv-hazirlama.html    200
+/guvenlik-gorevlisi-cv-ornegi    /guvenlik-gorevlisi-cv-ornegi.html    200
 /hatay-cv-hazirlama    /hatay-cv-hazirlama.html    200
+/ihbar-dilekcesi    /ihbar-dilekcesi.html    200
+/insaat-muhendisi-cv-ornegi    /insaat-muhendisi-cv-ornegi.html    200
 /istanbul-anadolu-yakasi-cv-rehberi    /istanbul-anadolu-yakasi-cv-rehberi.html    200
 /istanbul-avrupa-yakasi-cv-rehberi    /istanbul-avrupa-yakasi-cv-rehberi.html    200
 /istanbul-yeni-mezun-is-bulma-rehberi    /istanbul-yeni-mezun-is-bulma-rehberi.html    200
+/istifa-dilekcesi    /istifa-dilekcesi.html    200
 /kayseri-cv-hazirlama    /kayseri-cv-hazirlama.html    200
+/kidem-tazminati-dilekcesi    /kidem-tazminati-dilekcesi.html    200
+/kisa-ozgecmis-ornegi    /kisa-ozgecmis-ornegi.html    200
 /kocaeli-cv-hazirlama    /kocaeli-cv-hazirlama.html    200
 /linkedin-profili-nasil-hazirlanir    /linkedin-profili-nasil-hazirlanir.html    200
 /lojistik-uzman-cv-ornegi    /lojistik-uzman-cv-ornegi.html    200
+/makine-muhendisi-cv-ornegi    /makine-muhendisi-cv-ornegi.html    200
 /malatya-cv-hazirlama    /malatya-cv-hazirlama.html    200
 /manisa-cv-hazirlama    /manisa-cv-hazirlama.html    200
 /mersin-cv-hazirlama    /mersin-cv-hazirlama.html    200
 /muhasebe-cv-ornegi    /muhasebe-cv-ornegi.html    200
+/ogrenci-cv-ornegi    /ogrenci-cv-ornegi.html    200
+/on-muhasebe-cv-ornegi    /on-muhasebe-cv-ornegi.html    200
+/ozel-sofor-cv-ornegi    /ozel-sofor-cv-ornegi.html    200
 /ozgecmis-ornekleri    /ozgecmis-ornekleri.html    200
 /rehberler    /rehberler.html    200
 /samsun-cv-hazirlama    /samsun-cv-hazirlama.html    200
@@ -58,16 +74,16 @@
 /trabzon-cv-hazirlama    /trabzon-cv-hazirlama.html    200
 /word-mu-pdf-mi-cv-formati    /word-mu-pdf-mi-cv-formati.html    200
 
+# Editor kisayolu
+/olustur    /?start=1    301
+
 /gizlilik-politikasi    /gizlilik-politikasi.html    200
 /kvkk-aydinlatma-metni    /kvkk-aydinlatma-metni.html    200
 /kullanim-sartlari    /kullanim-sartlari.html    200
 /mesafeli-satis-sozlesmesi    /mesafeli-satis-sozlesmesi.html    200
 /iptal-ve-iade    /iptal-ve-iade.html    200
-/iletisim    /iletisim.html    200
-
-/olustur    /?start=1    301
-
 /fiyatlar    /fiyatlar.html    200
+/iletisim    /iletisim.html    200
 
 # Uygulama (SPA) yedek yönlendirmesi
 /*    /index.html   200

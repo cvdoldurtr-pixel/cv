@@ -21,9 +21,16 @@ _FR = _pl.FREE
 _DEV = _pl.DATA['ayniAndaCihaz']
 _SURUM = _pl.DATA['sozlesmeSurumu']
 _AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık']
-import datetime as _d2
-_n=_d2.date.today()
-UPD = f'{_n.day} {_AY[_n.month-1]} {_n.year}'
+# "Son güncelleme" tarihi metin gerçekten değiştiğinde elle güncellenir (v9.6).
+# Eskiden derleme günü yazılıyordu; her build.py çalıştırması değişmeyen sözleşmelerin
+# tarihini ileri atıyordu. Sayfanın metnini değiştirdiğinizde buradaki tarihi de değiştirin.
+LEGAL_DATES = {'fiyatlar': '2026-12-12'}
+LEGAL_DEFAULT = '2026-12-05'
+def _iso(slug): return LEGAL_DATES.get(slug, LEGAL_DEFAULT)
+def _tr(iso):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{d} {_AY[m-1]} {y}'
+UPD = _tr(LEGAL_DEFAULT)
 
 def _page(slug, title, desc, body, updated=True, wide=False):
     robots = 'noindex, follow' if _ph else 'index, follow'
@@ -50,7 +57,7 @@ def _page(slug, title, desc, body, updated=True, wide=False):
   <main class="g-article{' c-wide' if wide else ''}">
     <nav class="g-crumb"><a href="/">Ana Sayfa</a> / {_e(title)}</nav>
     <h1>{_e(title)}</h1>
-    {('<p class="g-lede">Son güncelleme: ' + UPD + '</p>') if updated else ''}
+    {('<p class="g-lede">Son güncelleme: ' + _tr(_iso(slug)) + '</p>') if updated else ''}
 {body}
   </main>
   <footer class="g-footer">
@@ -338,6 +345,6 @@ if _add:
 _sp = PUB + '/sitemap.xml'
 _s = open(_sp, encoding='utf-8').read()
 if not _ph:
-    _u = ''.join(f'  <url>\n    <loc>{SITE}/{s}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>\n' for s in PAGES if f'{SITE}/{s}<' not in _s)
+    _u = ''.join(f'  <url>\n    <loc>{SITE}/{s}</loc>\n    <lastmod>{_iso(s)}</lastmod>\n  </url>\n' for s in PAGES if f'{SITE}/{s}<' not in _s)
     _s = _s.replace('</urlset>', _u + '</urlset>'); open(_sp, 'w', encoding='utf-8').write(_s)
 print('legal pages:', len(PAGES), '| satıcı bilgisi eksik' if _ph else '| tamam')

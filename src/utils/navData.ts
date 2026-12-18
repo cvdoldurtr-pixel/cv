@@ -43,6 +43,10 @@ export const NAV = [
    {
     "href": "/ingilizce-cv-ornegi",
     "label": "İngilizce CV"
+   },
+   {
+    "href": "/kisa-ozgecmis-ornegi",
+    "label": "Kısa Özgeçmiş Örneği"
    }
   ]
  },
@@ -51,16 +55,28 @@ export const NAV = [
   "label": "Meslek Örnekleri",
   "items": [
    {
-    "href": "/yazilimci-cv-ornegi",
-    "label": "Yazılımcı"
+    "href": "/ozgecmis-ornekleri",
+    "label": "Tüm Özgeçmiş Örnekleri"
+   },
+   {
+    "href": "/on-muhasebe-cv-ornegi",
+    "label": "Ön Muhasebe"
    },
    {
     "href": "/muhasebeci-cv-ornegi",
     "label": "Muhasebeci"
    },
    {
-    "href": "/muhasebe-cv-ornegi",
-    "label": "Muhasebe ve Finans"
+    "href": "/makine-muhendisi-cv-ornegi",
+    "label": "Makine Mühendisi"
+   },
+   {
+    "href": "/ozel-sofor-cv-ornegi",
+    "label": "Özel Şoför"
+   },
+   {
+    "href": "/muhendis-cv-ornegi",
+    "label": "Mühendis"
    },
    {
     "href": "/ogretmen-cv-ornegi",
@@ -71,8 +87,20 @@ export const NAV = [
     "label": "Hemşire"
    },
    {
-    "href": "/muhendis-cv-ornegi",
-    "label": "Mühendis"
+    "href": "/yazilimci-cv-ornegi",
+    "label": "Yazılımcı"
+   },
+   {
+    "href": "/insaat-muhendisi-cv-ornegi",
+    "label": "İnşaat Mühendisi"
+   },
+   {
+    "href": "/elektrik-teknisyeni-cv-ornegi",
+    "label": "Elektrik Teknisyeni"
+   },
+   {
+    "href": "/muhasebe-cv-ornegi",
+    "label": "Muhasebe ve Finans"
    },
    {
     "href": "/satis-temsilcisi-cv-ornegi",
@@ -83,12 +111,28 @@ export const NAV = [
     "label": "Pazarlamacı"
    },
    {
+    "href": "/cagri-merkezi-cv-ornegi",
+    "label": "Çağrı Merkezi"
+   },
+   {
     "href": "/kasiyer-tezgahtar-cv-ornegi",
     "label": "Kasiyer / Tezgâhtar"
    },
    {
     "href": "/sofor-kurye-cv-ornegi",
     "label": "Şoför / Kurye"
+   },
+   {
+    "href": "/depo-elemani-cv-ornegi",
+    "label": "Depo Elemanı"
+   },
+   {
+    "href": "/guvenlik-gorevlisi-cv-ornegi",
+    "label": "Güvenlik Görevlisi"
+   },
+   {
+    "href": "/asci-cv-ornegi",
+    "label": "Aşçı"
    },
    {
     "href": "/garson-restoran-cv-ornegi",
@@ -115,8 +159,8 @@ export const NAV = [
     "label": "Yeni Mezun"
    },
    {
-    "href": "/ozgecmis-ornekleri",
-    "label": "Tüm Özgeçmiş Örnekleri"
+    "href": "/ogrenci-cv-ornegi",
+    "label": "Öğrenci ve Stajyer"
    }
   ]
  },
@@ -247,8 +291,34 @@ export const NAV = [
     "label": "Kariyer Değişikliği"
    },
    {
+    "href": "/belediye-is-basvurusu-cv-ornegi",
+    "label": "Belediye İş Başvurusu"
+   },
+   {
     "href": "/profesyonel-cv-hazirlama-hizmeti",
     "label": "Profesyonel CV Hizmeti"
+   }
+  ]
+ },
+ {
+  "id": "dilekce",
+  "label": "Dilekçe",
+  "items": [
+   {
+    "href": "/dilekce-ornekleri",
+    "label": "Tüm Dilekçe Örnekleri"
+   },
+   {
+    "href": "/istifa-dilekcesi",
+    "label": "İstifa Dilekçesi"
+   },
+   {
+    "href": "/ihbar-dilekcesi",
+    "label": "İhbar Dilekçesi"
+   },
+   {
+    "href": "/kidem-tazminati-dilekcesi",
+    "label": "Kıdem Tazminatı Dilekçesi"
    }
   ]
  }

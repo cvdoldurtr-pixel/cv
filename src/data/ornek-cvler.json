@@ -1,0 +1,1574 @@
+[
+ {
+  "id": "yazilim",
+  "label": "Yazılım / IT",
+  "desc": "Web, mobil, backend",
+  "icon": "💻",
+  "cv": {
+   "title": "Yazılım Geliştirici",
+   "summary": "[X] yıllık deneyime sahip full-stack yazılım geliştirici. React ve Node.js ile kullanıcıya dönük web uygulamaları geliştiriyor, test ve kod incelemesiyle kaliteyi koruyorum.",
+   "exps": [
+    {
+     "company": "Teknoloji A.Ş.",
+     "position": "Yazılım Geliştirici",
+     "start": "03.2022",
+     "desc": "Ürün ekibinde web uygulaması geliştirme",
+     "bullets": [
+      "Sayfa yükleme süresini %[X] azalttım",
+      "[X] yeni özelliği uçtan uca geliştirip canlıya aldım",
+      "Kod inceleme sürecini standartlaştırarak hata oranını düşürdüm"
+     ]
+    },
+    {
+     "company": "Dijital Çözümler Ltd. Şti.",
+     "position": "Junior Frontend Geliştirici",
+     "start": "07.2021",
+     "end": "02.2022",
+     "bullets": [
+      "React ile şirket içi yönetim panelinin [X] ekranını geliştirdim",
+      "Birim test kapsamını %[X] seviyesine çıkardım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "degree": "Lisans",
+    "start": "2017",
+    "end": "2021"
+   },
+   "skills": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Docker",
+    "Git",
+    "REST API"
+   ],
+   "softSkills": [
+    "Takım çalışması"
+   ],
+   "english": "B2",
+   "personalExtra": {
+    "workPreference": "Ofis / Hibrit / Uzaktan"
+   }
+  }
+ },
+ {
+  "id": "muhasebe",
+  "label": "Muhasebe / Finans",
+  "desc": "Logo, Mikro, Luca",
+  "icon": "📊",
+  "cv": {
+   "title": "Muhasebe Uzmanı",
+   "summary": "Genel muhasebe, KDV ve muhtasar beyannameleri ile e-fatura/e-defter süreçlerinde [X] yıllık deneyim. Ay sonu kapanışlarını zamanında ve hatasız tamamlamaya odaklanırım.",
+   "exps": [
+    {
+     "company": "Ticaret Ltd. Şti.",
+     "position": "Muhasebe Uzmanı",
+     "start": "01.2021",
+     "desc": "Genel muhasebe ve vergi beyannameleri",
+     "bullets": [
+      "Aylık [X] adet fatura ve masraf kaydını Logo Tiger'da işledim",
+      "KDV, muhtasar ve SGK bildirgelerini zamanında verdim",
+      "Banka ve cari mutabakatlarını aylık olarak tamamladım"
+     ]
+    },
+    {
+     "company": "Örnek SMMM Bürosu",
+     "position": "Muhasebe Elemanı",
+     "start": "09.2019",
+     "end": "12.2020",
+     "bullets": [
+      "[X] mükellefin aylık fatura ve defter kayıtlarını tuttum",
+      "e-Defter berat yükleme ve beyanname hazırlık süreçlerine destek verdim"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "İşletme",
+    "degree": "Lisans",
+    "start": "2015",
+    "end": "2019"
+   },
+   "skills": [
+    "Logo Tiger",
+    "Mikro",
+    "Luca",
+    "ETA",
+    "e-Fatura / e-Defter",
+    "KDV ve Muhtasar Beyanname",
+    "İleri Excel"
+   ],
+   "certs": [
+    [
+     "SMMM Staj Başlangıç Sınavı",
+     "TÜRMOB",
+     ""
+    ]
+   ],
+   "english": "B1"
+  }
+ },
+ {
+  "id": "satis",
+  "label": "Satış",
+  "desc": "Saha / B2B / mağaza",
+  "icon": "🤝",
+  "cv": {
+   "title": "Satış Temsilcisi",
+   "summary": "Hedef odaklı satış temsilcisi. Portföy yönetimi, yeni müşteri kazanımı ve uzun vadeli müşteri ilişkileriyle ciro büyümesine katkı sağlıyorum.",
+   "exps": [
+    {
+     "company": "Satış A.Ş.",
+     "position": "Saha Satış Temsilcisi",
+     "start": "01.2020",
+     "bullets": [
+      "Yıllık satış hedefini %[X] oranında gerçekleştirdim",
+      "[X] yeni kurumsal müşteri kazandırdım",
+      "CRM kullanımını ekip içinde yaygınlaştırdım"
+     ]
+    },
+    {
+     "company": "Perakende Dağıtım A.Ş.",
+     "position": "Satış Destek Elemanı",
+     "start": "06.2018",
+     "end": "12.2019",
+     "bullets": [
+      "Teklif ve sipariş dosyalarını hazırlayıp [X] müşteriyle günlük iletişimi yürüttüm",
+      "Haftalık satış raporlarını Excel'de hazırladım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "İktisat",
+    "degree": "Lisans",
+    "start": "2014",
+    "end": "2018"
+   },
+   "skills": [
+    "B2B Satış",
+    "CRM",
+    "Müzakere",
+    "Sunum",
+    "Excel",
+    "Portföy Yönetimi"
+   ],
+   "license": [
+    "B"
+   ],
+   "personalExtra": {
+    "travel": "Seyahat engeli yok"
+   }
+  }
+ },
+ {
+  "id": "yenimezun",
+  "label": "Yeni Mezun",
+  "desc": "Staj + proje odaklı",
+  "icon": "🎓",
+  "cv": {
+   "title": "Yeni Mezun",
+   "summary": "Yeni mezun. Staj ve akademik projelerle edindiğim deneyimi, öğrenmeye açık tutumumla birleştirerek ekibe hızlı katkı sağlamayı hedefliyorum.",
+   "exps": [
+    {
+     "company": "Staj Yapılan Firma",
+     "position": "Stajyer",
+     "start": "06.2024",
+     "end": "09.2024",
+     "bullets": [
+      "Departmanın haftalık raporlarını hazırlamaya destek oldum",
+      "[X] kişilik ekiple bir iç süreç iyileştirme projesinde çalıştım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "İlgili Bölüm",
+    "degree": "Lisans",
+    "start": "2020",
+    "end": "2024",
+    "gpa": "3.20 / 4.00"
+   },
+   "skills": [
+    "Microsoft Office",
+    "Araştırma",
+    "Raporlama"
+   ],
+   "softSkills": [
+    "İletişim",
+    "Takım çalışması"
+   ],
+   "english": "B1",
+   "project": {
+    "name": "Bitirme Projesi",
+    "description": "Sorun, sizin çözümünüz ve sonuç (1-2 cümle)"
+   },
+   "personalExtra": {
+    "availability": "Hemen başlayabilir"
+   }
+  }
+ },
+ {
+  "id": "pazarlama",
+  "label": "Pazarlama",
+  "desc": "Dijital / sosyal medya",
+  "icon": "📈",
+  "cv": {
+   "title": "Dijital Pazarlama Uzmanı",
+   "summary": "Veri odaklı dijital pazarlama uzmanı. Performans reklamları, SEO ve içerik stratejisiyle marka bilinirliğini ve dönüşümleri artırmaya odaklanırım.",
+   "exps": [
+    {
+     "company": "Marka Ajansı",
+     "position": "Dijital Pazarlama Uzmanı",
+     "start": "06.2021",
+     "bullets": [
+      "Meta ve Google reklamlarında müşteri edinme maliyetini %[X] düşürdüm",
+      "Organik trafiği [X] ayda %[X] artırdım",
+      "Aylık içerik takvimini planlayıp [X] marka hesabını yönettim"
+     ]
+    },
+    {
+     "company": "E-Ticaret Ltd. Şti.",
+     "position": "Sosyal Medya Uzmanı",
+     "start": "09.2019",
+     "end": "05.2021",
+     "bullets": [
+      "[X] sosyal medya hesabının içerik planını ve topluluk yönetimini yürüttüm",
+      "Kampanya dönemlerinde etkileşim oranını %[X] artırdım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "İşletme",
+    "degree": "Lisans",
+    "start": "2015",
+    "end": "2019"
+   },
+   "skills": [
+    "Google Ads",
+    "Meta Ads",
+    "Google Analytics 4",
+    "SEO",
+    "İçerik Pazarlaması",
+    "Canva"
+   ],
+   "english": "B2"
+  }
+ },
+ {
+  "id": "ogretmen",
+  "label": "Öğretmen",
+  "desc": "Özel okul / dershane",
+  "icon": "📚",
+  "cv": {
+   "title": "İngilizce Öğretmeni",
+   "summary": "Pedagojik formasyon sahibi, [X] yıllık deneyimli öğretmen. Öğrenci seviyesine göre farklılaştırılmış ders planlarıyla başarıyı ve derse katılımı artırmaya odaklanırım.",
+   "exps": [
+    {
+     "company": "Özel Örnek Koleji",
+     "position": "İngilizce Öğretmeni",
+     "start": "09.2020",
+     "desc": "Ortaokul 5-8. sınıflar",
+     "bullets": [
+      "[X] şubede haftalık [X] saat ders verdim",
+      "Öğrencilerin dönem sonu sınav ortalamasını [X] puan yükselttim",
+      "Veli toplantıları ve bireysel gelişim raporlarını düzenli yürüttüm"
+     ]
+    },
+    {
+     "company": "Örnek Eğitim Kurumları",
+     "position": "İngilizce Öğretmeni (Kurs)",
+     "start": "09.2019",
+     "end": "06.2020",
+     "bullets": [
+      "Yetişkin gruplarında A1-B1 seviyelerinde ders verdim",
+      "Seviye tespit sınavlarını hazırlayıp uyguladım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "İngiliz Dili Eğitimi",
+    "degree": "Lisans",
+    "start": "2015",
+    "end": "2019"
+   },
+   "skills": [
+    "Ders Planlama",
+    "Ölçme ve Değerlendirme",
+    "Sınıf Yönetimi",
+    "EBA / Dijital Eğitim Araçları"
+   ],
+   "english": "C1",
+   "certs": [
+    [
+     "Pedagojik Formasyon",
+     "Örnek Üniversitesi",
+     "2019"
+    ],
+    [
+     "KPSS (puan türü ve puan)",
+     "ÖSYM",
+     "2024"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hemsire",
+  "label": "Hemşire / Sağlık",
+  "desc": "Hastane / klinik",
+  "icon": "🩺",
+  "cv": {
+   "title": "Hemşire",
+   "summary": "Yoğun bakım ve servis deneyimli hemşire. Hasta güvenliği, enfeksiyon kontrolü ve ekip içi iletişime önem veririm.",
+   "exps": [
+    {
+     "company": "Özel Örnek Hastanesi",
+     "position": "Servis Hemşiresi",
+     "start": "02.2021",
+     "desc": "Dahiliye servisi, [X] yataklı",
+     "bullets": [
+      "Vardiya başına ortalama [X] hastanın bakım planını yürüttüm",
+      "İlaç uygulama hatalarını önlemek için çift kontrol uygulamasına katkı verdim",
+      "Yeni başlayan [X] hemşirenin oryantasyonunda görev aldım"
+     ]
+    },
+    {
+     "company": "Örnek Devlet Hastanesi",
+     "position": "Hemşire (Acil Servis)",
+     "start": "09.2020",
+     "end": "01.2021",
+     "bullets": [
+      "Triaj ve acil müdahale süreçlerinde ekip içinde görev aldım",
+      "Vardiya devir teslim formlarını eksiksiz tuttum"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Hemşirelik",
+    "degree": "Lisans",
+    "start": "2016",
+    "end": "2020"
+   },
+   "skills": [
+    "Hasta Bakımı",
+    "İlaç Uygulama",
+    "Enfeksiyon Kontrolü",
+    "Hastane Bilgi Yönetim Sistemi (HBYS)",
+    "Yoğun Bakım"
+   ],
+   "certs": [
+    [
+     "Temel Yaşam Desteği (TYD)",
+     "Sağlık Bakanlığı onaylı",
+     ""
+    ],
+    [
+     "Yoğun Bakım Hemşireliği Sertifikası",
+     "",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "muhendis",
+  "label": "Mühendis",
+  "desc": "Makine, inşaat, elektrik",
+  "icon": "⚙️",
+  "cv": {
+   "title": "Makine Mühendisi",
+   "summary": "Üretim ve bakım süreçlerinde [X] yıllık deneyime sahip makine mühendisi. Verimlilik, iş güvenliği ve maliyet odaklı iyileştirmeler yaparım.",
+   "exps": [
+    {
+     "company": "Sanayi A.Ş.",
+     "position": "Üretim Mühendisi",
+     "start": "04.2021",
+     "desc": "OSB'de metal işleme fabrikası",
+     "bullets": [
+      "Hat duruş süresini %[X] azalttım",
+      "Yalın üretim (5S, Kaizen) çalışmalarına liderlik ettim",
+      "Yıllık [X] TL maliyet düşüşü sağlayan tedarikçi değişikliğini yönettim"
+     ]
+    },
+    {
+     "company": "Metal İşleme San. Tic. A.Ş.",
+     "position": "Bakım Mühendisi",
+     "start": "08.2020",
+     "end": "03.2021",
+     "bullets": [
+      "Planlı bakım takvimini hazırlayıp [X] makinenin bakım kayıtlarını dijitale taşıdım",
+      "Arıza kök neden analizlerine (5 Neden) katıldım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Makine Mühendisliği",
+    "degree": "Lisans",
+    "start": "2015",
+    "end": "2020"
+   },
+   "skills": [
+    "AutoCAD",
+    "SolidWorks",
+    "SAP PP",
+    "Yalın Üretim",
+    "ISO 9001",
+    "İş Sağlığı ve Güvenliği"
+   ],
+   "english": "B2",
+   "license": [
+    "B"
+   ]
+  }
+ },
+ {
+  "id": "sofor",
+  "label": "Şoför / Kurye",
+  "desc": "Ehliyet, SRC, psikoteknik",
+  "icon": "🚚",
+  "cv": {
+   "title": "Şoför",
+   "summary": "Şehir içi ve şehirlerarası dağıtımda [X] yıllık deneyimli, kazasız sürüş geçmişine sahip şoför. Zamanında teslimat ve araç bakımına özen gösteririm.",
+   "exps": [
+    {
+     "company": "Lojistik Ltd. Şti.",
+     "position": "Dağıtım Şoförü",
+     "start": "05.2019",
+     "bullets": [
+      "Günde ortalama [X] noktaya zamanında teslimat yaptım",
+      "[X] yıl boyunca kazasız ve cezasız sürüş",
+      "Araç günlük kontrol ve bakım takibini düzenli yaptım"
+     ]
+    },
+    {
+     "company": "Örnek Kargo Şubesi",
+     "position": "Kurye",
+     "start": "03.2017",
+     "end": "04.2019",
+     "bullets": [
+      "Günde ortalama [X] gönderinin dağıtımını ve tahsilatını yaptım",
+      "Teslim tutanaklarını el terminaliyle eksiksiz kapattım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Meslek Lisesi",
+    "department": "",
+    "degree": "Lise",
+    "start": "2010",
+    "end": "2014"
+   },
+   "skills": [
+    "Şehir içi dağıtım",
+    "Rota planlama",
+    "Navigasyon / harita uygulamaları",
+    "Araç bakımı",
+    "İrsaliye ve teslim tutanağı"
+   ],
+   "license": [
+    "B",
+    "C",
+    "CE",
+    "SRC",
+    "Psikoteknik"
+   ],
+   "certs": [
+    [
+     "SRC 4 (Yurtiçi Eşya Taşımacılığı)",
+     "UDHB",
+     ""
+    ],
+    [
+     "Psikoteknik Belgesi",
+     "",
+     ""
+    ]
+   ],
+   "personalExtra": {
+    "availability": "Hemen başlayabilir",
+    "militaryStatus": "Tamamlandı"
+   }
+  }
+ },
+ {
+  "id": "kasiyer",
+  "label": "Kasiyer / Mağaza",
+  "desc": "Market, perakende",
+  "icon": "🛒",
+  "cv": {
+   "title": "Kasiyer",
+   "summary": "Perakende sektöründe güler yüzlü ve hızlı hizmet anlayışıyla çalışan kasiyer. Kasa açılış-kapanış ve stok düzeninde titizimdir.",
+   "exps": [
+    {
+     "company": "Örnek Market Zinciri",
+     "position": "Kasiyer",
+     "start": "03.2022",
+     "bullets": [
+      "Vardiya başına ortalama [X] müşteriye hizmet verdim",
+      "Kasa farkı vermeden gün sonu kapanışlarını yaptım",
+      "Raf düzeni ve son kullanma tarihi kontrollerine destek oldum"
+     ]
+    },
+    {
+     "company": "Örnek Giyim Mağazası",
+     "position": "Satış Danışmanı (Yarı Zamanlı)",
+     "start": "06.2020",
+     "end": "02.2022",
+     "bullets": [
+      "Hafta sonu yoğunluğunda kasa ve reyon düzenine destek verdim",
+      "Sezon sayımlarında [X] ürün grubunun sayımını yaptım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Anadolu Lisesi",
+    "department": "",
+    "degree": "Lise",
+    "start": "2016",
+    "end": "2020"
+   },
+   "skills": [
+    "Kasa işlemleri",
+    "POS cihazı",
+    "Müşteri hizmetleri",
+    "Stok ve raf düzeni"
+   ],
+   "softSkills": [
+    "Güler yüzlü iletişim"
+   ],
+   "personalExtra": {
+    "availability": "Hemen başlayabilir"
+   }
+  }
+ },
+ {
+  "id": "garson",
+  "label": "Garson / Turizm",
+  "desc": "Restoran, otel, kafe",
+  "icon": "🍽️",
+  "cv": {
+   "title": "Garson",
+   "summary": "Restoran ve otel servisinde [X] yıllık deneyimli garson. Yoğun saatlerde hızlı ve düzenli servis, misafir memnuniyeti ve hijyen kurallarına önem veririm.",
+   "exps": [
+    {
+     "company": "Örnek Otel",
+     "position": "Garson",
+     "start": "05.2021",
+     "desc": "A la carte restoran",
+     "bullets": [
+      "Yoğun sezonda vardiya başına [X] masaya servis verdim",
+      "Misafir değerlendirmelerinde ekip olarak [X] puan aldık",
+      "Yeni başlayan garsonlara servis düzenini öğrettim"
+     ]
+    },
+    {
+     "company": "Örnek Kafe",
+     "position": "Komi",
+     "start": "06.2019",
+     "end": "04.2021",
+     "bullets": [
+      "Servis öncesi masa hazırlığı ve mise en place düzenini yürüttüm",
+      "Yoğun saatlerde garsonlara servis desteği verdim"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Turizm Meslek Lisesi",
+    "department": "Yiyecek İçecek Hizmetleri",
+    "degree": "Lise",
+    "start": "2015",
+    "end": "2019"
+   },
+   "skills": [
+    "Servis düzeni",
+    "POS / adisyon sistemi",
+    "Hijyen kuralları",
+    "Menü bilgisi"
+   ],
+   "english": "A2",
+   "certs": [
+    [
+     "Hijyen Eğitimi Belgesi",
+     "",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "id": "grafik",
+  "label": "Grafik Tasarım",
+  "desc": "Portföy odaklı",
+  "icon": "🎨",
+  "cv": {
+   "title": "Grafik Tasarımcı",
+   "summary": "Marka kimliği, sosyal medya ve basılı işlerde deneyimli grafik tasarımcı. Brief'i doğru anlayıp zamanında, marka diline uygun tasarım üretirim.",
+   "exps": [
+    {
+     "company": "Kreatif Ajans",
+     "position": "Grafik Tasarımcı",
+     "start": "09.2021",
+     "bullets": [
+      "[X] markanın kurumsal kimlik ve sosyal medya tasarımlarını hazırladım",
+      "Ayda ortalama [X] tasarım teslim ettim",
+      "Basım öncesi dosya hazırlığında hata kaynaklı tekrar baskıları önledim"
+     ]
+    },
+    {
+     "company": "Örnek Matbaa",
+     "position": "Grafik Tasarım Stajyeri",
+     "start": "06.2020",
+     "end": "08.2021",
+     "bullets": [
+      "Broşür, afiş ve kartvizit tasarımlarını baskıya hazırladım",
+      "Renk ayrımı ve taşma payı kontrollerini öğrendim"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Grafik Tasarımı",
+    "degree": "Lisans",
+    "start": "2016",
+    "end": "2020"
+   },
+   "skills": [
+    "Adobe Photoshop",
+    "Illustrator",
+    "InDesign",
+    "Figma",
+    "Kurumsal Kimlik",
+    "Baskı Öncesi Hazırlık"
+   ],
+   "english": "B1"
+  }
+ },
+ {
+  "id": "ik",
+  "label": "İnsan Kaynakları",
+  "desc": "İşe alım, bordro",
+  "icon": "👥",
+  "cv": {
+   "title": "İnsan Kaynakları Uzmanı",
+   "summary": "İşe alım, özlük ve bordro süreçlerinde deneyimli İK uzmanı. Aday deneyimini ve çalışan bağlılığını artıran süreçler kurarım.",
+   "exps": [
+    {
+     "company": "Holding A.Ş.",
+     "position": "İK Uzmanı",
+     "start": "02.2021",
+     "bullets": [
+      "Yılda [X] pozisyon için uçtan uca işe alım yürüttüm",
+      "Pozisyon kapanma süresini [X] günden [X] güne indirdim",
+      "SGK giriş-çıkış ve özlük dosyalarını eksiksiz yönettim"
+     ]
+    },
+    {
+     "company": "Örnek Danışmanlık",
+     "position": "İK Asistanı",
+     "start": "06.2019",
+     "end": "01.2021",
+     "bullets": [
+      "Aday ön elemelerini ve mülakat planlamalarını yürüttüm",
+      "Personel özlük dosyalarını dijital arşive aktardım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Çalışma Ekonomisi ve Endüstri İlişkileri",
+    "degree": "Lisans",
+    "start": "2015",
+    "end": "2019"
+   },
+   "skills": [
+    "İşe Alım",
+    "Mülakat Teknikleri",
+    "Bordro",
+    "SGK İşlemleri",
+    "İş Hukuku",
+    "Excel"
+   ],
+   "english": "B2"
+  }
+ },
+ {
+  "id": "lojistik",
+  "label": "Lojistik / Depo",
+  "desc": "WMS, sevkiyat",
+  "icon": "📦",
+  "cv": {
+   "title": "Lojistik Uzmanı",
+   "summary": "Depo, sevkiyat ve tedarik zinciri operasyonlarında deneyimli lojistik uzmanı. Stok doğruluğu ve zamanında teslimatı artırmaya odaklanırım.",
+   "exps": [
+    {
+     "company": "Lojistik A.Ş.",
+     "position": "Lojistik Uzmanı",
+     "start": "03.2020",
+     "bullets": [
+      "Stok sayım doğruluğunu %[X] seviyesine çıkardım",
+      "Günlük [X] sevkiyatın planlamasını yönettim",
+      "Taşıma maliyetlerini rota optimizasyonuyla %[X] azalttım"
+     ]
+    },
+    {
+     "company": "Depo Hizmetleri Ltd. Şti.",
+     "position": "Depo Sorumlusu Yardımcısı",
+     "start": "06.2018",
+     "end": "02.2020",
+     "bullets": [
+      "Mal kabul ve sevkiyat evraklarını WMS üzerinde işledim",
+      "Aylık sayımlarda stok farklarının nedenlerini raporladım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Uluslararası Ticaret ve Lojistik",
+    "degree": "Lisans",
+    "start": "2014",
+    "end": "2018"
+   },
+   "skills": [
+    "WMS",
+    "SAP MM",
+    "Sevkiyat Planlama",
+    "Gümrük Mevzuatı",
+    "Stok Yönetimi",
+    "Excel"
+   ],
+   "english": "B1",
+   "license": [
+    "B"
+   ]
+  }
+ },
+ {
+  "id": "sekreter",
+  "label": "Sekreter / Ofis",
+  "desc": "İdari asistan",
+  "icon": "🗂️",
+  "cv": {
+   "title": "Yönetici Asistanı",
+   "summary": "Ajanda, yazışma ve ofis yönetiminde deneyimli yönetici asistanı. Düzenli, gizliliğe önem veren ve çoklu işi aynı anda yürütebilen biriyim.",
+   "exps": [
+    {
+     "company": "Örnek Hukuk Bürosu",
+     "position": "Yönetici Asistanı",
+     "start": "01.2021",
+     "bullets": [
+      "[X] yöneticinin ajanda ve toplantı planlamasını yürüttüm",
+      "Resmi yazışmaları ve evrak arşivini düzenledim",
+      "Ofis satın alma süreçlerinde maliyet takibi yaptım"
+     ]
+    },
+    {
+     "company": "Örnek İnşaat A.Ş.",
+     "position": "Ön Büro Sekreteri",
+     "start": "09.2019",
+     "end": "12.2020",
+     "bullets": [
+      "Santral, misafir karşılama ve kargo takibini yürüttüm",
+      "Toplantı odası rezervasyonlarını ve ofis malzemesi stokunu yönettim"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Büro Yönetimi ve Yönetici Asistanlığı",
+    "degree": "Önlisans",
+    "start": "2017",
+    "end": "2019"
+   },
+   "skills": [
+    "Microsoft Office",
+    "Resmi Yazışma",
+    "Ajanda Yönetimi",
+    "Arşivleme",
+    "On Parmak Klavye"
+   ],
+   "english": "B1"
+  }
+ },
+ {
+  "id": "cagri",
+  "label": "Müşteri Hizmetleri",
+  "desc": "Çağrı merkezi",
+  "icon": "🎧",
+  "cv": {
+   "title": "Müşteri Temsilcisi",
+   "summary": "Çağrı merkezi ve canlı destek kanallarında deneyimli müşteri temsilcisi. Sorunu ilk temasta çözmeye ve müşteri memnuniyetine odaklanırım.",
+   "exps": [
+    {
+     "company": "Örnek Çağrı Merkezi",
+     "position": "Müşteri Temsilcisi",
+     "start": "06.2022",
+     "bullets": [
+      "Günde ortalama [X] çağrı ve canlı destek talebi karşıladım",
+      "Müşteri memnuniyet puanım ekip ortalamasının üzerinde ([X]/5) oldu",
+      "Sık sorulan sorular için ekip içi bilgi notları hazırladım"
+     ]
+    },
+    {
+     "company": "Örnek E-Ticaret",
+     "position": "Canlı Destek Temsilcisi (Yarı Zamanlı)",
+     "start": "10.2020",
+     "end": "05.2022",
+     "bullets": [
+      "Sipariş, iade ve kargo sorularını canlı destek üzerinden yanıtladım",
+      "Kalite değerlendirmelerinde ortalama [X] puan aldım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Anadolu Lisesi",
+    "department": "",
+    "degree": "Lise",
+    "start": "2016",
+    "end": "2020"
+   },
+   "skills": [
+    "CRM",
+    "Çağrı karşılama",
+    "Canlı destek",
+    "Şikâyet yönetimi",
+    "On Parmak Klavye"
+   ],
+   "softSkills": [
+    "Diksiyon",
+    "Empati"
+   ]
+  }
+ },
+ {
+  "id": "teknisyen",
+  "label": "Teknisyen / Usta",
+  "desc": "Elektrik, bakım",
+  "icon": "🔧",
+  "cv": {
+   "title": "Elektrik Teknisyeni",
+   "summary": "Endüstriyel bakım ve elektrik tesisatında deneyimli teknisyen. Arızaya hızlı müdahale, iş güvenliği kurallarına uyum ve düzenli bakım kaydı tutarım.",
+   "exps": [
+    {
+     "company": "Fabrika A.Ş.",
+     "position": "Bakım Teknisyeni",
+     "start": "07.2019",
+     "bullets": [
+      "Planlı bakım takvimine uyarak arıza kaynaklı duruşları azalttım",
+      "Ayda ortalama [X] arıza kaydını kapattım",
+      "Pano ve motor bakımlarında iş güvenliği talimatlarına tam uyum sağladım"
+     ]
+    },
+    {
+     "company": "Örnek Elektrik Taahhüt",
+     "position": "Elektrikçi",
+     "start": "08.2017",
+     "end": "06.2019",
+     "bullets": [
+      "Konut ve işyerlerinde iç tesisat, priz ve aydınlatma montajı yaptım",
+      "Sigorta ve kaçak akım rölesi arızalarını tespit edip giderdim"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Mesleki ve Teknik Anadolu Lisesi",
+    "department": "Elektrik-Elektronik Teknolojisi",
+    "degree": "Lise",
+    "start": "2013",
+    "end": "2017"
+   },
+   "skills": [
+    "Elektrik tesisatı",
+    "PLC (temel)",
+    "Pano montajı",
+    "Arıza tespiti",
+    "Ölçü aletleri"
+   ],
+   "certs": [
+    [
+     "Ustalık Belgesi",
+     "MEB",
+     ""
+    ],
+    [
+     "İş Sağlığı ve Güvenliği Eğitimi",
+     "",
+     ""
+    ]
+   ],
+   "license": [
+    "B"
+   ],
+   "personalExtra": {
+    "militaryStatus": "Tamamlandı"
+   }
+  }
+ },
+ {
+  "id": "ogrenci",
+  "label": "Öğrenci / Stajyer",
+  "desc": "Staj ve yarı zamanlı",
+  "icon": "🧑‍🎓",
+  "cv": {
+   "title": "Stajyer Adayı",
+   "summary": "Örnek Üniversitesi [Bölüm] [X]. sınıf öğrencisi. Derslerde ve kulüp çalışmalarında edindiğim becerileri staj sürecinde gerçek işe dönüştürmek istiyorum.",
+   "exps": [
+    {
+     "company": "Öğrenci Kulübü / Gönüllü Çalışma",
+     "position": "Etkinlik Ekibi Üyesi",
+     "start": "10.2023",
+     "bullets": [
+      "[X] kişilik etkinliğin organizasyonunda görev aldım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Bölümünüz",
+    "degree": "Lisans",
+    "start": "2022",
+    "end": "Devam ediyor",
+    "gpa": ""
+   },
+   "skills": [
+    "Microsoft Office",
+    "Araştırma"
+   ],
+   "softSkills": [
+    "Takım çalışması",
+    "İletişim"
+   ],
+   "english": "B1",
+   "project": {
+    "name": "Dönem Projesi",
+    "description": "Ne yaptınız ve ne öğrendiniz (1-2 cümle)"
+   },
+   "personalExtra": {
+    "availability": "Hemen başlayabilir"
+   }
+  }
+ },
+ {
+  "id": "onmuhasebe",
+  "label": "Ön Muhasebe",
+  "desc": "Fatura, cari, kasa",
+  "icon": "🧾",
+  "cv": {
+   "title": "Ön Muhasebe Elemanı",
+   "summary": "Fatura, irsaliye, cari hesap ve kasa-banka işlemlerinde [X] yıllık deneyime sahip ön muhasebe elemanı. Logo Go 3 ve Excel ile kayıtları günlük ve hatasız tutar, tahsilat takibini düzenli yaparım.",
+   "exps": [
+    {
+     "company": "Örnek Gıda Dağıtım Ltd. Şti.",
+     "position": "Ön Muhasebe Elemanı",
+     "start": "02.2022",
+     "desc": "Toptan gıda dağıtımı, [X] aktif cari hesap",
+     "bullets": [
+      "Günlük ortalama [X] alış ve satış faturasını Logo Go 3'e işledim",
+      "e-Fatura ve e-Arşiv faturalarını düzenleyip gönderdim, iade faturalarını takip ettim",
+      "Haftalık cari mutabakat ve vadesi geçen alacak listesiyle tahsilat süresini kısalttım",
+      "Kasa ve banka hareketlerini gün sonunda kapatıp mali müşavire aylık evrak teslim ettim"
+     ]
+    },
+    {
+     "company": "Örnek Yapı Market",
+     "position": "Kasa ve Ön Muhasebe Elemanı",
+     "start": "06.2020",
+     "end": "01.2022",
+     "bullets": [
+      "Perakende satışların kasa kapanışlarını ve POS mutabakatlarını yaptım",
+      "Tedarikçi irsaliyelerini faturayla eşleştirip stok giriş kayıtlarını tuttum"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Muhasebe ve Vergi Uygulamaları",
+    "degree": "Önlisans",
+    "start": "2018",
+    "end": "2020"
+   },
+   "skills": [
+    "Logo Go 3",
+    "Mikro",
+    "Paraşüt",
+    "e-Fatura / e-Arşiv",
+    "Cari Hesap Takibi",
+    "Kasa ve Banka İşlemleri",
+    "İrsaliye ve Stok Kaydı",
+    "Excel (DÜŞEYARA, Pivot Tablo)"
+   ],
+   "softSkills": [
+    "Dikkat ve titizlik",
+    "Gizliliğe önem verme"
+   ],
+   "certs": [
+    [
+     "Bilgisayarlı Muhasebe Kurs Belgesi",
+     "Halk Eğitim Merkezi (MEB)",
+     "2020"
+    ]
+   ],
+   "english": "A2",
+   "license": [
+    "B"
+   ]
+  }
+ },
+ {
+  "id": "ozelsofor",
+  "label": "Özel Şoför",
+  "desc": "VIP, yönetici, aile",
+  "icon": "🚘",
+  "cv": {
+   "title": "Özel Şoför",
+   "summary": "Yönetici ve aile şoförlüğünde [X] yıllık deneyime sahip, kazasız sürüş geçmişi olan özel şoför. Dakiklik, gizlilik ve araç bakımına özen gösterir; şehir içi ve şehirlerarası güzergâhlara hâkimim.",
+   "exps": [
+    {
+     "company": "Örnek Holding A.Ş.",
+     "position": "Yönetici Şoförü",
+     "start": "04.2021",
+     "desc": "Genel müdür ve misafir transferleri",
+     "bullets": [
+      "Yöneticinin günlük programına göre toplantı ve havalimanı transferlerini zamanında yaptım",
+      "[X] yıl boyunca kazasız ve trafik cezasız sürüş",
+      "Aracın periyodik bakım, muayene, sigorta ve HGS takibini aksatmadan yürüttüm",
+      "Misafir karşılama ve protokol kurallarına uygun hizmet verdim"
+     ]
+    },
+    {
+     "company": "Örnek VIP Turizm",
+     "position": "VIP Transfer Şoförü",
+     "start": "05.2018",
+     "end": "03.2021",
+     "bullets": [
+      "Havalimanı ve otel transferlerinde ayda ortalama [X] sefer yaptım",
+      "Yabancı misafirlerle temel İngilizce iletişim kurdum"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Anadolu Lisesi",
+    "department": "",
+    "degree": "Lise",
+    "start": "2010",
+    "end": "2014"
+   },
+   "skills": [
+    "Güvenli ve defansif sürüş",
+    "İstanbul güzergâh bilgisi",
+    "Navigasyon uygulamaları",
+    "Araç bakım takibi",
+    "Protokol ve misafir karşılama",
+    "Gizlilik"
+   ],
+   "softSkills": [
+    "Dakiklik",
+    "Güler yüzlü iletişim"
+   ],
+   "certs": [
+    [
+     "İlk Yardım Sertifikası",
+     "Sağlık Bakanlığı onaylı eğitim merkezi",
+     ""
+    ],
+    [
+     "Psikoteknik Belgesi",
+     "",
+     ""
+    ]
+   ],
+   "english": "A2",
+   "license": [
+    "B"
+   ],
+   "personalExtra": {
+    "availability": "Hemen başlayabilir",
+    "militaryStatus": "Tamamlandı",
+    "travel": "Seyahat engeli yok"
+   }
+  }
+ },
+ {
+  "id": "makine",
+  "label": "Makine Mühendisi",
+  "desc": "Tasarım, üretim, Ar-Ge",
+  "icon": "🛠️",
+  "cv": {
+   "title": "Makine Mühendisi",
+   "summary": "Ürün tasarımı ve üretime geçiş süreçlerinde [X] yıllık deneyime sahip makine mühendisi. SolidWorks ile 3B modelleme ve teknik resim, sonlu elemanlar analizi ve tedarikçi numune onayı süreçlerini yürütürüm.",
+   "exps": [
+    {
+     "company": "Örnek Makine San. A.Ş.",
+     "position": "Tasarım Mühendisi",
+     "start": "03.2022",
+     "desc": "Tarım makineleri Ar-Ge ekibi",
+     "bullets": [
+      "[X] yeni parçanın 3B modelini ve imalat resmini SolidWorks'te hazırladım",
+      "Sonlu elemanlar analiziyle bir şase parçasında ağırlığı %[X] azalttım, dayanımı koruyarak",
+      "Tedarikçi numune onaylarında ölçüm raporlarını inceleyip ilk seferde onay oranını artırdım",
+      "Tasarım değişikliklerini mühendislik değişiklik formu (ECN) ile kayıt altına aldım"
+     ]
+    },
+    {
+     "company": "Örnek Otomotiv Yan Sanayi",
+     "position": "Üretim Mühendisi",
+     "start": "08.2020",
+     "end": "02.2022",
+     "bullets": [
+      "Pres hattında çevrim süresini [X] saniye kısaltan fikstür iyileştirmesini yönettim",
+      "Kaizen ve 5S çalışmalarıyla hurda oranını %[X] düşürdüm"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Makine Mühendisliği",
+    "degree": "Lisans",
+    "start": "2016",
+    "end": "2020",
+    "gpa": "3.05 / 4.00"
+   },
+   "skills": [
+    "SolidWorks",
+    "AutoCAD",
+    "ANSYS",
+    "GD&T (Geometrik Toleranslandırma)",
+    "DFMEA / PFMEA",
+    "SAP",
+    "Yalın Üretim",
+    "ISO 9001"
+   ],
+   "softSkills": [
+    "Problem çözme",
+    "Takım çalışması"
+   ],
+   "certs": [
+    [
+     "CSWA (SolidWorks Sertifikası)",
+     "Dassault Systèmes",
+     "2021"
+    ]
+   ],
+   "english": "B2",
+   "license": [
+    "B"
+   ],
+   "personalExtra": {
+    "militaryStatus": "Tamamlandı"
+   }
+  }
+ },
+ {
+  "id": "belediye",
+  "label": "Belediye Başvurusu",
+  "desc": "Büro, vatandaş masası",
+  "icon": "🏛️",
+  "cv": {
+   "title": "Büro Personeli",
+   "summary": "Resmî yazışma, evrak kayıt ve vatandaş karşılama işlerinde [X] yıllık deneyime sahip büro personeli. Microsoft Office ve elektronik belge yönetim sistemlerini etkin kullanır, vatandaş taleplerini kayıt altına alıp ilgili birime zamanında iletirim.",
+   "exps": [
+    {
+     "company": "Örnek Belediyesi İştiraki A.Ş.",
+     "position": "Büro Personeli (Vatandaş Masası)",
+     "start": "03.2022",
+     "desc": "Vatandaş başvuru ve talep birimi",
+     "bullets": [
+      "Günde ortalama [X] vatandaş başvurusunu karşılayıp elektronik belge sistemine kaydettim",
+      "Talepleri ilgili müdürlüklere yönlendirip sonuçlarını vatandaşa bildirdim",
+      "Gelen-giden evrak kaydı ve dosyalama düzenini yeniden kurarak evrak arama süresini kısalttım"
+     ]
+    },
+    {
+     "company": "Örnek Hukuk Bürosu",
+     "position": "Sekreter",
+     "start": "09.2019",
+     "end": "02.2022",
+     "bullets": [
+      "Dilekçe ve resmî yazışmaları yazışma kurallarına uygun hazırladım",
+      "Arşiv ve dosya takibini düzenli yürüttüm"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "Büro Yönetimi ve Yönetici Asistanlığı",
+    "degree": "Önlisans",
+    "start": "2017",
+    "end": "2019"
+   },
+   "skills": [
+    "Microsoft Office",
+    "Elektronik Belge Yönetim Sistemi (EBYS)",
+    "Resmî Yazışma Kuralları",
+    "Evrak Kayıt ve Arşiv",
+    "Halkla İlişkiler",
+    "On Parmak Klavye"
+   ],
+   "softSkills": [
+    "Sabır ve empati",
+    "Düzenli çalışma"
+   ],
+   "certs": [
+    [
+     "KPSS (puan türü ve puanınız)",
+     "ÖSYM",
+     "2024"
+    ],
+    [
+     "Halkla İlişkiler ve İletişim Kurs Belgesi",
+     "Halk Eğitim Merkezi (MEB)",
+     "2021"
+    ]
+   ],
+   "english": "A2",
+   "personalExtra": {
+    "availability": "Hemen başlayabilir"
+   }
+  }
+ },
+ {
+  "id": "kisa",
+  "label": "Kısa Özgeçmiş",
+  "desc": "Tek sayfa, öz",
+  "icon": "📝",
+  "cv": {
+   "title": "Satış Danışmanı",
+   "summary": "Perakende satışta [X] yıllık deneyim. Müşteri ihtiyacını hızlı anlar, doğru ürünü önerir ve kasa işlemlerini hatasız yaparım.",
+   "exps": [
+    {
+     "company": "Örnek Elektronik Mağazası",
+     "position": "Satış Danışmanı",
+     "start": "04.2022",
+     "bullets": [
+      "Aylık satış hedefini [X] ay üst üste aştım",
+      "Yeni gelen [X] çalışana ürün ve kasa eğitimi verdim"
+     ]
+    },
+    {
+     "company": "Örnek Giyim Mağazası",
+     "position": "Kasiyer",
+     "start": "06.2020",
+     "end": "03.2022",
+     "bullets": [
+      "Gün sonu kasa kapanışlarını farksız yaptım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Anadolu Lisesi",
+    "department": "",
+    "degree": "Lise",
+    "start": "2016",
+    "end": "2020"
+   },
+   "skills": [
+    "Satış",
+    "Kasa / POS",
+    "Stok düzeni",
+    "Müşteri iletişimi"
+   ],
+   "english": "A2",
+   "personalExtra": {
+    "availability": "Hemen başlayabilir"
+   }
+  }
+ },
+ {
+  "id": "guvenlik",
+  "label": "Güvenlik Görevlisi",
+  "desc": "Özel güvenlik kimliği",
+  "icon": "🛡️",
+  "cv": {
+   "title": "Özel Güvenlik Görevlisi",
+   "summary": "AVM, fabrika ve site güvenliğinde [X] yıllık deneyime sahip, geçerli özel güvenlik kimlik kartı bulunan güvenlik görevlisi. Giriş kontrolü, devriye ve olay tutanağı süreçlerini kurallara uygun yürütürüm.",
+   "exps": [
+    {
+     "company": "Örnek Güvenlik Hizmetleri A.Ş.",
+     "position": "Özel Güvenlik Görevlisi",
+     "start": "05.2021",
+     "desc": "Alışveriş merkezi, [X] kişilik vardiya ekibi",
+     "bullets": [
+      "Giriş kapısında X-ray ve el dedektörüyle günlük ortalama [X] ziyaretçinin kontrolünü yaptım",
+      "Kamera izleme (CCTV) ve devriye görevlerini vardiya planına uygun yürüttüm",
+      "Olay ve kayıp çocuk vakalarında tutanak tutup kolluk ile koordinasyonu sağladım",
+      "Yangın tatbikatlarında tahliye ekibinde görev aldım"
+     ]
+    },
+    {
+     "company": "Örnek Site Yönetimi",
+     "position": "Güvenlik Görevlisi",
+     "start": "03.2019",
+     "end": "04.2021",
+     "bullets": [
+      "Ziyaretçi ve kargo kayıtlarını eksiksiz tuttum",
+      "Gece devriyelerinde teknik arızaları yönetime raporladım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Anadolu Lisesi",
+    "department": "",
+    "degree": "Lise",
+    "start": "2012",
+    "end": "2016"
+   },
+   "skills": [
+    "Giriş kontrol ve X-ray cihazı",
+    "CCTV izleme",
+    "Devriye",
+    "Olay tutanağı",
+    "Yangın söndürme",
+    "Kartlı geçiş sistemleri"
+   ],
+   "softSkills": [
+    "Sakin ve kararlı iletişim",
+    "Disiplin"
+   ],
+   "certs": [
+    [
+     "Özel Güvenlik Görevlisi Kimlik Kartı (silahsız)",
+     "Valilik",
+     "Geçerlilik: gg.aa.yyyy"
+    ],
+    [
+     "Özel Güvenlik Temel Eğitim Sertifikası",
+     "Yetkili eğitim kurumu",
+     ""
+    ],
+    [
+     "İlk Yardım Sertifikası",
+     "",
+     ""
+    ]
+   ],
+   "license": [
+    "B"
+   ],
+   "personalExtra": {
+    "availability": "Hemen başlayabilir",
+    "militaryStatus": "Tamamlandı"
+   }
+  }
+ },
+ {
+  "id": "depo",
+  "label": "Depo Elemanı",
+  "desc": "Forklift, sevkiyat",
+  "icon": "🏷️",
+  "cv": {
+   "title": "Depo Elemanı",
+   "summary": "Mal kabul, toplama ve sevkiyatta [X] yıllık deneyime sahip depo elemanı. Forklift kullanır, el terminali ve depo yönetim sistemiyle hatasız sipariş hazırlığına ve iş güvenliğine önem veririm.",
+   "exps": [
+    {
+     "company": "Örnek Lojistik A.Ş.",
+     "position": "Depo Elemanı (Forklift Operatörü)",
+     "start": "02.2021",
+     "desc": "E-ticaret ve perakende deposu",
+     "bullets": [
+      "El terminaliyle vardiya başına ortalama [X] sipariş satırı topladım",
+      "Mal kabulde irsaliye ile ürünü karşılaştırıp hasarlı ürünleri tutanakla ayırdım",
+      "Forkliftle yükleme-boşaltma ve raf istifini kazasız yaptım",
+      "Dönem sayımlarında sayım farkını azaltan raf adresleme düzenine katkı verdim"
+     ]
+    },
+    {
+     "company": "Örnek Market Zinciri",
+     "position": "Reyon ve Depo Görevlisi",
+     "start": "06.2018",
+     "end": "01.2021",
+     "bullets": [
+      "Son kullanma tarihine göre ilk giren ilk çıkar (FIFO / FEFO) düzenini uyguladım",
+      "Haftalık sipariş listelerini hazırlamada sorumluya destek oldum"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Mesleki ve Teknik Anadolu Lisesi",
+    "department": "",
+    "degree": "Lise",
+    "start": "2013",
+    "end": "2017"
+   },
+   "skills": [
+    "Forklift kullanımı",
+    "El terminali",
+    "Depo yönetim sistemi (WMS)",
+    "Sipariş toplama",
+    "Mal kabul ve sevkiyat",
+    "Stok sayımı",
+    "İstif ve raf düzeni"
+   ],
+   "softSkills": [
+    "Takım çalışması",
+    "Vardiyalı çalışmaya uyum"
+   ],
+   "certs": [
+    [
+     "Forklift Operatörü Belgesi",
+     "MYK yetkili belgelendirme kuruluşu",
+     ""
+    ],
+    [
+     "İş Sağlığı ve Güvenliği Eğitimi",
+     "",
+     ""
+    ]
+   ],
+   "license": [
+    "B"
+   ],
+   "personalExtra": {
+    "availability": "Hemen başlayabilir",
+    "militaryStatus": "Tamamlandı"
+   }
+  }
+ },
+ {
+  "id": "asci",
+  "label": "Aşçı",
+  "desc": "Restoran, otel, banket",
+  "icon": "👨‍🍳",
+  "cv": {
+   "title": "Aşçı",
+   "summary": "Otel ve restoran mutfaklarında [X] yıllık deneyime sahip aşçı. Sıcak mutfak, a la carte servis ve banket üretiminde reçeteye uygun, hijyen kurallarına tam uyan ve maliyeti gözeten bir çalışma düzenim var.",
+   "exps": [
+    {
+     "company": "Örnek Otel",
+     "position": "Aşçı (Sıcak Mutfak)",
+     "start": "04.2021",
+     "desc": "A la carte restoran ve banket, günlük [X] kuver",
+     "bullets": [
+      "Sıcak mutfakta ana yemek ve sos hazırlığını standart reçetelere uygun yürüttüm",
+      "Banket organizasyonlarında [X] kişilik menülerin üretiminde görev aldım",
+      "Mal kabul ve depolamada soğuk zinciri ve FIFO düzenini uyguladım",
+      "Porsiyon standardını koruyarak israfı azalttım"
+     ]
+    },
+    {
+     "company": "Örnek Lokanta",
+     "position": "Aşçı Yardımcısı (Commis)",
+     "start": "03.2018",
+     "end": "03.2021",
+     "bullets": [
+      "Sebze, et ve hamur ön hazırlıklarını (mise en place) servis öncesi tamamladım",
+      "Günlük temizlik ve hijyen kontrol çizelgelerini doldurdum"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Mesleki ve Teknik Anadolu Lisesi",
+    "department": "Yiyecek İçecek Hizmetleri (Aşçılık)",
+    "degree": "Lise",
+    "start": "2014",
+    "end": "2018"
+   },
+   "skills": [
+    "Sıcak mutfak",
+    "Türk ve dünya mutfağı",
+    "A la carte servis",
+    "Banket üretimi",
+    "Mise en place",
+    "Gıda hijyeni ve HACCP",
+    "Porsiyon ve maliyet kontrolü"
+   ],
+   "softSkills": [
+    "Yoğun tempoda çalışma",
+    "Ekip uyumu"
+   ],
+   "certs": [
+    [
+     "Hijyen Eğitimi Belgesi",
+     "Yetkili eğitim kurumu",
+     ""
+    ],
+    [
+     "Aşçı Mesleki Yeterlilik Belgesi",
+     "MYK yetkili belgelendirme kuruluşu",
+     ""
+    ]
+   ],
+   "english": "A2",
+   "personalExtra": {
+    "availability": "Hemen başlayabilir"
+   }
+  }
+ },
+ {
+  "id": "insaat",
+  "label": "İnşaat Mühendisi",
+  "desc": "Şantiye, metraj, hakediş",
+  "icon": "🏗️",
+  "cv": {
+   "title": "İnşaat Mühendisi",
+   "summary": "Konut ve ticari yapı projelerinde [X] yıllık şantiye deneyimine sahip inşaat mühendisi. Metraj, hakediş ve iş programı hazırlar; taşeron koordinasyonu ve iş güvenliği kurallarıyla işleri planlanan sürede tamamlarım.",
+   "exps": [
+    {
+     "company": "Örnek İnşaat Taahhüt A.Ş.",
+     "position": "Şantiye Mühendisi",
+     "start": "03.2022",
+     "desc": "[X] bloklu konut projesi, betonarme",
+     "bullets": [
+      "Kaba ve ince işlerde günlük saha kontrolü ve taşeron koordinasyonunu yürüttüm",
+      "Aylık metraj ve hakediş dosyalarını hazırlayıp onay sürecini takip ettim",
+      "Primavera P6 iş programıyla gecikmeleri haftalık raporlayıp kritik işleri öne aldım",
+      "İş güvenliği uzmanıyla birlikte saha denetimleri yaparak eksiklikleri kapattım"
+     ]
+    },
+    {
+     "company": "Örnek Proje Ofisi",
+     "position": "Proje Mühendisi",
+     "start": "07.2020",
+     "end": "02.2022",
+     "bullets": [
+      "Betonarme projelerin statik hesap ve çizimlerine destek verdim",
+      "Keşif ve yaklaşık maliyet hesaplarını hazırladım"
+     ]
+    }
+   ],
+   "edu": {
+    "school": "Örnek Üniversitesi",
+    "department": "İnşaat Mühendisliği",
+    "degree": "Lisans",
+    "start": "2016",
+    "end": "2020"
+   },
+   "skills": [
+    "AutoCAD",
+    "İdeCAD / SAP2000",
+    "Primavera P6",
+    "MS Project",
+    "Metraj ve Hakediş",
+    "Keşif ve Maliyet",
+    "Şantiye Yönetimi",
+    "İş Sağlığı ve Güvenliği"
+   ],
+   "softSkills": [
+    "Saha koordinasyonu",
+    "Problem çözme"
+   ],
+   "certs": [
+    [
+     "İMO Üyeliği",
+     "İnşaat Mühendisleri Odası",
+     ""
+    ]
+   ],
+   "english": "B1",
+   "license": [
+    "B"
+   ],
+   "personalExtra": {
+    "militaryStatus": "Tamamlandı",
+    "travel": "Şantiye için şehir dışı görev engeli yok"
+   }
+  }
+ }
+]

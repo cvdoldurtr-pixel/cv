@@ -7,6 +7,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); PUB = ROOT + '/public'
 SITE = 'https://cvdoldur.com.tr'
 
 LBL = {
+ # Dilekçe (v9.6)
+ 'dilekce-ornekleri':'Tüm Dilekçe Örnekleri','istifa-dilekcesi':'İstifa Dilekçesi','ihbar-dilekcesi':'İhbar Dilekçesi',
+ 'kidem-tazminati-dilekcesi':'Kıdem Tazminatı Dilekçesi',
  # CV hazırlama
  'cv-nasil-hazirlanir':'CV Nasıl Hazırlanır?','cv-sablonlari':'CV Şablonları','ats-uyumlu-cv-sablonu':'ATS Uyumlu CV',
  'cv-sablonu-nasil-secilir':'Şablon Nasıl Seçilir?','cv-kac-sayfa-olmali':'CV Kaç Sayfa Olmalı?',
@@ -18,6 +21,10 @@ LBL = {
  'kasiyer-tezgahtar-cv-ornegi':'Kasiyer / Tezgâhtar','sofor-kurye-cv-ornegi':'Şoför / Kurye','garson-restoran-cv-ornegi':'Garson',
  'grafik-tasarimci-cv-ornegi':'Grafik Tasarımcı','insan-kaynaklari-cv-ornegi':'İnsan Kaynakları','lojistik-uzman-cv-ornegi':'Lojistik Uzmanı',
  'sekreter-cv-ornegi':'Sekreter / Asistan','yeni-mezun-cv-ornegi':'Yeni Mezun','ozgecmis-ornekleri':'Tüm Özgeçmiş Örnekleri',
+ 'on-muhasebe-cv-ornegi':'Ön Muhasebe','ozel-sofor-cv-ornegi':'Özel Şoför','makine-muhendisi-cv-ornegi':'Makine Mühendisi',
+ 'insaat-muhendisi-cv-ornegi':'İnşaat Mühendisi','elektrik-teknisyeni-cv-ornegi':'Elektrik Teknisyeni','cagri-merkezi-cv-ornegi':'Çağrı Merkezi',
+ 'guvenlik-gorevlisi-cv-ornegi':'Güvenlik Görevlisi','depo-elemani-cv-ornegi':'Depo Elemanı','asci-cv-ornegi':'Aşçı',
+ 'ogrenci-cv-ornegi':'Öğrenci ve Stajyer','kisa-ozgecmis-ornegi':'Kısa Özgeçmiş Örneği','belediye-is-basvurusu-cv-ornegi':'Belediye İş Başvurusu',
  # başvuru
  'on-yazi-nasil-yazilir':'Ön Yazı Nasıl Yazılır?','mulakat-sorulari-ve-cevaplari':'Mülakat Soruları','is-basvuru-e-postasi-ornegi':'Başvuru E-postası',
  'is-ilani-sitelerine-cv-yukleme':'İş Sitelerine CV Yükleme','linkedin-profili-nasil-hazirlanir':'LinkedIn Profili','kariyer-degisikligi-cv':'Kariyer Değişikliği',
@@ -34,18 +41,24 @@ for c, n in CITIES.items(): LBL[c + '-cv-hazirlama'] = n
 CATS = [
  ('cv-hazirlama', 'CV Hazırlama', 'CV yazımının temelleri: şablon, ATS, bölümler ve format.',
   ['cv-nasil-hazirlanir','cv-sablonlari','ats-uyumlu-cv-sablonu','cv-sablonu-nasil-secilir','cv-kac-sayfa-olmali','cv-de-yetenekler-nasil-yazilir',
-   'cv-de-fotograf-hobi-referans','cv-de-bosluk-nasil-aciklanir','word-mu-pdf-mi-cv-formati','ingilizce-cv-ornegi']),
+   'cv-de-fotograf-hobi-referans','cv-de-bosluk-nasil-aciklanir','word-mu-pdf-mi-cv-formati','ingilizce-cv-ornegi','kisa-ozgecmis-ornegi']),
  ('meslek', 'Meslek Örnekleri', 'Meslek bazlı hazır CV örnekleri ve yazım rehberleri.',
-  ['yazilimci-cv-ornegi','muhasebeci-cv-ornegi','muhasebe-cv-ornegi','ogretmen-cv-ornegi','hemsire-cv-ornegi','muhendis-cv-ornegi','satis-temsilcisi-cv-ornegi',
-   'pazarlamaci-cv-ornegi','kasiyer-tezgahtar-cv-ornegi','sofor-kurye-cv-ornegi','garson-restoran-cv-ornegi','grafik-tasarimci-cv-ornegi',
-   'insan-kaynaklari-cv-ornegi','lojistik-uzman-cv-ornegi','sekreter-cv-ornegi','yeni-mezun-cv-ornegi','ozgecmis-ornekleri']),
+  # İlk 9 menüde, ilk 7 alt bilgide görünür: arama trafiği alan sayfalar önde.
+  ['ozgecmis-ornekleri','on-muhasebe-cv-ornegi','muhasebeci-cv-ornegi','makine-muhendisi-cv-ornegi','ozel-sofor-cv-ornegi','muhendis-cv-ornegi',
+   'ogretmen-cv-ornegi','hemsire-cv-ornegi','yazilimci-cv-ornegi','insaat-muhendisi-cv-ornegi','elektrik-teknisyeni-cv-ornegi','muhasebe-cv-ornegi',
+   'satis-temsilcisi-cv-ornegi','pazarlamaci-cv-ornegi','cagri-merkezi-cv-ornegi','kasiyer-tezgahtar-cv-ornegi','sofor-kurye-cv-ornegi',
+   'depo-elemani-cv-ornegi','guvenlik-gorevlisi-cv-ornegi','asci-cv-ornegi','garson-restoran-cv-ornegi','grafik-tasarimci-cv-ornegi',
+   'insan-kaynaklari-cv-ornegi','lojistik-uzman-cv-ornegi','sekreter-cv-ornegi','yeni-mezun-cv-ornegi','ogrenci-cv-ornegi']),
  ('sehir', 'Şehirlere Göre', 'Bulunduğunuz şehirde iş başvurusu için yerel CV rehberleri.',
   [c + '-cv-hazirlama' for c in CITIES] + ['istanbul-anadolu-yakasi-cv-rehberi','istanbul-avrupa-yakasi-cv-rehberi','istanbul-yeni-mezun-is-bulma-rehberi']),
  ('basvuru', 'Başvuru ve Mülakat', 'Ön yazı, başvuru e-postası, mülakat ve iş arama ipuçları.',
   ['on-yazi-nasil-yazilir','is-basvuru-e-postasi-ornegi','mulakat-sorulari-ve-cevaplari','is-ilani-sitelerine-cv-yukleme','linkedin-profili-nasil-hazirlanir',
-   'kariyer-degisikligi-cv','profesyonel-cv-hizmeti-placeholder']),
+   'kariyer-degisikligi-cv','belediye-is-basvurusu-cv-ornegi','profesyonel-cv-hizmeti-placeholder']),
 ]
 CATS[3][3][-1] = 'profesyonel-cv-hazirlama-hizmeti'
+# v9.6: dilekçe aracı (form → PDF). Menüde "İletişim" yalnızca mobil menüde kalır; yer bu başlığa açılır.
+CATS.append(('dilekce', 'Dilekçe', 'İşten ayrılırken gereken dilekçeler: doldurun, imzaya hazır PDF indirin.',
+             ['dilekce-ornekleri', 'istifa-dilekcesi', 'ihbar-dilekcesi', 'kidem-tazminati-dilekcesi']))
 MENU_MAX = 9
 LEGAL = [('/gizlilik-politikasi','Gizlilik Politikası'),('/kvkk-aydinlatma-metni','KVKK Aydınlatma Metni'),('/kullanim-sartlari','Kullanım Şartları'),
          ('/mesafeli-satis-sozlesmesi','Mesafeli Satış Sözleşmesi'),('/iptal-ve-iade','İptal ve İade'),('/iletisim','İletişim')]
@@ -69,7 +82,7 @@ def build_nav():
             '<a href="/" class="g-logo"><div class="g-logo-mark">C</div><div class="g-logo-text">CV<span>Doldur</span></div></a>'
             '<button type="button" class="g-burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button>'
             '<nav class="g-nav" aria-label="Ana menü">' + ''.join(parts) +
-            '<a class="g-nav-link" href="/fiyatlar">Fiyatlar</a><a class="g-nav-link" href="/iletisim">İletişim</a>'
+            '<a class="g-nav-link" href="/fiyatlar">Fiyatlar</a><a class="g-nav-link g-nav-contact" href="/iletisim">İletişim</a>'
             '<a href="/?start=1" class="g-cta-btn">Ücretsiz CV Oluştur</a></nav></div></header>')
 
 def build_footer():
@@ -78,7 +91,7 @@ def build_footer():
         slugs = [s for s in slugs if exists(s)][:7]
         cols += '<div class="g-fcol"><h3>%s</h3>%s<a class="g-fall" href="/rehberler#%s">Tümü →</a></div>' % (
             e(name), ''.join('<a href="/%s">%s</a>' % (s, e(LBL.get(s, info(s)[0]))) for s in slugs), cid)
-    corp = '<div class="g-fcol"><h3>Kurumsal</h3><a href="/rehberler">Tüm Rehberler</a><a href="/profesyonel-cv-hazirlama-hizmeti">Profesyonel CV Hizmeti</a>' + \
+    corp = '<div class="g-fcol"><h3>Kurumsal</h3><a href="/rehberler">Tüm Rehberler</a><a href="/dilekce-ornekleri">Dilekçe Örnekleri</a><a href="/profesyonel-cv-hazirlama-hizmeti">Profesyonel CV Hizmeti</a>' + \
            ''.join('<a href="%s">%s</a>' % (h, e(l)) for h, l in LEGAL) + '</div>'
     return ('<footer class="g-footer" data-shell="1"><div class="g-footer-grid"><div class="g-fbrand">'
             '<a href="/" class="g-logo"><div class="g-logo-mark">C</div><div class="g-logo-text">CV<span>Doldur</span></div></a>'
@@ -124,6 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5eead4;outline-offset:2p
 .g-dd-panel a:hover{background:var(--slate-100);color:var(--primary-dark)}
 .g-dd-panel a.g-dd-all{margin-top:4px;border-top:1px solid var(--slate-200);border-radius:0 0 8px 8px;color:var(--primary-dark);font-weight:600}
 .g-nav .g-cta-btn{margin-left:8px}
+@media(min-width:961px){.g-nav-contact{display:none}}
 .g-burger{display:none;background:none;border:0;padding:8px;cursor:pointer;margin-left:auto}
 .g-burger span{display:block;width:22px;height:2px;background:#fff;margin:5px 0;border-radius:2px}
 @media(max-width:960px){
@@ -332,7 +346,9 @@ def apply_stats_bar(slug, t):
 
 def main():
     css = open(PUB + '/guide.css', encoding='utf-8').read()
-    css = css.split('/* === SHELL (siteshell.py) === */')[0].rstrip() + '\n' + CSS
+    import ornekcv
+    _dcss = re.search(r"^CSS = r'''(.*?)'''", open(ROOT + '/dilekce_sayfa.py', encoding='utf-8').read(), re.S | re.M).group(1)
+    css = css.split('/* === SHELL (siteshell.py) === */')[0].rstrip() + '\n' + CSS + ornekcv.CSS + _dcss
     open(PUB + '/guide.css', 'w', encoding='utf-8').write(css)
     hub_page(); H, F = build_nav(), build_footer(); n = 0
     for f in glob.glob(PUB + '/*.html'):

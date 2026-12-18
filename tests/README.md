@@ -5,6 +5,13 @@ Sunucu fonksiyonları (ek kurulum gerekmez):
 ```bash
 node tests/unit.mjs                          # PayTR tutar kontrolü, token, CV sanitize
 node --import ./tests/register.mjs tests/fn.mjs   # ai-import ve paytr-callback (Netlify Blobs ve AI taklit edilir)
+node tests/dilekce.mjs                       # v9.6 dilekçe metinleri, bildirim süreleri, TCKN/IBAN, PDF (pdftotext varsa Türkçe karakter) ve sayfalar
+```
+
+v9.6 dilekçe formu arayüzü (jsdom gerekir: `npm i -D jsdom`; tarayıcı açmaz):
+
+```bash
+node tests/dilekce-ui.cjs   # 27 kontrol: ön izleme, koşullu alanlar, uyarılar, PDF indirme, yazdır, tarayıcıda saklama/geri yükleme
 ```
 
 v9.4 paket hakları, cihazlar ve ödeme (gerçek `redis-server` gerekir: `apt install redis-server`; Upstash REST taklit edilir):

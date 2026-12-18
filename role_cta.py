@@ -23,6 +23,19 @@ ROLE_BY_PAGE = {
     'insan-kaynaklari-cv-ornegi': 'ik',
     'lojistik-uzman-cv-ornegi': 'lojistik',
     'sekreter-cv-ornegi': 'sekreter',
+    # v9.6 (meslek_sayfa.py)
+    'on-muhasebe-cv-ornegi': 'onmuhasebe',
+    'ozel-sofor-cv-ornegi': 'ozelsofor',
+    'makine-muhendisi-cv-ornegi': 'makine',
+    'belediye-is-basvurusu-cv-ornegi': 'belediye',
+    'kisa-ozgecmis-ornegi': 'kisa',
+    'cagri-merkezi-cv-ornegi': 'cagri',
+    'elektrik-teknisyeni-cv-ornegi': 'teknisyen',
+    'ogrenci-cv-ornegi': 'ogrenci',
+    'guvenlik-gorevlisi-cv-ornegi': 'guvenlik',
+    'depo-elemani-cv-ornegi': 'depo',
+    'asci-cv-ornegi': 'asci',
+    'insaat-muhendisi-cv-ornegi': 'insaat',
 }
 
 def run(root=None):

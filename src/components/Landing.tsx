@@ -15,6 +15,7 @@ import { starters } from '../utils/starters';
 
 const guides = [
   { href: '/cv-nasil-hazirlanir', title: 'CV Nasıl Hazırlanır?', desc: "Adım adım profesyonel CV hazırlama rehberi" },
+  { href: '/kisa-ozgecmis-ornegi', title: 'Kısa Özgeçmiş Örneği', desc: "Tek sayfa, öz için örnek CV ve rehber" },
   { href: '/cv-sablonu-nasil-secilir', title: 'CV Şablonu Nasıl Seçilir', desc: "Ücretsiz CV şablonu seçerken dikkat edilecekler" },
   { href: '/ats-uyumlu-cv-sablonu', title: 'ATS Uyumlu CV Şablonu', desc: "ATS odaklı sade CV nasıl hazırlanır" },
   { href: '/on-yazi-nasil-yazilir', title: 'Ön Yazı Nasıl Yazılır', desc: "Dikkat çeken bir ön yazı için adım adım rehber" },
@@ -25,11 +26,15 @@ const guides = [
   { href: '/cv-de-fotograf-hobi-referans', title: "CV'de Fotoğraf, Hobi ve Referans", desc: "CV'ye fotoğraf, hobi ve referans yazılır mı?" },
   { href: '/cv-de-bosluk-nasil-aciklanir', title: "CV'de Boşluk Nasıl Açıklanır", desc: "Kariyer arası ve iş boşluğu CV'de nasıl yazılır?" },
   { href: '/kariyer-degisikligi-cv', title: 'Kariyer Değişikliği CV', desc: "Sektör veya meslek değiştirenler için CV rehberi" },
+  { href: '/dilekce-ornekleri', title: 'Dilekçe Örnekleri', desc: "İstifa, ihbar ve kıdem tazminatı dilekçesi: doldur, PDF indir" },
+  { href: '/istifa-dilekcesi', title: 'İstifa Dilekçesi Örneği', desc: "Kendi isteğinizle, belirli bir son günle veya haklı nedenle (m.24) istifa. Bild" },
+  { href: '/ihbar-dilekcesi', title: 'İhbar Dilekçesi Örneği', desc: "Bildirim süresine uyarak ayrılma. 2-8 haftalık süre, sona erme tarihi ve iş ara" },
+  { href: '/kidem-tazminati-dilekcesi', title: 'Kıdem Tazminatı Dilekçesi Örneği', desc: "Ödenmeyen kıdem, ihbar, yıllık izin ve fazla çalışma alacaklarını yazılı isteme" },
   { href: '/cv-de-yetenekler-nasil-yazilir', title: "CV'de Yetenekler ve Beceriler Nasıl Yazılır? Örnek Liste ve Doğru Kullanım", desc: "CV'de yetenekler bölümü nasıl yazılır? Teknik ve kişisel becerileri ayırma, sev…" },
   { href: '/cv-kac-sayfa-olmali', title: 'CV Kaç Sayfa Olmalı? Tek Sayfa mı İki Sayfa mı? Deneyime Göre Rehber', desc: "CV kaç sayfa olmalı? Deneyim yılına göre tek veya iki sayfa kuralı, sığdırma yö…" },
   { href: '/cv-sablonlari', title: 'CV Şablonları 2026: Ücretsiz Profesyonel Özgeçmiş Şablonu İndir', desc: "25 profesyonel CV şablonu: ATS uyumlu tek sütun, renkli bantlı, iki sütunlu ve…" },
   { href: '/linkedin-profili-nasil-hazirlanir', title: 'LinkedIn Profili Nasıl Hazırlanır? İş Başvurusu İçin Adım Adım Rehber', desc: "İş bulmak için LinkedIn profili nasıl hazırlanır? Başlık, hakkında bölümü, dene…" },
-  { href: '/ozgecmis-ornekleri', title: 'Özgeçmiş Örnekleri 2026: 17 Mesleğe Özel Hazır CV Şablonu', desc: "Türkçe özgeçmiş örnekleri ve hazır CV şablonları. Mühendis, öğretmen, hemşire,…" },
+  { href: '/ozgecmis-ornekleri', title: 'Özgeçmiş Örnekleri 2026: 23 Mesleğe Özel Hazır CV Şablonu', desc: "Türkçe özgeçmiş örnekleri ve hazır CV şablonları. Mühendis, öğretmen, hemşire,…" },
   { href: '/rehberler', title: 'CV Rehberleri: Örnekler, Şablonlar ve Şehir Rehberleri', desc: "Meslek bazlı CV örnekleri, şehre özel CV rehberleri, ATS uyumlu şablonlar, ön y…" },
   { href: '/word-mu-pdf-mi-cv-formati', title: 'CV Word mü PDF mi? Hangi Formatta Göndermeli ve Nasıl Kaydedilir', desc: "CV'yi Word veya PDF olarak göndermek arasındaki farklar, ATS uyumu, dosya adı k…" },
 ];
@@ -48,6 +53,17 @@ const roleGuides = [
   { href: '/garson-restoran-cv-ornegi', title: 'Garson CV Örneği', desc: "Restoran, kafe ve otel servis personeli için CV rehberi" },
   { href: '/grafik-tasarimci-cv-ornegi', title: 'Grafik Tasarımcı CV Örneği', desc: "Grafik tasarımcı ve UI/UX adayları için portföy odaklı CV rehberi" },
   { href: '/insan-kaynaklari-cv-ornegi', title: 'İnsan Kaynakları CV Örneği', desc: "İK uzmanı ve asistanı için CV rehberi" },
+  { href: '/on-muhasebe-cv-ornegi', title: 'Ön Muhasebe CV Örneği', desc: "Fatura, cari, kasa için örnek CV ve rehber" },
+  { href: '/ozel-sofor-cv-ornegi', title: 'Özel Şoför CV Örneği', desc: "VIP, yönetici, aile için örnek CV ve rehber" },
+  { href: '/makine-muhendisi-cv-ornegi', title: 'Makine Mühendisi CV Örneği', desc: "Tasarım, üretim, Ar-Ge için örnek CV ve rehber" },
+  { href: '/belediye-is-basvurusu-cv-ornegi', title: 'Belediye İş Başvurusu CV Örneği', desc: "Büro, vatandaş masası için örnek CV ve rehber" },
+  { href: '/cagri-merkezi-cv-ornegi', title: 'Çağrı Merkezi CV Örneği', desc: "Çağrı merkezi için örnek CV ve rehber" },
+  { href: '/elektrik-teknisyeni-cv-ornegi', title: 'Elektrik Teknisyeni CV Örneği', desc: "Elektrik, bakım için örnek CV ve rehber" },
+  { href: '/ogrenci-cv-ornegi', title: 'Öğrenci CV Örneği', desc: "Staj ve yarı zamanlı için örnek CV ve rehber" },
+  { href: '/guvenlik-gorevlisi-cv-ornegi', title: 'Güvenlik Görevlisi CV Örneği', desc: "Özel güvenlik kimliği için örnek CV ve rehber" },
+  { href: '/depo-elemani-cv-ornegi', title: 'Depo Elemanı CV Örneği', desc: "Forklift, sevkiyat için örnek CV ve rehber" },
+  { href: '/asci-cv-ornegi', title: 'Aşçı CV Örneği', desc: "Restoran, otel, banket için örnek CV ve rehber" },
+  { href: '/insaat-muhendisi-cv-ornegi', title: 'İnşaat Mühendisi CV Örneği', desc: "Şantiye, metraj, hakediş için örnek CV ve rehber" },
   { href: '/lojistik-uzman-cv-ornegi', title: 'Lojistik Uzmanı CV Örneği 2026: Tedarik Zinciri ve Depo Yönetimi Rehberi', desc: "Lojistik ve tedarik zinciri CV'si nasıl hazırlanır? WMS, ERP ve gümrük bilgisiy…" },
   { href: '/muhasebe-cv-ornegi', title: 'Muhasebe CV Örneği 2026: Mali Müşavir ve Finans Uzmanı için Kapsamlı Rehber', desc: "Muhasebe ve finans CV'si nasıl hazırlanır? SMMM, ERP sistemleri ve ATS anahtar…" },
   { href: '/sekreter-cv-ornegi', title: 'Sekreter ve Ofis Asistanı CV Örneği: Özet, Deneyim ve Beceri Yazımı', desc: "Sekreter, idari asistan ve ofis elemanı CV örneği: özet cümlesi, deneyim maddel…" },
@@ -109,7 +125,7 @@ export default function Landing({ onStart, onApplyStarter, onImport, onStartTemp
     { icon: Target, title: 'Ücretsiz İlan Eşleştirme', desc: 'İlan metnini yapıştırın; uyum yüzdenizi ve eksik anahtar kelimeleri görün. Tarayıcınızda hesaplanır.' },
     { icon: Brain, title: 'CV Kalite Kontrolü', desc: 'Her başarı maddesi renkle puanlanır: rakamlı mı, yeterince açık mı? Doldurulmamış [X] kalırsa PDF öncesi uyarır.' },
     { icon: Shield, title: 'Türkiye\'ye Özel Alanlar', desc: 'Askerlik, ehliyet (B, C, CE, SRC, psikoteknik), KPSS/YDS, referanslar ve fotoğraf. Doğum tarihi ve medeni durumu isterseniz gizleyin.' },
-    { icon: Users, title: '18 Meslek İçin Hazır Örnek', desc: 'Muhasebe (Logo, Mikro, Luca), şoför, öğretmen, hemşire, kasiyer, garson, teknisyen ve daha fazlası: kendi bilginizle düzenleyin.' },
+    { icon: Users, title: `${starters.length} Hazır Örnek CV`, desc: 'Ön muhasebe, makine ve inşaat mühendisi, özel şoför, öğretmen, hemşire, aşçı, güvenlik ve daha fazlası: kendi bilginizle düzenleyin.' },
     { icon: Briefcase, title: 'Başvuru Takibi', desc: 'Hangi ilana hangi CV ile başvurduğunuzu, mülakat ve teklif durumunu tek yerde izleyin; takip zamanı gelince hatırlatsın.' },
     { icon: FileCheck, title: `${TEMPLATE_COUNT} Şablon + İngilizce CV`, desc: 'ATS uyumlu tek sütun, renkli bantlı, iki sütunlu ve fotoğraflı tasarımlar; küçük resimler sizin bilgilerinizle çizilir. Tek tıkla İngilizce başlıklar.' },
     { icon: Lock, title: 'Verileriniz Sizde', desc: 'CV’niz sunucumuzda değil, tarayıcınızda saklanır. Kayıt yok, şifre yok; istediğiniz an yedek dosyası alın.' },
@@ -192,7 +208,6 @@ export default function Landing({ onStart, onApplyStarter, onImport, onStartTemp
               </div>
             ))}
             <a href="#fiyatlar" className="px-3 py-2.5 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 rounded-[10px]">Fiyatlar</a>
-            <a href="/iletisim" className="px-3 py-2.5 text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 rounded-[10px]">İletişim</a>
           </nav>
           <button onClick={onStart} className="ml-auto xl:ml-2 px-5 py-[13px] bg-white text-teal-900 rounded-xl text-sm font-bold leading-none hover:bg-teal-50 transition shadow-lg shadow-black/20 whitespace-nowrap">
             <span className="sm:hidden">CV Oluştur</span><span className="hidden sm:inline">Ücretsiz CV Oluştur</span>
@@ -586,6 +601,7 @@ export default function Landing({ onStart, onApplyStarter, onImport, onStartTemp
           <div>
             <h3 className="text-white font-semibold text-sm mb-3">Kurumsal</h3>
             <a href="/rehberler" className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">Tüm Rehberler</a>
+            <a href="/dilekce-ornekleri" className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">Dilekçe Örnekleri</a>
             <a href="/profesyonel-cv-hazirlama-hizmeti" className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">Profesyonel CV Hizmeti</a>
             {LEGAL_LINKS.map((l) => (<a key={l.href} href={l.href} className="block text-[13px] py-1 text-slate-300 hover:text-teal-300">{l.label}</a>))}
           </div>

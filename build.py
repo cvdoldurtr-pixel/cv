@@ -4,8 +4,12 @@ from pathlib import Path
 ROOT=str(Path(__file__).resolve().parent)
 PUB=ROOT+'/public'
 SITE='https://cvdoldur.com.tr'
-import datetime as _dt
-TODAY=_dt.date.today().isoformat()
+# Tarihler sabittir: her derlemede değişmesin diye bugünün tarihi KULLANILMAZ.
+# Bir sayfanın içeriğini değiştirdiğinizde DATES içine 'slug': 'YYYY-AA-GG' ekleyin (dateModified + sitemap lastmod).
+BASE_DATE='2026-12-05'   # üreticideki sayfaların ilk yayın tarihi
+SITE_DATE='2026-12-17'   # ana sayfa (uygulama) son güncelleme
+DATES={}
+TODAY=BASE_DATE  # geriye dönük uyumluluk
 
 # ====== PARA KAZANMA AYARLARI (buradan değiştirin, sonra `python3 build.py`) ======
 ORDER_REVIEW = 'mailto:cvdoldurtr@gmail.com?subject=CV%20Inceleme%20Paketi'   # Shopier/iyzico linki gelince değiştir
@@ -23,12 +27,13 @@ def esc(s): return html.escape(s, quote=True)
 
 ALL = {}  # slug -> (title, desc, group)
 
-def head(slug,title,desc,kw,faq=None,crumb=''):
+def head(slug,title,desc,kw,faq=None,crumb='',pub=None,mod=None,crumbs=None):
     faq_ld=''
     if faq:
         faq_ld='<script type="application/ld+json">\n  '+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},ensure_ascii=False)+'\n  </script>\n  '
-    art=json.dumps({"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"inLanguage":"tr","author":{"@type":"Organization","name":"CVDoldur"},"publisher":{"@type":"Organization","name":"CVDoldur"},"datePublished":TODAY,"dateModified":TODAY,"mainEntityOfPage":f"{SITE}/{slug}"},ensure_ascii=False)
-    bc=json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":SITE+"/"},{"@type":"ListItem","position":2,"name":crumb,"item":f"{SITE}/{slug}"}]},ensure_ascii=False)
+    art=json.dumps({"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"inLanguage":"tr","author":{"@type":"Organization","name":"CVDoldur"},"publisher":{"@type":"Organization","name":"CVDoldur"},"datePublished":pub or BASE_DATE,"dateModified":mod or DATES.get(slug,pub or BASE_DATE),"mainEntityOfPage":f"{SITE}/{slug}"},ensure_ascii=False)
+    _cr=[("Ana Sayfa",SITE+"/")]+[(n,SITE+"/"+u) for n,u in (crumbs or [])]+[(crumb,f"{SITE}/{slug}")]
+    bc=json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i,"name":n,"item":u} for i,(n,u) in enumerate(_cr,1)]},ensure_ascii=False)
     return f'''<!doctype html>
 <html lang="tr">
 <head>
@@ -307,6 +312,12 @@ b+=tail("CV'nizi Uzmana Emanet Etmek İster misiniz?","Önce ücretsiz oluşturu
 open(f'{PUB}/{slug}.html','w',encoding='utf-8').write(b)
 
 exec(open(ROOT+'/pages2.py',encoding='utf-8').read())
+# v9.6: tam örnek CV'li meslek sayfaları (meslekler.py + src/data/ornek-cvler.json)
+exec(open(ROOT+'/meslek_sayfa.py',encoding='utf-8').read())
+import ornekcv
+ornekcv.inject(MESLEK_SLUGS)   # eski meslek sayfalarına tam örnek CV + benzer meslekler
+ornekcv.hub()                  # /ozgecmis-ornekleri: meslek listesi ve sayısı veriden
+exec(open(ROOT+'/dilekce_sayfa.py',encoding='utf-8').read())  # v9.6 dilekçe aracı sayfaları
 # ---------------- Mevcut sayfalara iç bağlantı bloğu ekle ----------------
 EXIST=['ats-uyumlu-cv-sablonu','on-yazi-nasil-yazilir','yazilimci-cv-ornegi','pazarlamaci-cv-ornegi','satis-temsilcisi-cv-ornegi','yeni-mezun-cv-ornegi']
 citycards=''.join(f'<a class="g-related-card" href="/{c["slug"]}"><div class="g-rc-title">{c["name"]} CV Hazırlama</div><div class="g-rc-desc">{esc(c["loc"])} iş başvurusu için rehber</div></a>' for c in C)
@@ -352,10 +363,13 @@ for _s in _orph:
     ALL[_s]=(_ti,_de if len(_de)<=80 else _de[:79].rstrip()+'…','rehber')
 red='# SEO rehber sayfaları: temiz URL -> statik .html (SPA yedek kuralından ÖNCE gelmeli)\n'+''.join(f'/{s}    /{s}.html    200\n' for s in allslugs)+'\n# Editor kisayolu\n/olustur    /?start=1    301\n'+'\n# Uygulama (SPA) yedek yönlendirmesi\n/*    /index.html   200\n'
 open(PUB+'/_redirects','w').write(red)
-sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://cvdoldur.com.tr/</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n'%TODAY
+def _lastmod(s):
+    m=re.search(r'"dateModified":\s*"([0-9-]{10})"',open(f'{PUB}/{s}.html',encoding='utf-8').read())
+    return m.group(1) if m else BASE_DATE
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://cvdoldur.com.tr/</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n'%SITE_DATE
 for s in allslugs:
     pr='0.9' if s in EXIST+['cv-nasil-hazirlanir','profesyonel-cv-hazirlama-hizmeti'] else '0.8'
-    sm+=f'  <url>\n    <loc>{SITE}/{s}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n'
+    sm+=f'  <url>\n    <loc>{SITE}/{s}</loc>\n    <lastmod>{_lastmod(s)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n'
 sm+='</urlset>\n'
 open(PUB+'/sitemap.xml','w').write(sm)
 
@@ -368,8 +382,8 @@ open(ROOT+'/index.html','w',encoding='utf-8').write(ix)
 # Landing.tsx
 lp=ROOT+'/src/components/Landing.tsx'; t=open(lp,encoding='utf-8').read()
 def ts(items): return ',\n'.join("  { href: '/%s', title: %s, desc: %s }"%(s,json.dumps(ALL[s][0],ensure_ascii=False).replace('"',"'") if "'" not in ALL[s][0] else json.dumps(ALL[s][0],ensure_ascii=False),json.dumps(ALL[s][1],ensure_ascii=False)) for s in items)
-g1=['cv-nasil-hazirlanir','cv-sablonu-nasil-secilir','ats-uyumlu-cv-sablonu','on-yazi-nasil-yazilir','ingilizce-cv-ornegi','is-basvuru-e-postasi-ornegi','is-ilani-sitelerine-cv-yukleme','mulakat-sorulari-ve-cevaplari','cv-de-fotograf-hobi-referans','cv-de-bosluk-nasil-aciklanir','kariyer-degisikligi-cv']
-g3=['yazilimci-cv-ornegi','pazarlamaci-cv-ornegi','satis-temsilcisi-cv-ornegi','yeni-mezun-cv-ornegi']+[r['slug'] for r in ROLES]
+g1=['cv-nasil-hazirlanir','kisa-ozgecmis-ornegi','cv-sablonu-nasil-secilir','ats-uyumlu-cv-sablonu','on-yazi-nasil-yazilir','ingilizce-cv-ornegi','is-basvuru-e-postasi-ornegi','is-ilani-sitelerine-cv-yukleme','mulakat-sorulari-ve-cevaplari','cv-de-fotograf-hobi-referans','cv-de-bosluk-nasil-aciklanir','kariyer-degisikligi-cv']+DILEKCE_SLUGS[-1:]+DILEKCE_SLUGS[:-1]
+g3=['yazilimci-cv-ornegi','pazarlamaci-cv-ornegi','satis-temsilcisi-cv-ornegi','yeni-mezun-cv-ornegi']+[r['slug'] for r in ROLES]+[s for s in MESLEK_SLUGS if s!='kisa-ozgecmis-ornegi']
 g2=[c['slug'] for c in C]
 for _s in _orph:
     if _s=='profesyonel-cv-hazirlama-hizmeti': continue

@@ -46,5 +46,20 @@ for _k, _v in _pk['paketler'].items():
     if f'{_v["uyarlama"]} ilana özel CV uyarlaması' not in _ms: bad.append(f'mesafeli satış sözleşmesi {_k} haklarını içermiyor')
 if 'KDV dâhil' not in _ms: bad.append('mesafeli satış sözleşmesinde "KDV dâhil" yok')
 
+# --- v9.6: meslek örnek CV blokları ve dilekçe aracı ---
+_ocv = _json.load(open('src/data/ornek-cvler.json', encoding='utf-8'))
+_ids = {x['id'] for x in (_ocv if isinstance(_ocv, list) else _ocv.get('ornekler', _ocv.get('items', [])))}
+for _f in _h:
+    for _r in set(re.findall(r'/\?role=([a-z0-9-]+)', open(_f, encoding='utf-8').read())) - _ids:
+        bad.append(f'{_f}: örnek CV bulunamadı (role={_r})')
+for _s in ['istifa-dilekcesi', 'ihbar-dilekcesi', 'kidem-tazminati-dilekcesi']:
+    _p = f'public/{_s}.html'
+    if not os.path.exists(_p): bad.append(f'{_p} yok'); continue
+    _t = open(_p, encoding='utf-8').read()
+    for _k in ['data-dlk', '/dilekce/dilekce-core.js', '/dilekce/dilekce-ui.js', '"FAQPage"', 'hukuki danışmanlık değildir']:
+        if _k not in _t: bad.append(f'{_p}: eksik ({_k})')
+for _k in ['public/dilekce/jspdf.umd.min.js', 'public/dilekce/fonts/CVDoldurDilekceSerif-Regular.ttf', 'public/dilekce/fonts/CVDoldurDilekceSerif-Bold.ttf', 'public/dilekce/fonts/OFL.txt', 'public/dilekce-ornekleri.html']:
+    if not os.path.exists(_k): bad.append(f'{_k} yok')
+
 print('\n'.join(bad) if bad else 'TEMİZ: yayına hazır (Netlify env ve PayTR testini unutmayın)')
 sys.exit(1 if bad else 0)
